@@ -1,0 +1,57 @@
+import { encodeMarkdownPath } from "@/lib/content/slug";
+import { GithubSlugger, WIKILINK_RE, type Vault } from "@/lib/content/vault";
+import type { Note } from "@/lib/content/types";
+
+const escapeLabel = (s: string) => s.replace(/([[\]])/g, "\\$1");
+
+function formatValue(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "—";
+  if (Array.isArray(value)) return value.map(formatValue).join(", ");
+  return String(value);
+}
+
+/** Applies `fn` to the text outside fenced code blocks only. */
+function outsideFences(md: string, fn: (chunk: string) => string): string {
+  return md
+    .split(/(^```[\s\S]*?^```|^~~~[\s\S]*?^~~~)/m)
+    .map((chunk, i) => (i % 2 === 1 ? chunk : fn(chunk)))
+    .join("");
+}
+
+/**
+ * Turns Obsidian-flavoured markdown into plain CommonMark+GFM:
+ *  - wikilinks / embeds become normal links and images (dead links are tagged),
+ *  - inline Dataview `= this["Field"]` is replaced with the frontmatter value,
+ *  - leftover "{ .class }" attribute lines are dropped.
+ */
+export function preprocess(note: Note, vault: Vault): string {
+  return outsideFences(note.body, (chunk) => {
+    let md = chunk;
+
+    md = md.replace(/`=\s*this\[\s*"([^"]+)"\s*\]`/g, (_, key: string) =>
+      formatValue(note.frontmatter[key]),
+    );
+    md = md.replace(/^\{\s*\.[^}\n]*\}\s*$/gm, "");
+
+    return md.replace(
+      WIKILINK_RE,
+      (_all, bang: string, target: string, heading?: string, alias?: string) => {
+        const base = target.split("/").pop() as string;
+
+        if (bang === "!") {
+          // Embed: images map to /img/user/..., anything else degrades to a link.
+          const imageUrl = vault.images.get(target.trim().split("/").pop()!.toLowerCase());
+          if (imageUrl) return `![${escapeLabel(base)}](${encodeMarkdownPath(imageUrl)})`;
+        }
+
+        const label = escapeLabel(alias ?? (heading ? `${base} > ${heading}` : base));
+        const found = vault.resolve(target);
+        if (!found) return `[${label}](# "wikilink-dead")`;
+
+        const anchor = heading ? "#" + new GithubSlugger().slug(heading) : "";
+        const url = found.isHome ? "/" : found.url;
+        return `[${label}](${url}${anchor} "wikilink")`;
+      },
+    );
+  });
+}
