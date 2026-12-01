@@ -5,6 +5,7 @@ export interface Override {
   note_path: string;
   kind: "edit" | "new";
   body: string;
+  frontmatter: Record<string, unknown>;
   file_hash: string | null;
   visibility: Visibility;
 }
@@ -15,7 +16,7 @@ export async function loadOverrides(): Promise<Override[]> {
   try {
     const { data, error } = await createAdminClient()
       .from("note_overrides")
-      .select("note_path, kind, body, file_hash, visibility");
+      .select("note_path, kind, body, frontmatter, file_hash, visibility");
     if (error) throw error;
     return (data ?? []) as Override[];
   } catch (err) {

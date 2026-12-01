@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import NoteEditor from "@/components/NoteEditor";
 import NoteShell from "@/components/NoteShell";
+import PropertiesForm from "@/components/PropertiesForm";
 import { getViewer } from "@/lib/auth/viewer";
 import { getVault } from "@/lib/content/vault";
 import { canUseDatabase, canWrite } from "@/lib/data/permissions";
+import { noteOptions, typeViews } from "@/lib/properties/form";
 import { createPage, previewMarkdown } from "../modifica/actions";
 
 export const metadata: Metadata = { title: "Nuova pagina" };
@@ -47,14 +49,16 @@ export default async function NewPagePage() {
           {direct && (
             <label>
               Chi la vede
-              <select name="visibility" defaultValue="players">
-                <option value="players">Giocatori e spettatori</option>
-                <option value="public">Tutti (anche ospiti)</option>
+              <select name="visibility" defaultValue="auto">
+                <option value="auto">Automatico (secondo le regole)</option>
+                <option value="public">Tutti, anche ospiti</option>
+                <option value="players">Solo Giocatori e Master</option>
                 <option value="dm">Solo Master</option>
               </select>
             </label>
           )}
         </div>
+        <PropertiesForm types={typeViews(direct)} noteOptions={noteOptions(vault.notes)} />
       </NoteEditor>
     </NoteShell>
   );

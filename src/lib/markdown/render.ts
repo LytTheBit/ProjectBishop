@@ -28,9 +28,17 @@ function rehypeWikilinks() {
   };
 }
 
-/** Runs after sanitizing: lazy images, readable alt text, safe external links. */
+const textLength = (node: any): number =>
+  node.type === "text" ? String(node.value).length : (node.children ?? []).reduce((n: number, c: any) => n + textLength(c), 0);
+
+/** Runs after sanitizing: lazy images, readable alt text, safe external links, drop-cap class. */
 function rehypeFinish() {
   return (tree: Root) => {
+    // Illuminated initial only on a genuinely long opening paragraph.
+    const first = tree.children.find((c): c is Element => c.type === "element" && c.tagName === "p");
+    if (first && textLength(first) >= 120) {
+      first.properties = { ...first.properties, className: ["has-dropcap"] };
+    }
     visit(tree, "element", (node: Element) => {
       if (node.tagName === "img") {
         const alt = String(node.properties?.alt ?? "");

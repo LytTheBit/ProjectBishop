@@ -3,12 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { getViewer } from "@/lib/auth/viewer";
 import { getVault } from "@/lib/content/vault";
-import { canUseDatabase, canWrite } from "@/lib/data/permissions";
+import { canComment, canUseDatabase } from "@/lib/data/permissions";
 import { createClient } from "@/lib/supabase/server";
 
 export async function addComment(formData: FormData) {
   const viewer = await getViewer();
-  if (!viewer.user || !canWrite(viewer) || !canUseDatabase(viewer)) return;
+  if (!viewer.user || !canComment(viewer) || !canUseDatabase(viewer)) return;
 
   const path = String(formData.get("path") ?? "");
   const body = String(formData.get("body") ?? "").trim();

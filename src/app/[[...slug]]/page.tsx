@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import AutoInfobox from "@/components/AutoInfobox";
 import CommentsSection from "@/components/comments/CommentsSection";
 import NoteShell from "@/components/NoteShell";
 import { getViewer } from "@/lib/auth/viewer";
@@ -48,6 +49,7 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
       toc={extractToc(note.body)}
       backlinks={vault.backlinks.get(note.path) ?? []}
       editMode={await getEditMode(viewer, note)}
+      infobox={<AutoInfobox note={note} vault={vault} />}
     >
       <CommentsSection viewer={viewer} note={note} />
     </NoteShell>

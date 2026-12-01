@@ -3,9 +3,12 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import NoteEditor from "@/components/NoteEditor";
 import NoteShell from "@/components/NoteShell";
+import PropertiesForm from "@/components/PropertiesForm";
 import { getViewer } from "@/lib/auth/viewer";
 import { getVault } from "@/lib/content/vault";
 import { getEditMode } from "@/lib/data/permissions";
+import { editableFields, initialFormValues, noteOptions } from "@/lib/properties/form";
+import { typeOf } from "@/lib/properties/schema";
 import { previewMarkdown, saveNote } from "../actions";
 
 export const metadata: Metadata = { title: "Modifica" };
@@ -24,6 +27,8 @@ export default async function EditPage({ params }: { params: Promise<{ slug?: st
   const mode = await getEditMode(viewer, note);
   if (!mode) notFound();
 
+  const fields = editableFields(typeOf(note.frontmatter), viewer.role === "master");
+
   return (
     <NoteShell viewer={viewer} tree={vault.tree}>
       <p className="crumbs">{note.path.split("/").slice(0, -1).join(" › ")}</p>
@@ -35,10 +40,16 @@ export default async function EditPage({ params }: { params: Promise<{ slug?: st
           ? "Le modifiche saranno visibili subito."
           : "Il Master leggerà la tua proposta prima di pubblicarla. Puoi seguirne lo stato in “Proposte”."}{" "}
         Scrivi in Markdown, come in Obsidian: <code>[[Pagina]]</code> per i link, <code>## Titolo</code> per le sezioni.
-        Le sezioni del frontmatter (tag, visibilità) non si modificano da qui.{" "}
+        Le proprietà della pagina si cambiano nel modulo qui sotto; tag e visibilità si gestiscono in Obsidian.{" "}
         <Link href={note.isHome ? "/" : note.url}>Annulla</Link>
       </p>
-      <NoteEditor action={saveNote} preview={previewMarkdown} path={note.path} initialBody={note.body} mode={mode} />
+      <NoteEditor action={saveNote} preview={previewMarkdown} path={note.path} initialBody={note.body} mode={mode}>
+        <PropertiesForm
+          fields={fields.map((f) => ({ key: f.key, type: f.type }))}
+          initial={initialFormValues(note.frontmatter, fields)}
+          noteOptions={noteOptions(vault.notes)}
+        />
+      </NoteEditor>
     </NoteShell>
   );
 }

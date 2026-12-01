@@ -5,8 +5,10 @@ import { redirect } from "next/navigation";
 import { safeNext } from "@/lib/auth/safeNext";
 import { createClient } from "@/lib/supabase/server";
 
-function back(next: string, key: "error" | "message", code: string): never {
-  redirect(`/login?${key}=${code}&next=${encodeURIComponent(next)}`);
+type Mode = "login" | "signup";
+
+function back(next: string, key: "error" | "message", code: string, mode: Mode = "login"): never {
+  redirect(`/login?${key}=${code}&mode=${mode}&next=${encodeURIComponent(next)}`);
 }
 
 async function siteOrigin(): Promise<string> {
@@ -33,9 +35,11 @@ export async function signUp(formData: FormData) {
   const next = safeNext(formData.get("next"));
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("password_confirm") ?? "");
   const displayName = String(formData.get("display_name") ?? "").trim().slice(0, 60);
-  if (!email || !password) back(next, "error", "missing");
-  if (password.length < 8) back(next, "error", "weak");
+  if (!email || !password) back(next, "error", "missing", "signup");
+  if (password.length < 8) back(next, "error", "weak", "signup");
+  if (password !== confirm) back(next, "error", "mismatch", "signup");
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -46,7 +50,7 @@ export async function signUp(formData: FormData) {
       emailRedirectTo: `${await siteOrigin()}/auth/callback?next=${encodeURIComponent(next)}`,
     },
   });
-  if (error) back(next, "error", "signup");
+  if (error) back(next, "error", "signup", "signup");
   // No session yet = email confirmation is required.
   if (!data.session) back(next, "message", "confirm");
   redirect("/");

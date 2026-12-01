@@ -1,0 +1,111 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { Note } from "@/lib/content/types";
+import { GithubSlugger, type Vault } from "@/lib/content/vault";
+import { encodeMarkdownPath } from "@/lib/content/slug";
+import { typeOf, type FieldDef } from "@/lib/properties/schema";
+import { formatDate, itemsOf, toIsoDate } from "@/lib/properties/values";
+
+const LINK_RE = /\[\[([^\]|#]+?)(?:#([^\]|]+?))?(?:\|([^\]]+?))?\]\]/g;
+
+/** Text with [[wikilinks]] turned into links (dead ones are dimmed, never linked). */
+function InlineText({ text, vault }: { text: string; vault: Vault }) {
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(LINK_RE)) {
+    const [whole, target, heading, alias] = m;
+    if (m.index > last) nodes.push(text.slice(last, m.index));
+    const label = (alias ?? target.split("/").pop() ?? target).trim();
+    const found = vault.resolve(target);
+    if (found) {
+      const anchor = heading ? "#" + new GithubSlugger().slug(heading) : "";
+      nodes.push(
+        <Link key={m.index} href={(found.isHome ? "/" : found.url) + anchor} className="wikilink">
+          {label}
+        </Link>,
+      );
+    } else {
+      nodes.push(
+        <span key={m.index} className="wikilink-dead" title="Pagina non ancora scritta">
+          {label}
+        </span>,
+      );
+    }
+    last = m.index + whole.length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return <>{nodes}</>;
+}
+
+function renderItem(raw: unknown, field: FieldDef, vault: Vault): ReactNode {
+  if (typeof raw === "boolean") return raw ? "Sì" : "No";
+  if (field.type === "date") {
+    const iso = toIsoDate(raw);
+    if (iso) return formatDate(iso);
+  }
+  return <InlineText text={String(raw)} vault={vault} />;
+}
+
+/** The image of a note: "![[file.png]]", "![alt](/img/...)" or a plain path. */
+function imageSource(raw: unknown, vault: Vault): string | null {
+  const text = itemsOf(raw)[0];
+  if (typeof text !== "string") return null;
+  const embed = /!\[\[([^\]|]+)/.exec(text);
+  if (embed) {
+    const url = vault.images.get(embed[1].trim().split("/").pop()!.normalize("NFC").toLowerCase());
+    return url ? encodeMarkdownPath(url) : null;
+  }
+  const md = /!\[[^\]]*\]\(([^)]+(?:\([^)]*\)[^)]*)*)\)/.exec(text);
+  if (md) return md[1];
+  return /^(\/|https?:\/\/)/.test(text) ? text : null;
+}
+
+/**
+ * Wikipedia-style side panel drawn from the page's properties, for pages whose Template
+ * is described in config/note-types.yaml. A hand-written infobox in the page wins.
+ */
+export default function AutoInfobox({ note, vault }: { note: Note; vault: Vault }) {
+  const type = typeOf(note.frontmatter);
+  if (!type || /^\s*>\s*\[!infobox/m.test(note.body)) return null;
+
+  const imageField = type.fields.find((f) => f.type === "image");
+  const image = imageField ? imageSource(note.frontmatter[imageField.key], vault) : null;
+  const rows = type.fields
+    .filter((f) => f.type !== "image")
+    .map((f) => ({ field: f, items: itemsOf(note.frontmatter[f.key]) }))
+    .filter((r) => r.items.length > 0);
+  if (!image && rows.length === 0) return null;
+
+  return (
+    <aside className="infobox infobox-right" aria-label={`Scheda: ${note.title}`}>
+      <h1>{note.title}</h1>
+      <p className="infobox-type">{type.label}</p>
+      {image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt={note.title} loading="lazy" />
+      )}
+      {rows.length > 0 && (
+        <table>
+          <tbody>
+            {rows.map(({ field, items }) => (
+              <tr key={field.key}>
+                <td>{field.key}</td>
+                <td>
+                  {items.length === 1 ? (
+                    renderItem(items[0], field, vault)
+                  ) : (
+                    <ul className="prop-list">
+                      {items.map((it, i) => (
+                        <li key={i}>{renderItem(it, field, vault)}</li>
+                      ))}
+                    </ul>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </aside>
+  );
+}

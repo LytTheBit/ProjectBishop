@@ -1,3 +1,4 @@
+import type { Role } from "@/lib/auth/roles";
 import { createAdminClient, isAdminConfigured } from "@/lib/supabase/admin";
 
 export interface CommentRow {
@@ -6,6 +7,8 @@ export interface CommentRow {
   created_at: string;
   author_id: string;
   author_name: string;
+  author_avatar: string | null;
+  author_role: Role;
 }
 
 /** Called only after the page has verified the viewer may see the note. */
@@ -14,7 +17,7 @@ export async function listComments(notePath: string): Promise<CommentRow[]> {
   try {
     const { data, error } = await createAdminClient()
       .from("comments")
-      .select("id, body, created_at, author_id, author:profiles!author_id(display_name)")
+      .select("id, body, created_at, author_id, author:profiles!author_id(display_name, avatar_path, role)")
       .eq("note_path", notePath)
       .order("created_at", { ascending: true })
       .limit(500);
@@ -25,6 +28,8 @@ export async function listComments(notePath: string): Promise<CommentRow[]> {
       created_at: r.created_at,
       author_id: r.author_id,
       author_name: r.author?.display_name ?? "Viaggiatore",
+      author_avatar: r.author?.avatar_path ?? null,
+      author_role: (r.author?.role ?? "pending") as Role,
     }));
   } catch (err) {
     console.error("[comments] could not load:", err);

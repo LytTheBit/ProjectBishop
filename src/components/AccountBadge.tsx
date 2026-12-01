@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Avatar from "./Avatar";
 import { ROLE_LABELS, type Viewer } from "@/lib/auth/roles";
 import { signOut } from "@/app/login/actions";
 
@@ -25,9 +26,17 @@ export default function AccountBadge({ viewer }: { viewer: Viewer }) {
   const canWrite = viewer.role === "player" || viewer.role === "master";
   return (
     <div className="account">
-      <p className="account-name">{viewer.user.displayName}</p>
-      <p className="account-role">{ROLE_LABELS[viewer.role]}</p>
+      <div className="account-head">
+        <Avatar name={viewer.user.displayName} path={viewer.user.avatarPath} role={viewer.role} size={48} />
+        <div>
+          <p className="account-name">{viewer.user.displayName}</p>
+          <p className="account-role">{ROLE_LABELS[viewer.role]}</p>
+        </div>
+      </div>
       <ul className="account-links">
+        <li>
+          <Link href="/profilo">Profilo</Link>
+        </li>
         {canWrite && (
           <>
             <li>

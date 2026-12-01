@@ -29,7 +29,7 @@ export const getViewer = cache(async (): Promise<Viewer> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role, display_name")
+    .select("role, display_name, avatar_path")
     .eq("id", data.user.id)
     .maybeSingle();
 
@@ -40,6 +40,7 @@ export const getViewer = cache(async (): Promise<Viewer> => {
       id: data.user.id,
       email: data.user.email ?? null,
       displayName: profile?.display_name ?? data.user.email?.split("@")[0] ?? "Viaggiatore",
+      avatarPath: profile?.avatar_path ?? null,
     },
     devMode: false,
   };

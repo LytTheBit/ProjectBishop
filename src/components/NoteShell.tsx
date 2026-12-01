@@ -13,10 +13,12 @@ interface Props {
   backlinks?: Note[];
   /** Shows the Edit / Propose button when set. */
   editMode?: EditMode | null;
+  /** Automatic infobox, drawn from the properties. */
+  infobox?: React.ReactNode;
   children?: React.ReactNode;
 }
 
-export default function NoteShell({ viewer, tree, note, html, toc = [], backlinks = [], editMode = null, children }: Props) {
+export default function NoteShell({ viewer, tree, note, html, toc = [], backlinks = [], editMode = null, infobox = null, children }: Props) {
   return (
     <div className="shell">
       <Sidebar viewer={viewer} tree={tree} current={note?.path ?? ""} />
@@ -32,10 +34,13 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
         {note && !note.isHome && <p className="crumbs">{note.path.split("/").slice(0, -1).join(" › ")}</p>}
         {note && !note.isHome && <h1 className="page-title">{note.title}</h1>}
         {note && html !== undefined && (
-          <article
-            className={["prose", ...note.contentClasses].join(" ")}
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
+          <div className="note-body">
+            {infobox}
+            <article
+              className={["prose", ...note.contentClasses].join(" ")}
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          </div>
         )}
         {children}
       </main>

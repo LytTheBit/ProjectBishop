@@ -6,6 +6,9 @@ import type { Visibility } from "@/lib/content/types";
 import { buildNewPath } from "@/lib/content/paths";
 import { pathToSlug } from "@/lib/content/slug";
 import { getAllNotes, getVault } from "@/lib/content/vault";
+import { resolveVisibility } from "@/lib/content/visibility";
+import { diffProps, readProps } from "@/lib/properties/form";
+import { getNoteTypes, normKey, typeOf } from "@/lib/properties/schema";
 import { canUseDatabase, canWrite, getEditMode } from "@/lib/data/permissions";
 import { renderNote } from "@/lib/markdown/render";
 import { createClient } from "@/lib/supabase/server";
@@ -40,7 +43,19 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
 
   const mode = await getEditMode(viewer, note);
   if (!mode) return { error: "Non hai i permessi per modificare questa pagina." };
-  if (body === note.body) return { error: "Non hai cambiato nulla." };
+
+  // Properties: only what really changed. Compared with the unredacted note so that
+  // master-only fields a player cannot see are never touched or lost.
+  const isMaster = viewer.role === "master";
+  const full = (await getAllNotes()).find((n) => n.path === note.path) ?? note;
+  const patch = diffProps(full.frontmatter, readProps(formData, typeOf(note.frontmatter), isMaster), typeOf(note.frontmatter));
+  if (body === note.body && Object.keys(patch).length === 0) return { error: "Non hai cambiato nulla." };
+
+  // A page that only exists in the database stores its whole frontmatter; a file stores just the patch.
+  const frontmatter =
+    note.source === "db"
+      ? Object.fromEntries(Object.entries({ ...full.frontmatter, ...patch }).filter(([, v]) => v !== null && v !== undefined))
+      : patch;
 
   const now = new Date().toISOString();
   const supabase = await createClient();
@@ -50,6 +65,7 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
     body,
     file_hash: note.fileHash,
     visibility: note.visibility,
+    frontmatter,
     message: readMessage(formData),
     author_id: viewer.user.id,
     status: mode === "direct" ? "approved" : "pending",
@@ -79,8 +95,21 @@ export async function createPage(_prev: ActionState, formData: FormData): Promis
   }
 
   const direct = viewer.role === "master";
-  const requested = String(formData.get("visibility") ?? "players");
-  const visibility: Visibility = direct && (requested === "public" || requested === "dm") ? requested : "players";
+  const type = getNoteTypes().get(normKey(String(formData.get("template") ?? "")));
+  const props = Object.fromEntries(
+    Object.entries(readProps(formData, type, direct)).filter(
+      ([, v]) => v !== null && v !== false && !(Array.isArray(v) && v.length === 0),
+    ),
+  );
+  const frontmatter: Record<string, unknown> = type ? { Template: `[[${type.name}]]`, ...props } : {};
+
+  // Visibility: the master may choose; otherwise (and for "auto") the rules in
+  // config/visibility-rules.yaml decide, e.g. pages about real people stay players-only.
+  const requested = String(formData.get("visibility") ?? "auto");
+  const visibility: Visibility =
+    direct && (requested === "public" || requested === "players" || requested === "dm")
+      ? requested
+      : resolveVisibility(frontmatter, built.path);
 
   const now = new Date().toISOString();
   const supabase = await createClient();
@@ -90,6 +119,7 @@ export async function createPage(_prev: ActionState, formData: FormData): Promis
     body,
     file_hash: null,
     visibility,
+    frontmatter,
     message: readMessage(formData),
     author_id: viewer.user.id,
     status: direct ? "approved" : "pending",

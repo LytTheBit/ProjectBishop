@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Avatar from "@/components/Avatar";
 import NoteShell from "@/components/NoteShell";
 import { ASSIGNABLE_ROLES, ROLE_LABELS } from "@/lib/auth/roles";
 import { getViewer } from "@/lib/auth/viewer";
@@ -14,6 +15,7 @@ interface ProfileRow {
   id: string;
   email: string | null;
   display_name: string;
+  avatar_path: string | null;
   role: (typeof ASSIGNABLE_ROLES)[number];
   created_at: string;
 }
@@ -28,7 +30,7 @@ export default async function UsersPage() {
     const supabase = await createClient();
     const { data } = await supabase
       .from("profiles")
-      .select("id, email, display_name, role, created_at")
+      .select("id, email, display_name, avatar_path, role, created_at")
       .order("created_at", { ascending: false });
     rows = (data ?? []) as ProfileRow[];
   }
@@ -41,8 +43,8 @@ export default async function UsersPage() {
       ) : (
         <>
           <p>
-            I nuovi account partono come <strong>{ROLE_LABELS.pending}</strong> e vedono solo le pagine pubbliche.
-            Promuovili a Spettatore o Giocatore per dar loro accesso.
+            I nuovi account partono come <strong>{ROLE_LABELS.pending}</strong>, cioè come un ospite. Promuovili a
+            Spettatore (può commentare) o a Giocatore (vede anche le pagine delle persone e può proporre modifiche).
           </p>
           <div className="users-table">
             <table>
@@ -56,7 +58,12 @@ export default async function UsersPage() {
               <tbody>
                 {rows.map((u) => (
                   <tr key={u.id}>
-                    <td>{u.display_name}</td>
+                    <td>
+                      <span className="user-cell">
+                        <Avatar name={u.display_name} path={u.avatar_path} role={u.role} size={36} />
+                        {u.display_name}
+                      </span>
+                    </td>
                     <td>{u.email}</td>
                     <td>
                       {u.id === viewer.user?.id ? (

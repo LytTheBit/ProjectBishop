@@ -7,6 +7,8 @@ import { getViewer } from "@/lib/auth/viewer";
 import { getFileNote, getVault } from "@/lib/content/vault";
 import { canUseDatabase, canWrite } from "@/lib/data/permissions";
 import { createClient } from "@/lib/supabase/server";
+import { valueToText } from "@/lib/properties/values";
+import { typeOf } from "@/lib/properties/schema";
 import { approveRevision, rejectRevision } from "./actions";
 
 export const metadata: Metadata = { title: "Proposte" };
@@ -18,6 +20,7 @@ interface Revision {
   kind: "edit" | "new";
   body: string;
   file_hash: string | null;
+  frontmatter: Record<string, unknown> | null;
   visibility: string;
   message: string;
   status: "pending" | "approved" | "rejected";
@@ -43,7 +46,7 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
   const { data } = await supabase
     .from("note_revisions")
     .select(
-      "id, note_path, kind, body, file_hash, visibility, message, status, review_note, created_at, author:profiles!author_id(display_name)",
+      "id, note_path, kind, body, file_hash, frontmatter, visibility, message, status, review_note, created_at, author:profiles!author_id(display_name)",
     )
     .order("created_at", { ascending: false })
     .limit(100);
@@ -86,10 +89,32 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
                         : "Esiste ormai una pagina con questo nome: la proposta non si può pubblicare."}
                     </p>
                   )}
+                  {Object.keys(r.frontmatter ?? {}).length > 0 && (
+                    <div className="prop-changes">
+                      <strong>Proprietà</strong>
+                      <ul>
+                        {Object.entries(r.frontmatter ?? {})
+                          .filter(([k]) => r.kind === "edit" || !["dg-publish", "visibility"].includes(k))
+                          .map(([k, v]) => {
+                            const type = typeOf(effective?.frontmatter ?? r.frontmatter ?? {})?.fields.find((f) => f.key === k)?.type;
+                            const before = r.kind === "edit" ? valueToText(effective?.frontmatter[k], type) : "";
+                            return (
+                              <li key={k}>
+                                {k}: {before && <del>{before}</del>} {before && "→"} <ins>{valueToText(v, type) || "(vuoto)"}</ins>
+                              </li>
+                            );
+                          })}
+                      </ul>
+                    </div>
+                  )}
                   <details open>
-                    <summary>{r.kind === "edit" ? "Differenze" : "Testo proposto"}</summary>
+                    <summary>{r.kind === "edit" ? "Differenze nel testo" : "Testo proposto"}</summary>
                     {r.kind === "edit" ? (
-                      <DiffView oldText={effective?.body ?? file?.body ?? ""} newText={r.body} />
+                      (effective?.body ?? file?.body ?? "") === r.body ? (
+                        <p className="hint">Il testo non è cambiato.</p>
+                      ) : (
+                        <DiffView oldText={effective?.body ?? file?.body ?? ""} newText={r.body} />
+                      )
                     ) : (
                       <pre className="diff">{r.body}</pre>
                     )}
@@ -100,8 +125,8 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
                         <input type="hidden" name="id" value={r.id} />
                         {r.kind === "new" && (
                           <select name="visibility" defaultValue={r.visibility} aria-label="Chi la vede">
-                            <option value="players">Giocatori e spettatori</option>
-                            <option value="public">Tutti (anche ospiti)</option>
+                            <option value="public">Tutti, anche ospiti</option>
+                            <option value="players">Solo Giocatori e Master</option>
                             <option value="dm">Solo Master</option>
                           </select>
                         )}

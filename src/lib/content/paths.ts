@@ -1,7 +1,7 @@
 import { slugSegment } from "./slug";
 
 /** Top-level URL names used by the app itself; a note cannot live under them. */
-const RESERVED_ROOTS = new Set(["admin", "api", "login", "auth", "modifica", "nuova-pagina", "proposte", "img"]);
+const RESERVED_ROOTS = new Set(["admin", "api", "login", "auth", "modifica", "nuova-pagina", "proposte", "profilo", "img"]);
 
 const BAD_CHARS = /[\\:*?"<>|\u0000-\u001f]/g;
 const MAX_SEGMENT = 100;

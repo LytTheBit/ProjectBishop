@@ -3,6 +3,7 @@ import GithubSlugger from "github-slugger";
 import { canSee, type Role } from "@/lib/auth/roles";
 import { loadOverrides, type Override } from "@/lib/data/overrides";
 import { fsNoteSource } from "./fsSource";
+import { typeOf } from "@/lib/properties/schema";
 import { pathToSlug } from "./slug";
 import type { Note, TreeNode } from "./types";
 
@@ -95,6 +96,22 @@ function buildVault(notes: Note[], images: Map<string, string>): Vault {
   return { notes, bySlug, home: notes.find((n) => n.isHome), images, backlinks, tree: buildTree(notes), resolve };
 }
 
+/** Removes master-only properties (secrets) so they never reach players, guests, search or backlinks. */
+export function redactNote(note: Note, role: Role): Note {
+  if (role === "master") return note;
+  const hidden = typeOf(note.frontmatter)?.fields.filter((f) => f.masterOnly).map((f) => f.key) ?? [];
+  if (hidden.length === 0) return note;
+  const frontmatter = { ...note.frontmatter };
+  hidden.forEach((k) => delete frontmatter[k]);
+  const copy = frontmatter["dg-note-properties"];
+  if (copy && typeof copy === "object" && !Array.isArray(copy)) {
+    const rest = { ...(copy as Record<string, unknown>) };
+    hidden.forEach((k) => delete rest[k]);
+    frontmatter["dg-note-properties"] = rest;
+  }
+  return { ...note, frontmatter };
+}
+
 /**
  * Lays approved web edits over the files:
  *  - "edit": replaces the body, but only while the file is unchanged since the edit was made
@@ -109,7 +126,8 @@ export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
     const file = files.find((n) => n.path === o.note_path);
     if (o.kind === "edit") {
       if (!file || file.fileHash !== o.file_hash) continue;
-      out.set(file.path, { ...file, body: o.body, overridden: true });
+      // Web-edited properties are a patch over the file's frontmatter.
+      out.set(file.path, { ...file, body: o.body, frontmatter: { ...file.frontmatter, ...o.frontmatter }, overridden: true });
     } else {
       const slug = pathToSlug(o.note_path);
       if (file || slugs.has(slug)) continue; // a real file with that name wins
@@ -119,10 +137,10 @@ export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
         slug,
         url: "/" + slug,
         title: o.note_path.split("/").pop() as string,
-        frontmatter: { "dg-publish": true, visibility: o.visibility },
+        frontmatter: { "dg-publish": true, ...o.frontmatter, visibility: o.visibility },
         body: o.body,
         tags: [],
-        aliases: [],
+        aliases: Array.isArray(o.frontmatter.aliases) ? o.frontmatter.aliases.map(String) : [],
         visibility: o.visibility,
         isHome: false,
         contentClasses: [],
@@ -154,7 +172,7 @@ export const getVault = cache(async (role: Role): Promise<Vault> => {
   const [files, overrides] = await Promise.all([loadBase(), loadOverrides()]);
   const merged = applyOverrides(files.notes, overrides);
   return buildVault(
-    merged.filter((n) => canSee(role, n.visibility)),
+    merged.filter((n) => canSee(role, n.visibility)).map((n) => redactNote(n, role)),
     files.images,
   );
 });

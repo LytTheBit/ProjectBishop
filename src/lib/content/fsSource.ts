@@ -2,9 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import yaml from "js-yaml";
-import { sha1 } from "./hash";
+import { fileFingerprint } from "./hash";
+import { normalizeDates } from "@/lib/properties/values";
+import { resolveVisibility } from "./visibility";
 import { pathToSlug } from "./slug";
-import type { Note, NoteSource, Visibility } from "./types";
+import type { Note, NoteSource } from "./types";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const IMAGE_DIR = path.join(process.cwd(), "public", "img", "user");
@@ -27,16 +29,6 @@ function asStringArray(value: unknown): string[] {
   return [];
 }
 
-// Notes without an explicit `visibility` get this value. "players" = any approved account.
-const DEFAULT_VISIBILITY: Visibility =
-  process.env.DEFAULT_VISIBILITY === "public" || process.env.DEFAULT_VISIBILITY === "dm"
-    ? process.env.DEFAULT_VISIBILITY
-    : "players";
-
-function asVisibility(value: unknown): Visibility {
-  return value === "dm" || value === "public" || value === "players" ? value : DEFAULT_VISIBILITY;
-}
-
 function walk(dir: string, ext: RegExp): string[] {
   if (!fs.existsSync(dir)) return [];
   return (fs.readdirSync(dir, { recursive: true }) as string[])
@@ -49,15 +41,17 @@ export const fsNoteSource: NoteSource = {
     const notes: Note[] = [];
     for (const file of walk(CONTENT_DIR, /\.md$/i)) {
       const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
-      const { data, content } = matter(raw, matterOptions);
+      const parsed = matter(raw, matterOptions);
+      const data = normalizeDates(parsed.data) as Record<string, unknown>;
+      const content = parsed.content;
 
       // Same publishing rule as Digital Garden: a note must opt in with dg-publish.
       // Who may actually see it is decided per viewer (see lib/auth/roles.ts).
       if (data["dg-publish"] !== true) continue;
-      const visibility = asVisibility(data.visibility);
-
+      
       // NFC so accents match whether the file system stored them composed (Windows) or decomposed (macOS).
       const notePath = file.normalize("NFC").replace(/\.md$/i, "");
+      const visibility = resolveVisibility(data, notePath);
       const tags = asStringArray(data.tags);
       const isHome = tags.includes("gardenEntry");
       const slug = isHome ? "" : pathToSlug(notePath);
@@ -74,7 +68,7 @@ export const fsNoteSource: NoteSource = {
         visibility,
         isHome,
         contentClasses: asStringArray(data.contentClasses).flatMap((c) => c.split(/\s+/)),
-        fileHash: sha1(content),
+        fileHash: fileFingerprint(content, data),
         source: "file",
         overridden: false,
       });

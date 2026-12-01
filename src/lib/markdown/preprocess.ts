@@ -1,6 +1,7 @@
 import { encodeMarkdownPath } from "@/lib/content/slug";
 import { GithubSlugger, WIKILINK_RE, type Vault } from "@/lib/content/vault";
 import type { Note } from "@/lib/content/types";
+import { expandLists } from "./lists";
 
 const escapeLabel = (s: string) => s.replace(/([[\]])/g, "\\$1");
 
@@ -25,7 +26,7 @@ function outsideFences(md: string, fn: (chunk: string) => string): string {
  *  - leftover "{ .class }" attribute lines are dropped.
  */
 export function preprocess(note: Note, vault: Vault): string {
-  return outsideFences(note.body, (chunk) => {
+  return outsideFences(expandLists(note.body, note, vault), (chunk) => {
     let md = chunk;
 
     md = md.replace(/`=\s*this\[\s*"([^"]+)"\s*\]`/g, (_, key: string) =>
@@ -41,7 +42,8 @@ export function preprocess(note: Note, vault: Vault): string {
         if (bang === "!") {
           // Embed: images map to /img/user/..., anything else degrades to a link.
           const imageUrl = vault.images.get(target.trim().split("/").pop()!.normalize("NFC").toLowerCase());
-          if (imageUrl) return `![${escapeLabel(base)}](${encodeMarkdownPath(imageUrl)})`;
+          // <...> lets the destination contain parentheses safely.
+          if (imageUrl) return `![${escapeLabel(base)}](<${encodeMarkdownPath(imageUrl)}>)`;
         }
 
         const label = escapeLabel(alias ?? (heading ? `${base} > ${heading}` : base));
