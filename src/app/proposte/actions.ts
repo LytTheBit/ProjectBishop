@@ -1,0 +1,53 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { getViewer } from "@/lib/auth/viewer";
+import { getFileNote } from "@/lib/content/vault";
+import { createClient } from "@/lib/supabase/server";
+
+async function requireMaster() {
+  const viewer = await getViewer();
+  if (viewer.role !== "master" || !viewer.user) return null;
+  return viewer.user;
+}
+
+export async function approveRevision(formData: FormData) {
+  const user = await requireMaster();
+  if (!user) return;
+
+  const id = String(formData.get("id") ?? "");
+  const supabase = await createClient();
+  const { data: rev } = await supabase.from("note_revisions").select("*").eq("id", id).maybeSingle();
+  if (!rev || rev.status !== "pending") return;
+
+  // Stale checks: never publish something that would be ignored or clash with a file.
+  const file = await getFileNote(rev.note_path);
+  if (rev.kind === "edit" && (!file || file.fileHash !== rev.file_hash)) return;
+  if (rev.kind === "new" && file) return;
+
+  const requested = String(formData.get("visibility") ?? "");
+  const visibility =
+    rev.kind === "new" && ["players", "public", "dm"].includes(requested) ? requested : rev.visibility;
+
+  await supabase
+    .from("note_revisions")
+    .update({ status: "approved", visibility, reviewed_by: user.id, reviewed_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("status", "pending");
+  revalidatePath("/proposte");
+}
+
+export async function rejectRevision(formData: FormData) {
+  const user = await requireMaster();
+  if (!user) return;
+
+  const id = String(formData.get("id") ?? "");
+  const reason = String(formData.get("review_note") ?? "").trim().slice(0, 500);
+  const supabase = await createClient();
+  await supabase
+    .from("note_revisions")
+    .update({ status: "rejected", review_note: reason, reviewed_by: user.id, reviewed_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("status", "pending");
+  revalidatePath("/proposte");
+}
