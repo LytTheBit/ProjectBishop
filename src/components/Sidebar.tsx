@@ -1,6 +1,8 @@
 import Link from "next/link";
 import SearchBox from "./SearchBox";
+import AccountBadge from "./AccountBadge";
 import ThemeToggle from "./ThemeToggle";
+import type { Viewer } from "@/lib/auth/roles";
 import type { TreeNode } from "@/lib/content/types";
 
 function TreeView({ node, current }: { node: TreeNode; current: string }) {
@@ -34,7 +36,7 @@ function TreeView({ node, current }: { node: TreeNode; current: string }) {
   );
 }
 
-export default function Sidebar({ tree, current }: { tree: TreeNode; current: string }) {
+export default function Sidebar({ viewer, tree, current }: { viewer: Viewer; tree: TreeNode; current: string }) {
   const siteName = process.env.NEXT_PUBLIC_SITE_NAME ?? "Harret";
   return (
     <>
@@ -63,6 +65,7 @@ export default function Sidebar({ tree, current }: { tree: TreeNode; current: st
             <TreeView key={c.path + (c.note ? "#n" : "")} node={c} current={current} />
           ))}
         </ul>
+        <AccountBadge viewer={viewer} />
       </nav>
     </>
   );

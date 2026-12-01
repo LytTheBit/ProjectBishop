@@ -15,6 +15,12 @@ export interface Note {
   isHome: boolean;
   /** Extra CSS classes for the article wrapper (e.g. "dg-cards"). */
   contentClasses: string[];
+  /** Hash of the file body on disk; null for pages that only exist in the database. */
+  fileHash: string | null;
+  /** "file" = comes from content/, "db" = created through an approved proposal. */
+  source: "file" | "db";
+  /** True when an approved web edit replaces the file's body. */
+  overridden: boolean;
 }
 
 export interface TreeNode {

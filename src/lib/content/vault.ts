@@ -1,6 +1,10 @@
+import { cache } from "react";
 import GithubSlugger from "github-slugger";
+import { canSee, type Role } from "@/lib/auth/roles";
+import { loadOverrides, type Override } from "@/lib/data/overrides";
 import { fsNoteSource } from "./fsSource";
-import type { Note, NoteSource, TreeNode } from "./types";
+import { pathToSlug } from "./slug";
+import type { Note, TreeNode } from "./types";
 
 /** Matches [[target#heading|alias]], also with the "\|" escape used inside tables. */
 export const WIKILINK_RE = /(!?)\[\[([^\]|\\#]+?)(?:#([^\]|\\]+?))?(?:\\?\|([^\]]+?))?\]\]/g;
@@ -17,7 +21,7 @@ export interface Vault {
 }
 
 const normalize = (s: string) =>
-  s.trim().replace(/\.md$/i, "").replace(/\s+/g, " ").toLowerCase();
+  s.normalize("NFC").trim().replace(/\.md$/i, "").replace(/\s+/g, " ").toLowerCase();
 
 function buildTree(notes: Note[]): TreeNode {
   const root: TreeNode = { name: "", path: "", children: [] };
@@ -48,9 +52,7 @@ function buildTree(notes: Note[]): TreeNode {
   return root;
 }
 
-export async function loadVault(source: NoteSource): Promise<Vault> {
-  const [notes, images] = await Promise.all([source.listNotes(), source.listImages()]);
-
+function buildVault(notes: Note[], images: Map<string, string>): Vault {
   const byPath = new Map<string, Note>();
   const byName = new Map<string, Note[]>();
   const byAlias = new Map<string, Note>();
@@ -90,22 +92,86 @@ export async function loadVault(source: NoteSource): Promise<Vault> {
     }
   }
 
-  return {
-    notes,
-    bySlug,
-    home: notes.find((n) => n.isHome),
-    images,
-    backlinks,
-    tree: buildTree(notes),
-    resolve,
-  };
+  return { notes, bySlug, home: notes.find((n) => n.isHome), images, backlinks, tree: buildTree(notes), resolve };
 }
 
-// Cached per server process. Restart `next dev` after changing the content folder.
-let cached: Promise<Vault> | undefined;
-export function getVault(): Promise<Vault> {
-  cached ??= loadVault(fsNoteSource);
-  return cached;
+/**
+ * Lays approved web edits over the files:
+ *  - "edit": replaces the body, but only while the file is unchanged since the edit was made
+ *    (otherwise the file, edited in Obsidian, wins and the overlay is ignored as stale);
+ *  - "new": adds a page that has no file.
+ */
+export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
+  const out = new Map(files.map((n) => [n.path, n]));
+  const slugs = new Set(files.map((n) => n.slug));
+
+  for (const o of overrides) {
+    const file = files.find((n) => n.path === o.note_path);
+    if (o.kind === "edit") {
+      if (!file || file.fileHash !== o.file_hash) continue;
+      out.set(file.path, { ...file, body: o.body, overridden: true });
+    } else {
+      const slug = pathToSlug(o.note_path);
+      if (file || slugs.has(slug)) continue; // a real file with that name wins
+      slugs.add(slug);
+      out.set(o.note_path, {
+        path: o.note_path,
+        slug,
+        url: "/" + slug,
+        title: o.note_path.split("/").pop() as string,
+        frontmatter: { "dg-publish": true, visibility: o.visibility },
+        body: o.body,
+        tags: [],
+        aliases: [],
+        visibility: o.visibility,
+        isHome: false,
+        contentClasses: [],
+        fileHash: null,
+        source: "db",
+        overridden: false,
+      });
+    }
+  }
+  return [...out.values()];
+}
+
+// Files on disk: loaded once per server process (restart `next dev` after editing notes).
+let base: Promise<{ notes: Note[]; images: Map<string, string> }> | undefined;
+function loadBase() {
+  base ??= Promise.all([fsNoteSource.listNotes(), fsNoteSource.listImages()]).then(([notes, images]) => ({
+    notes,
+    images,
+  }));
+  return base;
+}
+
+/**
+ * The vault as one role sees it: files + approved web edits, then filtered by visibility so
+ * tree, search, backlinks and link resolution never reveal hidden pages.
+ * Built once per request (approved edits live in the database and can change at any time).
+ */
+export const getVault = cache(async (role: Role): Promise<Vault> => {
+  const [files, overrides] = await Promise.all([loadBase(), loadOverrides()]);
+  const merged = applyOverrides(files.notes, overrides);
+  return buildVault(
+    merged.filter((n) => canSee(role, n.visibility)),
+    files.images,
+  );
+});
+
+/** Every note regardless of visibility: only for server-side checks, never for display. */
+export async function getAllNotes(): Promise<Note[]> {
+  return (await getVault("master")).notes;
+}
+
+/** True if a note exists at this slug for anyone (used to send guests to the login). */
+export async function noteExists(slug: string): Promise<boolean> {
+  return (await getVault("master")).bySlug.has(slug);
+}
+
+/** The note as it exists on disk, ignoring web edits (used to check approvals against the file). */
+export async function getFileNote(path: string): Promise<Note | undefined> {
+  return (await loadBase()).notes.find((n) => n.path === path);
 }
 
 /** Same heading ids rehype-slug will generate (github-slugger, per document). */

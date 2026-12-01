@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
+import { getViewer } from "@/lib/auth/viewer";
 import { getVault } from "@/lib/content/vault";
 
-export const dynamic = "force-static";
+// Per viewer: the index only contains notes that role is allowed to read.
+export const dynamic = "force-dynamic";
 
 /** Plain-text version of a note body, good enough for full-text search. */
 function toPlainText(md: string): string {
@@ -16,7 +18,8 @@ function toPlainText(md: string): string {
 }
 
 export async function GET() {
-  const vault = await getVault();
+  const viewer = await getViewer();
+  const vault = await getVault(viewer.role);
   return NextResponse.json(
     vault.notes.map((n) => ({
       id: n.path,
@@ -25,5 +28,6 @@ export async function GET() {
       url: n.url,
       text: toPlainText(n.body).slice(0, 4000),
     })),
+    { headers: { "Cache-Control": "private, no-store" } },
   );
 }

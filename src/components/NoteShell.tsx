@@ -1,22 +1,34 @@
 import Link from "next/link";
 import Sidebar from "./Sidebar";
+import type { Viewer } from "@/lib/auth/roles";
+import type { EditMode } from "@/lib/data/permissions";
 import type { Note, TreeNode } from "@/lib/content/types";
 
 interface Props {
+  viewer: Viewer;
   tree: TreeNode;
   note?: Note;
   html?: string;
   toc?: { depth: number; text: string; id: string }[];
   backlinks?: Note[];
+  /** Shows the Edit / Propose button when set. */
+  editMode?: EditMode | null;
   children?: React.ReactNode;
 }
 
-export default function NoteShell({ tree, note, html, toc = [], backlinks = [], children }: Props) {
+export default function NoteShell({ viewer, tree, note, html, toc = [], backlinks = [], editMode = null, children }: Props) {
   return (
     <div className="shell">
-      <Sidebar tree={tree} current={note?.path ?? ""} />
+      <Sidebar viewer={viewer} tree={tree} current={note?.path ?? ""} />
 
       <main className="main">
+        {note && editMode && (
+          <div className="page-actions">
+            <Link href={note.isHome ? "/modifica" : `/modifica/${note.slug}`} className="button button-small">
+              {editMode === "direct" ? "Modifica" : "Proponi modifica"}
+            </Link>
+          </div>
+        )}
         {note && !note.isHome && <p className="crumbs">{note.path.split("/").slice(0, -1).join(" › ")}</p>}
         {note && !note.isHome && <h1 className="page-title">{note.title}</h1>}
         {note && html !== undefined && (

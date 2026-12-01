@@ -1,42 +1,55 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import CommentsSection from "@/components/comments/CommentsSection";
 import NoteShell from "@/components/NoteShell";
-import { extractToc, getVault } from "@/lib/content/vault";
+import { getViewer } from "@/lib/auth/viewer";
+import { extractToc, getVault, noteExists } from "@/lib/content/vault";
+import { getEditMode } from "@/lib/data/permissions";
 import { renderNote } from "@/lib/markdown/render";
 
 type Params = { slug?: string[] };
 
-export const dynamicParams = false;
+// Pages depend on who is signed in, so they are rendered per request.
+export const dynamic = "force-dynamic";
 
-export async function generateStaticParams(): Promise<Params[]> {
-  const vault = await getVault();
-  return vault.notes.map((n) => ({ slug: n.isHome ? [] : n.slug.split("/") }));
-}
-
-async function findNote(params: Promise<Params>) {
+async function resolveNote(params: Promise<Params>) {
   const { slug = [] } = await params;
-  const vault = await getVault();
-  const note = slug.length ? vault.bySlug.get(slug.join("/")) : vault.home;
-  return { vault, note };
+  const slugPath = slug.join("/");
+  const viewer = await getViewer();
+  const vault = await getVault(viewer.role);
+  const note = slugPath ? vault.bySlug.get(slugPath) : vault.home;
+  return { viewer, vault, note, slugPath };
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { note } = await findNote(params);
+  const { note } = await resolveNote(params);
   return note && !note.isHome ? { title: note.title } : {};
 }
 
 export default async function NotePage({ params }: { params: Promise<Params> }) {
-  const { vault, note } = await findNote(params);
-  if (!note) notFound();
+  const { viewer, vault, note, slugPath } = await resolveNote(params);
+
+  if (!note) {
+    // Guests are sent to the login if the page exists but is not public.
+    // Signed-in users get a plain 404 so hidden pages never reveal their existence.
+    if (viewer.role === "anonymous" && (await noteExists(slugPath))) {
+      redirect(`/login?next=${encodeURIComponent("/" + slugPath)}`);
+    }
+    notFound();
+  }
 
   const html = await renderNote(note, vault);
   return (
     <NoteShell
+      viewer={viewer}
       tree={vault.tree}
       note={note}
       html={html}
       toc={extractToc(note.body)}
       backlinks={vault.backlinks.get(note.path) ?? []}
-    />
+      editMode={await getEditMode(viewer, note)}
+    >
+      <CommentsSection viewer={viewer} note={note} />
+    </NoteShell>
   );
 }

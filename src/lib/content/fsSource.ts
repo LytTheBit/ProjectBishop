@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import yaml from "js-yaml";
+import { sha1 } from "./hash";
 import { pathToSlug } from "./slug";
 import type { Note, NoteSource, Visibility } from "./types";
 
@@ -26,8 +27,14 @@ function asStringArray(value: unknown): string[] {
   return [];
 }
 
+// Notes without an explicit `visibility` get this value. "players" = any approved account.
+const DEFAULT_VISIBILITY: Visibility =
+  process.env.DEFAULT_VISIBILITY === "public" || process.env.DEFAULT_VISIBILITY === "dm"
+    ? process.env.DEFAULT_VISIBILITY
+    : "players";
+
 function asVisibility(value: unknown): Visibility {
-  return value === "dm" || value === "public" ? value : "players";
+  return value === "dm" || value === "public" || value === "players" ? value : DEFAULT_VISIBILITY;
 }
 
 function walk(dir: string, ext: RegExp): string[] {
@@ -45,11 +52,12 @@ export const fsNoteSource: NoteSource = {
       const { data, content } = matter(raw, matterOptions);
 
       // Same publishing rule as Digital Garden: a note must opt in with dg-publish.
-      // DM-only notes are never shown by the public reader.
+      // Who may actually see it is decided per viewer (see lib/auth/roles.ts).
+      if (data["dg-publish"] !== true) continue;
       const visibility = asVisibility(data.visibility);
-      if (data["dg-publish"] !== true || visibility === "dm") continue;
 
-      const notePath = file.replace(/\.md$/i, "");
+      // NFC so accents match whether the file system stored them composed (Windows) or decomposed (macOS).
+      const notePath = file.normalize("NFC").replace(/\.md$/i, "");
       const tags = asStringArray(data.tags);
       const isHome = tags.includes("gardenEntry");
       const slug = isHome ? "" : pathToSlug(notePath);
@@ -66,6 +74,9 @@ export const fsNoteSource: NoteSource = {
         visibility,
         isHome,
         contentClasses: asStringArray(data.contentClasses).flatMap((c) => c.split(/\s+/)),
+        fileHash: sha1(content),
+        source: "file",
+        overridden: false,
       });
     }
     return notes;
@@ -75,7 +86,7 @@ export const fsNoteSource: NoteSource = {
     const map = new Map<string, string>();
     for (const rel of walk(IMAGE_DIR, IMAGE_EXT)) {
       const name = rel.split("/").pop() as string;
-      const key = name.toLowerCase();
+      const key = name.normalize("NFC").toLowerCase();
       if (!map.has(key)) map.set(key, "/img/user/" + rel);
     }
     return map;

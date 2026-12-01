@@ -40,7 +40,7 @@ export function preprocess(note: Note, vault: Vault): string {
 
         if (bang === "!") {
           // Embed: images map to /img/user/..., anything else degrades to a link.
-          const imageUrl = vault.images.get(target.trim().split("/").pop()!.toLowerCase());
+          const imageUrl = vault.images.get(target.trim().split("/").pop()!.normalize("NFC").toLowerCase());
           if (imageUrl) return `![${escapeLabel(base)}](${encodeMarkdownPath(imageUrl)})`;
         }
 
