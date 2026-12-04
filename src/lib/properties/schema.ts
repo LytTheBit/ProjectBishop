@@ -21,7 +21,8 @@ export const normKey = (s: string) => s.normalize("NFC").trim().replace(/\s+/g, 
 
 /** "[[0-Template/Off game/Campagna|x]]" -> "Campagna" */
 export function templateName(frontmatter: Record<string, unknown>): string | null {
-  let raw = frontmatter.Template ?? frontmatter.template;
+  // "Tipo" and "Template" are interchangeable: both name the page type.
+  let raw = frontmatter.Template ?? frontmatter.template ?? frontmatter.Tipo ?? frontmatter.tipo;
   if (Array.isArray(raw)) raw = raw[0];
   if (typeof raw !== "string") return null;
   const inner = raw.replace(/^\s*\[\[|\]\]\s*$/g, "").split("|")[0].split("#")[0];

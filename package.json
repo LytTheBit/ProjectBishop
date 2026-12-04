@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "fix-names": "node scripts/fix-mangled-names.mjs"
+    "fix-names": "node scripts/fix-mangled-names.mjs",
+    "copy-images": "node scripts/copy-images.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -20,6 +21,7 @@
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "js-yaml": "^4.3.2",
+    "leaflet": "^1.9.4",
     "minisearch": "^7.2.0",
     "next": "^15.5.29",
     "react": "^19.3.1",
@@ -32,11 +34,13 @@
     "remark-rehype": "^11.1.2",
     "server-only": "^0.0.1",
     "unified": "^11.0.5",
-    "unist-util-visit": "^5.2.0"
+    "unist-util-visit": "^5.2.0",
+    "vfile": "^6.0.3"
   },
   "devDependencies": {
     "@types/hast": "^3.0.5",
     "@types/js-yaml": "^4.0.9",
+    "@types/leaflet": "^1.9.23",
     "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",

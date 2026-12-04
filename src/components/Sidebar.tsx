@@ -60,6 +60,9 @@ export default function Sidebar({ viewer, tree, current }: { viewer: Viewer; tre
           <ThemeToggle />
         </div>
         <SearchBox />
+        <p className="quick-links">
+          <Link href="/cosmo">✦ Cosmo interattivo</Link>
+        </p>
         <ul className="tree">
           {tree.children.map((c) => (
             <TreeView key={c.path + (c.note ? "#n" : "")} node={c} current={current} />

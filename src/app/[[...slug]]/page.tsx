@@ -6,7 +6,7 @@ import NoteShell from "@/components/NoteShell";
 import { getViewer } from "@/lib/auth/viewer";
 import { extractToc, getVault, noteExists } from "@/lib/content/vault";
 import { getEditMode } from "@/lib/data/permissions";
-import { renderNote } from "@/lib/markdown/render";
+import { renderNoteFull } from "@/lib/markdown/render";
 
 type Params = { slug?: string[] };
 
@@ -39,13 +39,14 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
     notFound();
   }
 
-  const html = await renderNote(note, vault);
+  const { html, maps } = await renderNoteFull(note, vault);
   return (
     <NoteShell
       viewer={viewer}
       tree={vault.tree}
       note={note}
       html={html}
+      maps={maps}
       toc={extractToc(note.body)}
       backlinks={vault.backlinks.get(note.path) ?? []}
       editMode={await getEditMode(viewer, note)}

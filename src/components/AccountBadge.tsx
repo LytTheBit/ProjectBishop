@@ -55,6 +55,9 @@ export default function AccountBadge({ viewer }: { viewer: Viewer }) {
             <li>
               <Link href="/admin/schede">Schede PG</Link>
             </li>
+            <li>
+              <Link href="/admin/mappe">Mappe</Link>
+            </li>
           </>
         )}
       </ul>

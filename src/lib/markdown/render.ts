@@ -6,9 +6,12 @@ import rehypeSanitize, { defaultSchema, type Options as SanitizeOptions } from "
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
 import { visit } from "unist-util-visit";
-import type { Element, Root } from "hast";
+import type { Element, ElementContent, Root } from "hast";
+import type { VFile } from "vfile";
 import { remarkCallouts } from "./callouts";
 import { preprocess } from "./preprocess";
+import { buildMapConfig } from "@/lib/maps/build";
+import type { MapConfig } from "@/lib/maps/types";
 import type { Note } from "@/lib/content/types";
 import type { Vault } from "@/lib/content/vault";
 
@@ -75,7 +78,82 @@ const schema: SanitizeOptions = {
   },
 };
 
-export async function renderNote(note: Note, vault: Vault): Promise<string> {
+export interface RenderResult {
+  html: string;
+  /** Interactive maps found in the page, in order; the HTML holds a placeholder for each. */
+  maps: MapConfig[];
+}
+
+const textOf = (node: any): string =>
+  node.type === "text" ? String(node.value) : (node.children ?? []).map(textOf).join("");
+
+const el = (tagName: string, properties: Element["properties"], children: ElementContent[] = []): Element => ({
+  type: "element",
+  tagName,
+  properties,
+  children,
+});
+const notice = (message: string, error = false) =>
+  el("p", { className: error ? ["notice", "notice-error"] : ["notice"] }, [{ type: "text", value: message }]);
+
+/**
+ * ```mappa  (JSON)  -> placeholder for an interactive map (the browser mounts it)
+ * ```cosmo          -> the 3D Cosmo, as a small embedded view with a link to the full page
+ * Runs after sanitizing, so the elements created here are never user-controlled markup.
+ */
+function rehypeEmbeds(opts: { note: Note; vault: Vault; preview: boolean }) {
+  return (tree: Root, file: VFile) => {
+    const maps: MapConfig[] = [];
+
+    const mapNode = (source: string): Element => {
+      if (opts.preview) return notice("La mappa interattiva compare nella pagina, non nell'anteprima.");
+      let raw: unknown;
+      try {
+        raw = JSON.parse(source);
+      } catch {
+        return notice("Mappa non valida: il JSON ha un errore di sintassi.", true);
+      }
+      const fm = opts.note.frontmatter;
+      const built = buildMapConfig(raw, {
+        vault: opts.vault,
+        note: opts.note,
+        defaults: { width: fm.mapWidth, height: fm.mapHeight, zoomOut: fm.mapZoomOut },
+      });
+      if (!built.ok) return notice(`Mappa non valida: ${built.error}.`, true);
+      maps.push(built.config);
+      return el("div", { className: ["embed-map"], dataEmbed: "map", dataIndex: String(maps.length - 1) });
+    };
+
+    const cosmoNode = (source: string): Element => {
+      if (opts.preview) return notice("Il Cosmo interattivo compare nella pagina, non nell'anteprima.");
+      const wanted = Number(/altezza\s*:\s*(\d+)/i.exec(source)?.[1]);
+      const height = Number.isFinite(wanted) ? Math.min(900, Math.max(240, wanted)) : 480;
+      return el("div", { className: ["embed-cosmo"] }, [
+        el("iframe", {
+          src: "/cosmo.html?mini=1",
+          title: "Cosmo di Harret, vista interattiva",
+          loading: "lazy",
+          style: `height:${height}px`,
+        }),
+        el("p", { className: ["embed-caption"] }, [
+          el("a", { href: "/cosmo" }, [{ type: "text", value: "Apri il Cosmo a schermo intero" }]),
+        ]),
+      ]);
+    };
+
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "pre" || !parent || index === undefined) return;
+      const code = node.children.find((c): c is Element => c.type === "element" && c.tagName === "code");
+      const lang = (code?.properties?.className as string[] | undefined)?.find((c) => c.startsWith("language-"));
+      if (lang !== "language-mappa" && lang !== "language-cosmo") return;
+      parent.children[index] = lang === "language-mappa" ? mapNode(textOf(code)) : cosmoNode(textOf(code));
+    });
+
+    file.data.maps = maps;
+  };
+}
+
+async function run(note: Note, vault: Vault, preview: boolean): Promise<RenderResult> {
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
@@ -85,7 +163,16 @@ export async function renderNote(note: Note, vault: Vault): Promise<string> {
     .use(rehypeSanitize, schema)
     .use(rehypeSlug)
     .use(rehypeFinish)
+    .use(rehypeEmbeds, { note, vault, preview })
     .use(rehypeStringify)
     .process(preprocess(note, vault));
-  return String(file);
+  return { html: String(file), maps: (file.data.maps as MapConfig[] | undefined) ?? [] };
+}
+
+/** Page rendering: HTML plus the interactive maps found in it. */
+export const renderNoteFull = (note: Note, vault: Vault) => run(note, vault, false);
+
+/** Editor preview: HTML only (maps and the Cosmo are replaced by a short notice). */
+export async function renderNote(note: Note, vault: Vault): Promise<string> {
+  return (await run(note, vault, true)).html;
 }

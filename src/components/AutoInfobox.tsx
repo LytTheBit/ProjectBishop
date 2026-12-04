@@ -4,7 +4,7 @@ import type { Note } from "@/lib/content/types";
 import { GithubSlugger, type Vault } from "@/lib/content/vault";
 import { encodeMarkdownPath } from "@/lib/content/slug";
 import { typeOf, type FieldDef } from "@/lib/properties/schema";
-import { formatDate, itemsOf, toIsoDate } from "@/lib/properties/values";
+import { formatDate, itemsOf, toBool, toIsoDate } from "@/lib/properties/values";
 
 const LINK_RE = /\[\[([^\]|#]+?)(?:#([^\]|]+?))?(?:\|([^\]]+?))?\]\]/g;
 
@@ -38,7 +38,10 @@ function InlineText({ text, vault }: { text: string; vault: Vault }) {
 }
 
 function renderItem(raw: unknown, field: FieldDef, vault: Vault): ReactNode {
-  if (typeof raw === "boolean") return raw ? "Sì" : "No";
+  if (field.type === "bool" || typeof raw === "boolean") {
+    const b = toBool(raw);
+    if (b !== null) return b ? "Sì" : "No";
+  }
   if (field.type === "date") {
     const iso = toIsoDate(raw);
     if (iso) return formatDate(iso);

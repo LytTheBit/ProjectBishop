@@ -1,6 +1,7 @@
 import { encodeMarkdownPath } from "@/lib/content/slug";
 import { GithubSlugger, WIKILINK_RE, type Vault } from "@/lib/content/vault";
 import type { Note } from "@/lib/content/types";
+import { convertLegacyMap } from "@/lib/maps/build";
 import { expandLists } from "./lists";
 
 const escapeLabel = (s: string) => s.replace(/([[\]])/g, "\\$1");
@@ -26,7 +27,7 @@ function outsideFences(md: string, fn: (chunk: string) => string): string {
  *  - leftover "{ .class }" attribute lines are dropped.
  */
 export function preprocess(note: Note, vault: Vault): string {
-  return outsideFences(expandLists(note.body, note, vault), (chunk) => {
+  return outsideFences(expandLists(convertLegacyMap(note.body, note), note, vault), (chunk) => {
     let md = chunk;
 
     md = md.replace(/`=\s*this\[\s*"([^"]+)"\s*\]`/g, (_, key: string) =>

@@ -21,6 +21,19 @@ export function formatDate(iso: string): string {
   return new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 }
 
+const TRUE_WORDS = new Set(["true", "vero", "sì", "si", "s", "yes", "y", "on", "1"]);
+const FALSE_WORDS = new Set(["false", "falso", "no", "n", "off", "0"]);
+
+/** Understands real booleans and the words used in notes ("Sì", "No", "true"...). null = not a yes/no value. */
+export function toBool(raw: unknown): boolean | null {
+  const v = Array.isArray(raw) ? raw[0] : raw;
+  if (typeof v === "boolean") return v;
+  if (typeof v === "number") return v === 1 ? true : v === 0 ? false : null;
+  if (typeof v !== "string") return null;
+  const w = v.trim().toLowerCase();
+  return TRUE_WORDS.has(w) ? true : FALSE_WORDS.has(w) ? false : null;
+}
+
 export const isEmpty = (v: unknown) =>
   v === null || v === undefined || v === "" || (Array.isArray(v) && v.every(isEmpty));
 
@@ -39,7 +52,10 @@ export function valueToText(raw: unknown, type?: FieldType): string {
         const iso = toIsoDate(v);
         if (iso) return formatDate(iso);
       }
-      if (typeof v === "boolean") return v ? "Sì" : "No";
+      if (type === "bool" || typeof v === "boolean") {
+        const b = toBool(v);
+        if (b !== null) return b ? "Sì" : "No";
+      }
       return String(v).replace(WIKILINK_INLINE, (_, target: string, alias?: string) =>
         (alias ?? target.split("/").pop() ?? target).trim(),
       );
@@ -57,7 +73,7 @@ export function canonical(raw: unknown, type: FieldType): unknown {
       return Number.isFinite(n) ? n : null;
     }
     case "bool":
-      return items[0] === true || items[0] === "true" || items[0] === "on";
+      return toBool(items[0]) === true;
     case "date":
       return toIsoDate(items[0]) ?? String(items[0]);
     case "link":

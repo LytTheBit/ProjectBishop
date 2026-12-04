@@ -11,6 +11,8 @@ import type { Note, TreeNode } from "./types";
 export const WIKILINK_RE = /(!?)\[\[([^\]|\\#]+?)(?:#([^\]|\\]+?))?(?:\\?\|([^\]]+?))?\]\]/g;
 
 export interface Vault {
+  /** The role this view was built for (hidden content is already filtered out). */
+  role: Role;
   notes: Note[];
   bySlug: Map<string, Note>;
   home?: Note;
@@ -53,7 +55,7 @@ function buildTree(notes: Note[]): TreeNode {
   return root;
 }
 
-function buildVault(notes: Note[], images: Map<string, string>): Vault {
+function buildVault(notes: Note[], images: Map<string, string>, role: Role): Vault {
   const byPath = new Map<string, Note>();
   const byName = new Map<string, Note[]>();
   const byAlias = new Map<string, Note>();
@@ -93,7 +95,7 @@ function buildVault(notes: Note[], images: Map<string, string>): Vault {
     }
   }
 
-  return { notes, bySlug, home: notes.find((n) => n.isHome), images, backlinks, tree: buildTree(notes), resolve };
+  return { role, notes, bySlug, home: notes.find((n) => n.isHome), images, backlinks, tree: buildTree(notes), resolve };
 }
 
 /** Removes master-only properties (secrets) so they never reach players, guests, search or backlinks. */
@@ -174,6 +176,7 @@ export const getVault = cache(async (role: Role): Promise<Vault> => {
   return buildVault(
     merged.filter((n) => canSee(role, n.visibility)).map((n) => redactNote(n, role)),
     files.images,
+    role,
   );
 });
 

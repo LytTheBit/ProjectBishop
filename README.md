@@ -87,6 +87,66 @@ mostra: Sessione numero, Data sessione
 
 Dates: use `2026-11-15` (Obsidian's Date type); `15/11/2026` is also understood.
 
+## Images
+
+The site looks for images in **`public/img/user/`** (the old Digital Garden site called it
+`src/site/img/user/`). Keep the same folder names as in your vault, e.g. `public/img/user/(0) Immagini/...`.
+Copy them with Explorer, or with the helper (it skips files already there):
+
+```bash
+npm run copy-images -- "C:\path\to\old-site\src\site\img\user\(0) Immagini"
+```
+
+Restart `npm run dev` afterwards (the image list is read at start-up). Embeds (`![[Foto.png]]`) find an
+image by its file name, so names must be unique. Before publishing, compress the images or move them to
+a storage service: hundreds of MB inside the repository and every deploy is a lot.
+
+## Maps
+
+An interactive map is a fenced block in a note:
+
+````
+```mappa
+{
+  "width": 1600, "height": 2263, "zoomOut": 1,
+  "layers": [
+    {"label": "Politica", "image": "Mappa-Politica.png"},
+    {"label": "Geografica", "image": "Mappa-Geografica.png"},
+    {"label": "Temperature", "image": "Mappa-Temperature.png", "overlay": true, "opacity": 0.5}
+  ],
+  "tags": {
+    "Città": {"icon": "building-community", "color": "#8b5a2b"},
+    "Regni": {"kind": "region", "color": "#c9302c", "fillColor": "#e8a33d"}
+  },
+  "markers": [
+    {"name": "Castel Wissen", "x": 520, "y": 520, "tag": "Città", "link": "[[Accademia di Wissen]]", "note": "Sede dell'Accademia"}
+  ],
+  "regions": [
+    {"name": "Regno del Nord", "tag": "Regni", "points": [{"x":200,"y":300},{"x":700,"y":300},{"x":700,"y":700}], "link": "[[Il Regno]]"}
+  ]
+}
+```
+````
+
+- **Layers**: base maps replace each other; `"overlay": true` layers are switched on top. All must have the
+  same proportions; `x`/`y` are pixels of the first base map. `image` is a file name from `public/img/user`.
+- **Tags** group points or regions; the map shows a button per tag to show/hide it. A tag can set a default
+  `icon` (see `src/lib/maps/icons.ts`, 43 Tabler icons), `color` and `fillColor`; an item can override them.
+- **link** is a `[[page]]`, a site path, an old permalink or an https address; links to pages a visitor cannot
+  see are dropped. `"visibility": "players"` or `"dm"` on an item hides it from other roles.
+- Old notes with the raw `<div id="map-canvas">` + `<script id="map-data">` (size in `mapWidth`/`mapHeight`)
+  keep working: they are converted on the fly.
+
+**Editor** (master only, `/admin/mappe`): add layers, draw points and regions (new vertices snap to existing
+ones, so shared borders stay exact), pick icons and colours, link pages, organise tags, then copy the
+generated block into the note. Your work is kept in the browser while you edit; the note is the source of truth.
+
+## Cosmo
+
+`public/cosmo.html` is the interactive Cosmo (three.js, served from `public/vendor/`). It is at `/cosmo`,
+and any note can show a small version with a `cosmo` block (optional `altezza: 500`). Which page each body
+opens is set in `config/cosmo-links.yaml`; bodies whose page is missing or not visible simply have no link.
+
 ## How web edits work
 
 Your vault files stay the source of truth. A web edit (approved proposal, master edit, or a
@@ -111,7 +171,7 @@ player, bronze spectator.
   the folders in `PRIVATE_IMAGE_PREFIXES`. Other private images will move to Supabase Storage later.
 - Avatars are public (they appear next to comments that guests can read).
 - Keep the GitHub repo **private**: `content/` holds the DM notes.
-- Top-level names `admin`, `api`, `login`, `auth`, `modifica`, `nuova-pagina`, `proposte`, `profilo`, `img` are used by the app; a vault folder with one of these names would not be reachable.
+- Top-level names `admin`, `api`, `login`, `auth`, `modifica`, `nuova-pagina`, `proposte`, `profilo`, `cosmo`, `vendor`, `img` are used by the app; a vault folder with one of these names would not be reachable.
 
 ## Publishing rules
 
@@ -137,4 +197,4 @@ inline Dataview `` `= this["Field"]` ``. Raw HTML is never rendered.
 ## Roadmap
 
 1. Reader ✔ · 2. Accounts and roles ✔ · 3. Comments, proposals, sheet editing ✔ ·
-4. Guest mode, avatars, properties ✔ · 5. Map and Cosmo · 6. Calendars · 7. Obsidian sync.
+4. Guest mode, avatars, properties ✔ · 5. Map and Cosmo ✔ · 6. Calendars · 7. Obsidian sync.

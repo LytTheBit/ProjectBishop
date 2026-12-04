@@ -9,6 +9,7 @@ import { canUseDatabase, canWrite } from "@/lib/data/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { valueToText } from "@/lib/properties/values";
 import { typeOf } from "@/lib/properties/schema";
+import ClearQuery from "@/components/ClearQuery";
 import { approveRevision, rejectRevision } from "./actions";
 
 export const metadata: Metadata = { title: "Proposte" };
@@ -57,7 +58,12 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
   return (
     <NoteShell viewer={viewer} tree={vault.tree}>
       <h1 className="page-title">Proposte</h1>
-      {inviata && <p className="notice">Proposta inviata. Il Master la leggerà appena possibile.</p>}
+      {inviata && (
+        <>
+          <p className="notice">Proposta inviata. Il Master la leggerà appena possibile.</p>
+          <ClearQuery to="/proposte" />
+        </>
+      )}
 
       <h2 className="section-title">{isMaster ? "Da rivedere" : "In attesa"}</h2>
       {pending.length === 0 && <p>Nessuna proposta in attesa.</p>}
@@ -100,7 +106,7 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
                             const before = r.kind === "edit" ? valueToText(effective?.frontmatter[k], type) : "";
                             return (
                               <li key={k}>
-                                {k}: {before && <del>{before}</del>} {before && "→"} <ins>{valueToText(v, type) || "(vuoto)"}</ins>
+                                {k === "Template" ? "Tipo" : k}: {before && <del>{before}</del>} {before && "→"} <ins>{valueToText(v, type) || "(vuoto)"}</ins>
                               </li>
                             );
                           })}

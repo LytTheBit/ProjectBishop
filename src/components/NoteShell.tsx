@@ -1,5 +1,7 @@
 import Link from "next/link";
+import ArticleEmbeds from "./embeds/ArticleEmbeds";
 import Sidebar from "./Sidebar";
+import type { MapConfig } from "@/lib/maps/types";
 import type { Viewer } from "@/lib/auth/roles";
 import type { EditMode } from "@/lib/data/permissions";
 import type { Note, TreeNode } from "@/lib/content/types";
@@ -15,15 +17,19 @@ interface Props {
   editMode?: EditMode | null;
   /** Automatic infobox, drawn from the properties. */
   infobox?: React.ReactNode;
+  /** Interactive maps of the page (placeholders in the HTML). */
+  maps?: MapConfig[];
+  /** Full-width layout without the right column (Cosmo). */
+  wide?: boolean;
   children?: React.ReactNode;
 }
 
-export default function NoteShell({ viewer, tree, note, html, toc = [], backlinks = [], editMode = null, infobox = null, children }: Props) {
+export default function NoteShell({ viewer, tree, note, html, toc = [], backlinks = [], editMode = null, infobox = null, maps = [], wide = false, children }: Props) {
   return (
-    <div className="shell">
+    <div className={wide ? "shell shell-wide" : "shell"}>
       <Sidebar viewer={viewer} tree={tree} current={note?.path ?? ""} />
 
-      <main className="main">
+      <main className={wide ? "main main-wide" : "main"}>
         {note && editMode && (
           <div className="page-actions">
             <Link href={note.isHome ? "/modifica" : `/modifica/${note.slug}`} className="button button-small">
@@ -40,11 +46,13 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
               className={["prose", ...note.contentClasses].join(" ")}
               dangerouslySetInnerHTML={{ __html: html }}
             />
+            {maps.length > 0 && <ArticleEmbeds key={note.path} maps={maps} />}
           </div>
         )}
         {children}
       </main>
 
+      {!wide && (
       <aside className="rail" aria-label="In questa pagina">
         {toc.length > 0 && (
           <section>
@@ -71,6 +79,7 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
           </section>
         )}
       </aside>
+      )}
     </div>
   );
 }

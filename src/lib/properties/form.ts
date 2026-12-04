@@ -1,5 +1,5 @@
 import { getNoteTypes, type FieldDef, type FieldType, type NoteType } from "./schema";
-import { canonical, coerceFormValue, itemsOf, toIsoDate } from "./values";
+import { canonical, coerceFormValue, itemsOf, toBool, toIsoDate } from "./values";
 
 /** Fields the current person may change from the web (images are not editable here). */
 export function editableFields(type: NoteType | undefined, isMaster: boolean): FieldDef[] {
@@ -21,7 +21,7 @@ export function readProps(formData: FormData, type: NoteType | undefined, isMast
 }
 
 const same = (a: unknown, b: unknown, type: FieldType) =>
-  type === "bool" ? (a === true) === (b === true) : JSON.stringify(canonical(a, type)) === JSON.stringify(canonical(b, type));
+  type === "bool" ? (toBool(a) === true) === (toBool(b) === true) : JSON.stringify(canonical(a, type)) === JSON.stringify(canonical(b, type));
 
 /** Only the properties that really changed compared with the current frontmatter. */
 export function diffProps(
@@ -45,7 +45,7 @@ export function initialFormValues(frontmatter: Record<string, unknown>, fields: 
   const out: Record<string, FormValue> = {};
   for (const f of fields) {
     const items = itemsOf(frontmatter[f.key]);
-    if (f.type === "bool") out[f.key] = items[0] === true || items[0] === "true";
+    if (f.type === "bool") out[f.key] = toBool(items[0]) === true;
     else if (f.type === "link" || f.type === "links") out[f.key] = items.map(String);
     else if (f.type === "date") out[f.key] = items.length ? (toIsoDate(items[0]) ?? "") : "";
     else out[f.key] = items.map(String).join(", ");

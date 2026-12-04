@@ -1,4 +1,4 @@
-# Page types, keyed by the `Template` property ("[[PG]]" -> PG).
+# Page types, keyed by the `Template` (or `Tipo`, same thing) property ("[[PG]]" -> PG).
 # They drive three things: the automatic infobox, the typed form in the web editor,
 # and `lista` blocks. Notes with a hand-written infobox keep it.
 #
@@ -151,7 +151,7 @@ types:
       - Immagine: image
       - Tipo di Oggetto
       - Rarità
-      - Unico
+      - Unico: bool
       - Possessori: links
       - Campagne: links
 
