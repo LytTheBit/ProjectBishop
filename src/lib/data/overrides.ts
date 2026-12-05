@@ -8,6 +8,9 @@ export interface Override {
   frontmatter: Record<string, unknown>;
   file_hash: string | null;
   visibility: Visibility;
+  /** Current title when the page was renamed (null = the original file name). */
+  title: string | null;
+  former_titles: string[];
 }
 
 /** Latest approved web edit per note. Failures degrade to "no overrides" so reading never breaks. */
@@ -16,7 +19,7 @@ export async function loadOverrides(): Promise<Override[]> {
   try {
     const { data, error } = await createAdminClient()
       .from("note_overrides")
-      .select("note_path, kind, body, frontmatter, file_hash, visibility");
+      .select("note_path, kind, body, frontmatter, file_hash, visibility, title, former_titles");
     if (error) throw error;
     return (data ?? []) as Override[];
   } catch (err) {

@@ -548,3 +548,7 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 .pdf-book-title { font-family: var(--font-display); font-size: 1.05rem; color: var(--seal); text-transform: capitalize; }
 .pdf-book-controls { display: inline-flex; align-items: center; gap: 0.5rem; }
 .pdf-book-count { min-width: 4rem; text-align: center; color: var(--muted); }
+
+/* ----------------------- Embedded external pages ---------------------- */
+.embed-frame { margin: 1.25rem 0; }
+.embed-frame iframe { display: block; width: 100%; height: var(--h, 700px); border: 1px solid var(--rule); background: var(--panel); }

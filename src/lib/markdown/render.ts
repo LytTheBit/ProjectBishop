@@ -16,6 +16,7 @@ import { buildMapConfig } from "@/lib/maps/build";
 import type { MapConfig } from "@/lib/maps/types";
 import { UPLOAD_BUCKET } from "@/lib/uploads";
 import { supabaseUrl } from "@/lib/supabase/config";
+import { safeEmbedUrl } from "@/lib/embedHosts";
 import type { PdfConfig } from "@/lib/uploads";
 import type { Note } from "@/lib/content/types";
 import type { Vault } from "@/lib/content/vault";
@@ -161,13 +162,41 @@ function rehypeEmbeds(opts: { note: Note; vault: Vault; preview: boolean }) {
       ]);
     };
 
+    // ```incorpora  (url, altezza: N) -> another site's page in a frame (OneDrive, Google Drive...).
+    const frameNode = (source: string): Element => {
+      const url = safeEmbedUrl(source.split("\n")[0] ?? "");
+      if (!url) return notice("Link da incorporare non valido: sono ammessi OneDrive, SharePoint, Google Drive e YouTube (https).", true);
+      const wanted = Number(/altezza\s*:\s*(\d+)/i.exec(source)?.[1]);
+      const height = Number.isFinite(wanted) && wanted > 0 ? Math.min(1400, Math.max(300, wanted)) : 700;
+      const link = el("a", { href: url }, [{ type: "text", value: "Apri in una nuova scheda" }]);
+      if (opts.preview) return el("p", { className: ["embed-pdf-link"] }, [link, { type: "text", value: " — nella pagina compare incorporato." }]);
+      return el("div", { className: ["embed-frame"] }, [
+        el("iframe", {
+          src: url,
+          title: "Contenuto incorporato",
+          loading: "lazy",
+          allowFullScreen: true,
+          referrerPolicy: "no-referrer",
+          sandbox: ["allow-scripts", "allow-same-origin", "allow-popups", "allow-forms", "allow-downloads"],
+          style: `--h:${height}px`,
+        }),
+        el("p", { className: ["embed-caption"] }, [link]),
+      ]);
+    };
+
     visit(tree, "element", (node: Element, index, parent) => {
       if (node.tagName !== "pre" || !parent || index === undefined) return;
       const code = node.children.find((c): c is Element => c.type === "element" && c.tagName === "code");
       const lang = (code?.properties?.className as string[] | undefined)?.find((c) => c.startsWith("language-"));
-      if (lang !== "language-mappa" && lang !== "language-cosmo" && lang !== "language-pdf") return;
+      if (!["language-mappa", "language-cosmo", "language-pdf", "language-incorpora"].includes(lang ?? "")) return;
       parent.children[index] =
-        lang === "language-mappa" ? mapNode(textOf(code)) : lang === "language-pdf" ? pdfNode(textOf(code)) : cosmoNode(textOf(code));
+        lang === "language-mappa"
+          ? mapNode(textOf(code))
+          : lang === "language-pdf"
+            ? pdfNode(textOf(code))
+            : lang === "language-incorpora"
+              ? frameNode(textOf(code))
+              : cosmoNode(textOf(code));
     });
 
     file.data.maps = maps;

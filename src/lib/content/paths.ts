@@ -32,3 +32,13 @@ export function buildNewPath(folder: string, title: string): { path: string } | 
   }
   return { path: segments.join("/") };
 }
+
+/** Validates a new title for an existing page (the folder never changes on a rename). */
+export function cleanTitle(raw: string, isRoot: boolean): { title: string } | { error: string } {
+  const title = cleanSegment(raw.replace(/\//g, " "));
+  if (!title) return { error: "Il titolo non può essere vuoto." };
+  if (title.startsWith(".")) return { error: "Titolo non valido." };
+  if (title.length > MAX_SEGMENT) return { error: "Il titolo è troppo lungo (massimo 100 caratteri)." };
+  if (isRoot && RESERVED_ROOTS.has(slugSegment(title))) return { error: `Il nome "${title}" è riservato: scegli un altro titolo.` };
+  return { title };
+}

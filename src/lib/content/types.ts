@@ -21,6 +21,8 @@ export interface Note {
   source: "file" | "db";
   /** True when an approved web edit replaces the file's body. */
   overridden: boolean;
+  /** Earlier titles of a renamed page (old [[links]] and URLs keep working). */
+  formerTitles?: string[];
 }
 
 export interface TreeNode {

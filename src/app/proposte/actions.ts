@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { getViewer } from "@/lib/auth/viewer";
-import { getFileNote } from "@/lib/content/vault";
+import { getAllNotes, getFileNote } from "@/lib/content/vault";
+import { pathToSlug } from "@/lib/content/slug";
 import { createClient } from "@/lib/supabase/server";
 
 async function requireMaster() {
@@ -24,6 +25,12 @@ export async function approveRevision(formData: FormData) {
   const file = await getFileNote(rev.note_path);
   if (rev.kind === "edit" && (!file || file.fileHash !== rev.file_hash)) return;
   if (rev.kind === "new" && file) return;
+
+  // A rename must not take the URL of another page.
+  if (rev.title) {
+    const slug = pathToSlug([...rev.note_path.split("/").slice(0, -1), rev.title].join("/"));
+    if ((await getAllNotes()).some((n) => n.path !== rev.note_path && n.slug === slug)) return;
+  }
 
   const requested = String(formData.get("visibility") ?? "");
   const visibility =

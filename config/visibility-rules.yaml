@@ -12,3 +12,5 @@ templates:
 # By folder (prefix, relative to the vault root). The longest matching prefix wins.
 folders:
   "Giocatori/": players
+  # Rulebooks are not mine to publish: only players and the master read them.
+  "Regolamento/": players

@@ -3,6 +3,8 @@ import { GithubSlugger, WIKILINK_RE, type Vault } from "@/lib/content/vault";
 import type { Note } from "@/lib/content/types";
 import { convertLegacyMap } from "@/lib/maps/build";
 import { expandLists } from "./lists";
+import { linkLabel } from "@/lib/content/rename";
+import { safeEmbedUrl } from "@/lib/embedHosts";
 import { UPLOAD_PREFIX, isPdfPath, uploadUrl } from "@/lib/uploads";
 
 const escapeLabel = (s: string) => s.replace(/([[\]])/g, "\\$1");
@@ -34,13 +36,27 @@ function convertLegacyCosmo(body: string): string {
 }
 
 /**
+ * Old notes embed big files (rulebooks on OneDrive...) with a raw <iframe>. Raw HTML is never
+ * rendered, so an iframe pointing to an allowed site becomes an ```incorpora block (see render.ts).
+ */
+function convertLegacyIframes(body: string): string {
+  return body.replace(/<iframe\b[^>]*>\s*(?:<\/iframe>)?/gi, (tag) => {
+    const src = /\bsrc\s*=\s*(["'])(.*?)\1/i.exec(tag)?.[2];
+    const url = src ? safeEmbedUrl(src.replace(/&amp;/g, "&")) : null;
+    if (!url) return tag;
+    const height = /\bheight\s*=\s*["']?(\d+)/i.exec(tag)?.[1];
+    return `\n\n\`\`\`incorpora\n${url}${height ? `\naltezza: ${height}` : ""}\n\`\`\`\n\n`;
+  });
+}
+
+/**
  * Turns Obsidian-flavoured markdown into plain CommonMark+GFM:
  *  - wikilinks / embeds become normal links and images (dead links are tagged),
  *  - inline Dataview `= this["Field"]` is replaced with the frontmatter value,
  *  - leftover "{ .class }" attribute lines are dropped.
  */
 export function preprocess(note: Note, vault: Vault): string {
-  return outsideFences(expandLists(convertLegacyCosmo(convertLegacyMap(note.body, note)), note, vault), (chunk) => {
+  return outsideFences(expandLists(convertLegacyIframes(convertLegacyCosmo(convertLegacyMap(note.body, note))), note, vault), (chunk) => {
     let md = chunk;
 
     md = md.replace(/`=\s*this\[\s*"([^"]+)"\s*\]`/g, (_, key: string) =>
@@ -73,8 +89,9 @@ export function preprocess(note: Note, vault: Vault): string {
           if (imageUrl) return `![${escapeLabel(extra ? `${base}|${extra}` : base)}](<${encodeMarkdownPath(imageUrl)}>)`;
         }
 
-        const label = escapeLabel(alias ?? (heading ? `${base} > ${heading}` : base));
         const found = vault.resolve(target);
+        const shown = linkLabel(base, found);
+        const label = escapeLabel(alias ?? (heading ? `${shown} > ${heading}` : shown));
         if (!found) return `[${label}](# "wikilink-dead")`;
 
         const anchor = heading ? "#" + new GithubSlugger().slug(heading) : "";

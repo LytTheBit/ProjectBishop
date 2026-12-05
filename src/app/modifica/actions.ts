@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth/viewer";
 import type { Visibility } from "@/lib/content/types";
-import { buildNewPath } from "@/lib/content/paths";
+import { buildNewPath, cleanTitle } from "@/lib/content/paths";
 import { pathToSlug } from "@/lib/content/slug";
 import { getAllNotes, getVault } from "@/lib/content/vault";
 import { resolveVisibility } from "@/lib/content/visibility";
@@ -49,7 +49,6 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
   const isMaster = viewer.role === "master";
   const full = (await getAllNotes()).find((n) => n.path === note.path) ?? note;
   const patch = diffProps(full.frontmatter, readProps(formData, typeOf(note.frontmatter), isMaster), typeOf(note.frontmatter));
-  if (body === note.body && Object.keys(patch).length === 0) return { error: "Non hai cambiato nulla." };
 
   // A page that only exists in the database stores its whole frontmatter; a file stores just the patch.
   const frontmatter =
@@ -57,10 +56,29 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
       ? Object.fromEntries(Object.entries({ ...full.frontmatter, ...patch }).filter(([, v]) => v !== null && v !== undefined))
       : patch;
 
+  // Rename: the page keeps its path (its stable id); the title, URL and links follow the new name.
+  const dir = note.path.split("/").slice(0, -1);
+  const original = note.path.split("/").pop() as string;
+  let title = note.title;
+  if (!note.isHome && formData.has("title")) {
+    const clean = cleanTitle(String(formData.get("title") ?? ""), dir.length === 0);
+    if ("error" in clean) return { error: clean.error };
+    title = clean.title;
+  }
+  const renamed = title !== note.title;
+  const newSlug = pathToSlug([...dir, title].join("/"));
+  if (renamed && (await getAllNotes()).some((n) => n.path !== note.path && n.slug === newSlug)) {
+    return { error: "Esiste già una pagina con questo titolo. Scegline un altro." };
+  }
+  const formerTitles = renamed ? [...new Set([...(note.formerTitles ?? []), note.title])].filter((t) => t !== title) : (note.formerTitles ?? []);
+  if (body === note.body && Object.keys(patch).length === 0 && !renamed) return { error: "Non hai cambiato nulla." };
+
   const now = new Date().toISOString();
   const supabase = await createClient();
   const { error } = await supabase.from("note_revisions").insert({
     note_path: note.path,
+    title: title === original ? null : title,
+    former_titles: formerTitles.slice(-30),
     kind: note.source === "db" ? "new" : "edit",
     body,
     file_hash: note.fileHash,
@@ -74,7 +92,7 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
   });
   if (error) return { error: "Salvataggio non riuscito. Riprova." };
 
-  redirect(mode === "direct" ? (note.isHome ? "/" : note.url) : "/proposte?inviata=1");
+  redirect(mode === "direct" ? (note.isHome ? "/" : "/" + newSlug) : "/proposte?inviata=1");
 }
 
 /** A page that does not exist yet: live at once for the master, a proposal for players. */

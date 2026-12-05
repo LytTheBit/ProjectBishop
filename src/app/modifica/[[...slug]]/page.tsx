@@ -41,9 +41,17 @@ export default async function EditPage({ params }: { params: Promise<{ slug?: st
           : "Il Master leggerà la tua proposta prima di pubblicarla. Puoi seguirne lo stato in “Proposte”."}{" "}
         Scrivi in Markdown, come in Obsidian: <code>[[Pagina]]</code> per i link, <code>## Titolo</code> per le sezioni.
         Le proprietà della pagina si cambiano nel modulo qui sotto; tag e visibilità si gestiscono in Obsidian.{" "}
-        <Link href={note.isHome ? "/" : note.url}>Annulla</Link>
       </p>
-      <NoteEditor action={saveNote} preview={previewMarkdown} path={note.path} initialBody={note.body} mode={mode} userId={viewer.user!.id}>
+      <NoteEditor action={saveNote} preview={previewMarkdown} path={note.path} initialBody={note.body} mode={mode} userId={viewer.user!.id} cancelHref={note.isHome ? "/" : note.url}>
+        {!note.isHome && (
+          <div className="editor-fields">
+            <label>
+              Titolo
+              <input type="text" name="title" defaultValue={note.title} maxLength={100} required />
+              <span className="hint">Se lo cambi, i link nelle altre pagine continuano a funzionare e mostrano il nuovo nome.</span>
+            </label>
+          </div>
+        )}
         <PropertiesForm
           fields={fields.map((f) => ({ key: f.key, type: f.type }))}
           initial={initialFormValues(note.frontmatter, fields)}

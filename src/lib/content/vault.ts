@@ -21,6 +21,8 @@ export interface Vault {
   tree: TreeNode;
   /** Resolves a wikilink target ("Folder/Page" or just "Page", alias allowed). */
   resolve(target: string): Note | undefined;
+  /** URL slugs a renamed page used to have -> the page (for redirects). */
+  byFormerSlug: Map<string, Note>;
 }
 
 const normalize = (s: string) =>
@@ -35,9 +37,11 @@ function buildTree(notes: Note[]): TreeNode {
     parts.forEach((part, i) => {
       const pathSoFar = parts.slice(0, i + 1).join("/");
       const isLeaf = i === parts.length - 1;
-      let child = cursor.children.find((c) => c.name === part && !!c.note === isLeaf);
+      // Leaves show the page's current title (it can differ from the file name after a rename).
+      const label = isLeaf ? note.title : part;
+      let child = cursor.children.find((c) => c.path === pathSoFar && !!c.note === isLeaf);
       if (!child) {
-        child = { name: part, path: pathSoFar, children: [] };
+        child = { name: label, path: pathSoFar, children: [] };
         cursor.children.push(child);
       }
       if (isLeaf) child.note = note;
@@ -95,7 +99,16 @@ function buildVault(notes: Note[], images: Map<string, string>, role: Role): Vau
     }
   }
 
-  return { role, notes, bySlug, home: notes.find((n) => n.isHome), images, backlinks, tree: buildTree(notes), resolve };
+  const byFormerSlug = new Map<string, Note>();
+  for (const n of notes) {
+    const dir = n.path.split("/").slice(0, -1);
+    for (const former of n.formerTitles ?? []) {
+      const slug = pathToSlug([...dir, former].join("/"));
+      if (!bySlug.has(slug)) byFormerSlug.set(slug, n);
+    }
+  }
+
+  return { role, notes, bySlug, home: notes.find((n) => n.isHome), images, backlinks, tree: buildTree(notes), resolve, byFormerSlug };
 }
 
 /** Removes master-only properties (secrets) so they never reach players, guests, search or backlinks. */
@@ -120,6 +133,26 @@ export function redactNote(note: Note, role: Role): Note {
  *    (otherwise the file, edited in Obsidian, wins and the overlay is ignored as stale);
  *  - "new": adds a page that has no file.
  */
+/** Applies a rename: new title, slug and URL; the old names stay as aliases and former titles. */
+function retitle(note: Note, title: string, former: string[], slugs: Set<string>): Note {
+  if (note.isHome) return note;
+  const original = note.path.split("/").pop() as string;
+  const dir = note.path.split("/").slice(0, -1);
+  const slug = pathToSlug([...dir, title].join("/"));
+  if (slug !== note.slug && slugs.has(slug)) return note; // clashes with another page: ignore the rename
+  const formerTitles = [...new Set([...former, original])].filter((t) => t !== title);
+  slugs.delete(note.slug);
+  slugs.add(slug);
+  return {
+    ...note,
+    title,
+    slug,
+    url: "/" + slug,
+    aliases: [...new Set([...note.aliases, ...formerTitles])],
+    formerTitles,
+  };
+}
+
 export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
   const out = new Map(files.map((n) => [n.path, n]));
   const slugs = new Set(files.map((n) => n.slug));
@@ -129,12 +162,13 @@ export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
     if (o.kind === "edit") {
       if (!file || file.fileHash !== o.file_hash) continue;
       // Web-edited properties are a patch over the file's frontmatter.
-      out.set(file.path, { ...file, body: o.body, frontmatter: { ...file.frontmatter, ...o.frontmatter }, overridden: true });
+      const edited: Note = { ...file, body: o.body, frontmatter: { ...file.frontmatter, ...o.frontmatter }, overridden: true };
+      out.set(file.path, o.title ? retitle(edited, o.title, o.former_titles ?? [], slugs) : edited);
     } else {
       const slug = pathToSlug(o.note_path);
       if (file || slugs.has(slug)) continue; // a real file with that name wins
       slugs.add(slug);
-      out.set(o.note_path, {
+      const created: Note = {
         path: o.note_path,
         slug,
         url: "/" + slug,
@@ -149,7 +183,8 @@ export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
         fileHash: null,
         source: "db",
         overridden: false,
-      });
+      };
+      out.set(o.note_path, o.title ? retitle(created, o.title, o.former_titles ?? [], slugs) : created);
     }
   }
   return [...out.values()];

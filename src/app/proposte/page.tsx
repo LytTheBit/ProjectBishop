@@ -18,6 +18,7 @@ export const dynamic = "force-dynamic";
 interface Revision {
   id: string;
   note_path: string;
+  title: string | null;
   kind: "edit" | "new";
   body: string;
   file_hash: string | null;
@@ -47,7 +48,7 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
   const { data } = await supabase
     .from("note_revisions")
     .select(
-      "id, note_path, kind, body, file_hash, frontmatter, visibility, message, status, review_note, created_at, author:profiles!author_id(display_name)",
+      "id, note_path, title, kind, body, file_hash, frontmatter, visibility, message, status, review_note, created_at, author:profiles!author_id(display_name)",
     )
     .order("created_at", { ascending: false })
     .limit(100);
@@ -93,6 +94,11 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
                       {r.kind === "edit"
                         ? "La pagina è cambiata dopo questa proposta: non si può pubblicare. Chiedi di rifarla."
                         : "Esiste ormai una pagina con questo nome: la proposta non si può pubblicare."}
+                    </p>
+                  )}
+                  {r.kind === "edit" && effective && r.title && r.title !== effective.title && (
+                    <p className="prop-changes">
+                      <strong>Titolo</strong>: <del>{effective.title}</del> → <ins>{r.title}</ins>
                     </p>
                   )}
                   {Object.keys(r.frontmatter ?? {}).length > 0 && (

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { Note } from "@/lib/content/types";
 import { GithubSlugger, type Vault } from "@/lib/content/vault";
 import { encodeMarkdownPath } from "@/lib/content/slug";
+import { linkLabel } from "@/lib/content/rename";
 import { typeOf, type FieldDef } from "@/lib/properties/schema";
 import { formatDate, itemsOf, toBool, toIsoDate } from "@/lib/properties/values";
 
@@ -15,8 +16,8 @@ function InlineText({ text, vault }: { text: string; vault: Vault }) {
   for (const m of text.matchAll(LINK_RE)) {
     const [whole, target, heading, alias] = m;
     if (m.index > last) nodes.push(text.slice(last, m.index));
-    const label = (alias ?? target.split("/").pop() ?? target).trim();
     const found = vault.resolve(target);
+    const label = (alias ?? linkLabel((target.split("/").pop() ?? target).trim(), found)).trim();
     if (found) {
       const anchor = heading ? "#" + new GithubSlugger().slug(heading) : "";
       nodes.push(

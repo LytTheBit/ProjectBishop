@@ -9,7 +9,8 @@ import { assignOwner, removeOwner } from "./actions";
 export const metadata: Metadata = { title: "Schede PG" };
 export const dynamic = "force-dynamic";
 
-const PG_PREFIX = process.env.PG_PATH_PREFIX ?? "Personaggi/PG/";
+// Folders (";"-separated) whose pages can be assigned to players: characters and the players' own sheets.
+const PG_PREFIXES = (process.env.PG_PATH_PREFIX ?? "Personaggi/PG/;Giocatori/").split(";").map((p) => p.trim()).filter(Boolean);
 
 interface OwnerRow {
   note_path: string;
@@ -22,7 +23,7 @@ export default async function SheetsPage() {
   if (viewer.role !== "master") notFound();
   const vault = await getVault(viewer.role);
   const sheets = vault.notes
-    .filter((n) => n.source === "file" && n.path.startsWith(PG_PREFIX))
+    .filter((n) => n.source === "file" && PG_PREFIXES.some((p) => n.path.startsWith(p)))
     .sort((a, b) => a.path.localeCompare(b.path, "it"));
 
   let owners: OwnerRow[] = [];
@@ -46,7 +47,7 @@ export default async function SheetsPage() {
         <>
           <p>
             Un giocatore modifica <strong>subito</strong> le schede che gli assegni qui. Sulle altre pagine può solo
-            proporre modifiche. Le schede sono le note in <code>{PG_PREFIX}</code>; puoi assegnare solo Giocatori.
+            proporre modifiche. Le schede sono le note in {PG_PREFIXES.map((p, i) => (<span key={p}>{i > 0 && ", "}<code>{p}</code></span>))}; puoi assegnare solo Giocatori.
           </p>
           <div className="users-table">
             <table>

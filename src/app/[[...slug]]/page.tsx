@@ -31,6 +31,9 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
   const { viewer, vault, note, slugPath } = await resolveNote(params);
 
   if (!note) {
+    // A renamed page: the old address leads to the new one.
+    const renamed = vault.byFormerSlug.get(slugPath);
+    if (renamed) redirect(renamed.url);
     // Guests are sent to the login if the page exists but is not public.
     // Signed-in users get a plain 404 so hidden pages never reveal their existence.
     if (viewer.role === "anonymous" && (await noteExists(slugPath))) {

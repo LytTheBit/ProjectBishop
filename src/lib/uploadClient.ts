@@ -58,7 +58,7 @@ export async function uploadMedia(file: File, userId: string): Promise<string> {
   let ext: string;
 
   if (file.type === "application/pdf") {
-    if (file.size > MAX_PDF_BYTES) throw new UploadError("Il PDF è troppo grande (massimo 25 MB).");
+    if (file.size > MAX_PDF_BYTES) throw new UploadError("Il PDF è troppo grande (massimo 25 MB). Per i file più grandi caricali su OneDrive o Google Drive e usa il pulsante Incorpora.");
     body = file;
     ext = "pdf";
   } else if (file.type === "image/gif") {
