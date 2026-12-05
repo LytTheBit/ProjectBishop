@@ -16,6 +16,10 @@
     padding:14px 16px; color:#e8e6da; font-family:Georgia, 'Times New Roman', serif;
     width:230px; font-size:13px; max-height:90vh; overflow-y:auto;
   }
+  /* ?fade=<rem>: the host page dissolves the outer margins of this view into its background
+     (see .cosmo-frame in globals.css). The panel is moved inside the clear area by cosmo.html,
+     and the built-in vignette is off, because the host mask does that job. */
+  body.fade #vignette { display:none; }
   #panel h1 { font-size:15px; margin:0 0 10px 0; letter-spacing:0.5px; color:#f2d9a6; }
   #panel label { display:flex; align-items:center; gap:8px; margin:6px 0; cursor:pointer; }
   #panel input[type=checkbox] { accent-color:#f2d9a6; }
@@ -91,7 +95,27 @@ app.appendChild(renderer.domElement);
 
 // Reduced/embed mode: add ?mini=1 to the URL to hide the control panel (for embedding a small
 // preview inside a wiki page, with a link/button to the full page for the complete experience).
-const miniMode = new URLSearchParams(window.location.search).get('mini') === '1';
+const urlParams = new URLSearchParams(window.location.search);
+const miniMode = urlParams.get('mini') === '1';
+const fadeRem = parseFloat(urlParams.get('fade'));
+if(fadeRem > 0){
+  document.body.classList.add('fade');
+  // The host iframe is wider/taller than the visible scene by its fade margins: keep the panel inside.
+  const placePanel = ()=>{
+    const panelEl = document.getElementById('panel');
+    if(!panelEl) return;
+    let rem = 16, bx = 0;
+    try{
+      rem = parseFloat(getComputedStyle(window.parent.document.documentElement).fontSize) || 16;
+      bx = -parseFloat(getComputedStyle(window.frameElement).marginLeft) || 0;
+    } catch(err){ /* not embedded: keep defaults */ }
+    panelEl.style.left = (bx + 14) + 'px';
+    panelEl.style.top = (fadeRem*rem + 14) + 'px';
+    panelEl.style.maxHeight = 'calc(100vh - ' + (fadeRem*rem*2 + 28) + 'px)';
+  };
+  placePanel();
+  window.addEventListener('resize', placePanel);
+}
 if(miniMode){
   const panelEl = document.getElementById('panel');
   if(panelEl) panelEl.style.display = 'none';

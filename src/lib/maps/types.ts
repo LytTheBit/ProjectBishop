@@ -21,9 +21,6 @@ export interface MapRegion extends MapItemBase {
 export interface MapLayer {
   label: string;
   url: string;
-  /** false = a base map (one at a time); true = drawn over the base map, switched on and off. */
-  overlay: boolean;
-  opacity: number;
 }
 export interface MapConfig {
   width: number;

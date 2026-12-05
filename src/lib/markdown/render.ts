@@ -9,6 +9,8 @@ import { visit } from "unist-util-visit";
 import type { Element, ElementContent, Root } from "hast";
 import type { VFile } from "vfile";
 import { remarkCallouts } from "./callouts";
+import { remarkStrayBackslash } from "./strayBackslash";
+import { rehypeImageOptions } from "./imageOptions";
 import { preprocess } from "./preprocess";
 import { buildMapConfig } from "@/lib/maps/build";
 import type { MapConfig } from "@/lib/maps/types";
@@ -44,12 +46,8 @@ function rehypeFinish() {
     }
     visit(tree, "element", (node: Element) => {
       if (node.tagName === "img") {
-        const alt = String(node.properties?.alt ?? "");
-        node.properties = {
-          ...node.properties,
-          alt: alt.split("|").pop()?.replace(/\.\w+$/, "") ?? "",
-          loading: "lazy",
-        };
+        // alt text and size / position options are handled by rehypeImageOptions (next step)
+        node.properties = { ...node.properties, loading: "lazy" };
       }
       if (node.tagName === "a") {
         const href = String(node.properties?.href ?? "");
@@ -128,12 +126,14 @@ function rehypeEmbeds(opts: { note: Note; vault: Vault; preview: boolean }) {
       if (opts.preview) return notice("Il Cosmo interattivo compare nella pagina, non nell'anteprima.");
       const wanted = Number(/altezza\s*:\s*(\d+)/i.exec(source)?.[1]);
       const height = Number.isFinite(wanted) ? Math.min(900, Math.max(240, wanted)) : 480;
+      // "pannello: sì" keeps the layer panel (checkboxes, speed...); by default the small view hides it.
+      const withPanel = /pannello\s*:\s*(s[iì]|true|1)/i.test(source);
       return el("div", { className: ["embed-cosmo"] }, [
         el("iframe", {
-          src: "/cosmo.html?mini=1",
+          src: withPanel ? "/cosmo.html?fade=2.5" : "/cosmo.html?mini=1&fade=2.5",
           title: "Cosmo di Harret, vista interattiva",
           loading: "lazy",
-          style: `height:${height}px`,
+          style: `--h:${height}px`,
         }),
         el("p", { className: ["embed-caption"] }, [
           el("a", { href: "/cosmo" }, [{ type: "text", value: "Apri il Cosmo a schermo intero" }]),
@@ -157,12 +157,14 @@ async function run(note: Note, vault: Vault, preview: boolean): Promise<RenderRe
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
+    .use(remarkStrayBackslash)
     .use(remarkCallouts)
     .use(remarkRehype)
     .use(rehypeWikilinks)
     .use(rehypeSanitize, schema)
     .use(rehypeSlug)
     .use(rehypeFinish)
+    .use(rehypeImageOptions)
     .use(rehypeEmbeds, { note, vault, preview })
     .use(rehypeStringify)
     .process(preprocess(note, vault));

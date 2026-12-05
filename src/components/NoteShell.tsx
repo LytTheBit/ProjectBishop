@@ -19,14 +19,18 @@ interface Props {
   infobox?: React.ReactNode;
   /** Interactive maps of the page (placeholders in the HTML). */
   maps?: MapConfig[];
-  /** Full-width layout without the right column (Cosmo). */
+  /** Full-width layout without the right column (Cosmo, map editor). */
   wide?: boolean;
   children?: React.ReactNode;
 }
 
 export default function NoteShell({ viewer, tree, note, html, toc = [], backlinks = [], editMode = null, infobox = null, maps = [], wide = false, children }: Props) {
+  const hasRail = !wide && (toc.length > 0 || backlinks.length > 0);
+  // Navigation far left, article centred, "in this page" far right.
+  const shellClass = wide ? "shell shell-wide" : hasRail ? "shell" : "shell shell-norail";
+
   return (
-    <div className={wide ? "shell shell-wide" : "shell"}>
+    <div className={shellClass}>
       <Sidebar viewer={viewer} tree={tree} current={note?.path ?? ""} />
 
       <main className={wide ? "main main-wide" : "main"}>
@@ -52,33 +56,33 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
         {children}
       </main>
 
-      {!wide && (
-      <aside className="rail" aria-label="In questa pagina">
-        {toc.length > 0 && (
-          <section>
-            <h2>In questa pagina</h2>
-            <ul className="toc">
-              {toc.map((h) => (
-                <li key={h.id} style={{ paddingLeft: `${(h.depth - 2) * 0.9}rem` }}>
-                  <a href={`#${h.id}`}>{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {backlinks.length > 0 && (
-          <section>
-            <h2>Citata in</h2>
-            <ul className="backlinks">
-              {backlinks.map((b) => (
-                <li key={b.path}>
-                  <Link href={b.url}>{b.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </aside>
+      {hasRail && (
+        <aside className="rail" aria-label="In questa pagina">
+          {toc.length > 0 && (
+            <section>
+              <h2>In questa pagina</h2>
+              <ul className="toc">
+                {toc.map((h) => (
+                  <li key={h.id} style={{ paddingLeft: `${(h.depth - 2) * 0.9}rem` }}>
+                    <a href={`#${h.id}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {backlinks.length > 0 && (
+            <section>
+              <h2>Citata in</h2>
+              <ul className="backlinks">
+                {backlinks.map((b) => (
+                  <li key={b.path}>
+                    <Link href={b.url}>{b.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </aside>
       )}
     </div>
   );

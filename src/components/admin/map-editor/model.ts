@@ -1,5 +1,6 @@
 import { isIconId } from "@/lib/maps/icons";
 import { isSafeColor } from "@/lib/maps/pin";
+import { DEFAULT_MARKER_TAG, DEFAULT_REGION_TAG } from "@/lib/maps/types";
 
 export type Pt = { x: number; y: number };
 export type Visibility = "public" | "players" | "dm" | "";
@@ -30,8 +31,6 @@ export interface ERegion {
 export interface ELayer {
   label: string;
   image: string;
-  overlay: boolean;
-  opacity: number;
 }
 export interface ETag {
   name: string;
@@ -51,7 +50,35 @@ export interface Doc {
 let counter = 0;
 export const uid = () => `i${Date.now().toString(36)}${(counter++).toString(36)}`;
 
-export const emptyDoc = (): Doc => ({ zoomOut: 1, layers: [], tags: [], markers: [], regions: [] });
+/** Tags a new map starts with. */
+export const defaultTags = (): ETag[] => [
+  ...["Città", "Luoghi"].map((name) => ({ name, kind: "m" as const })),
+  ...["Regni", "Montagne", "Boschi", "Oceani"].map((name) => ({ name, kind: "r" as const })),
+];
+
+export const emptyDoc = (): Doc => ({
+  zoomOut: 1,
+  layers: [],
+  // The two base tags exist from the start, so they can be restyled like any other tag.
+  tags: defaultTags(),
+  markers: [],
+  regions: [],
+});
+
+/**
+ * Makes sure every tag used by an item is listed, and that there is always at least one tag
+ * of each kind (the base ones, "Luoghi" and "Regioni", when the document has none).
+ */
+export function normalizeDoc(doc: Doc): Doc {
+  const tags = [...doc.tags];
+  const has = (kind: "m" | "r", name: string) => tags.some((t) => t.kind === kind && t.name === name);
+  doc.markers.forEach((m) => { if (!has("m", m.tag)) tags.push({ name: m.tag, kind: "m" }); });
+  doc.regions.forEach((r) => { if (!has("r", r.tag)) tags.push({ name: r.tag, kind: "r" }); });
+  for (const kind of ["m", "r"] as const) {
+    if (!tags.some((t) => t.kind === kind)) tags.push(...defaultTags().filter((t) => t.kind === kind));
+  }
+  return { ...doc, tags };
+}
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const str = (v: unknown, max = 400) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined);
@@ -87,7 +114,8 @@ export function parseInput(input: string): { ok: true; value: Imported } | { ok:
   }
   if (!isObj(raw)) return { ok: false, error: "Mi aspettavo un oggetto JSON." };
 
-  const doc = emptyDoc();
+  // Start without tags: normalizeDoc() adds the base ones only if the block has none of that kind.
+  const doc: Doc = { ...emptyDoc(), tags: [] };
   doc.zoomOut = Math.min(4, Math.max(0, num(raw.zoomOut) ?? 1));
 
   for (const l of Array.isArray(raw.layers) ? raw.layers : []) {
@@ -102,12 +130,10 @@ export function parseInput(input: string): { ok: true; value: Imported } | { ok:
       }
     }
     if (!image) continue;
-    const overlay = l.overlay === true;
+    if (l.overlay === true) continue; // old overlay layers are no longer supported
     doc.layers.push({
       label: str(l.label, 40) ?? "Mappa",
       image: image.split("/").pop() as string,
-      overlay,
-      opacity: Math.min(1, Math.max(0.05, num(l.opacity) ?? (overlay ? 0.6 : 1))),
     });
   }
 
@@ -118,7 +144,7 @@ export function parseInput(input: string): { ok: true; value: Imported } | { ok:
     if (!isObj(m)) continue;
     const x = num(m.x), y = num(m.y), name = str(m.name, 80);
     if (x === undefined || y === undefined || !name) continue;
-    const tag = str(m.tag, 40) ?? "Luoghi";
+    const tag = str(m.tag, 40) ?? DEFAULT_MARKER_TAG;
     tagUsage.set(tag, tagUsage.get(tag) ?? "m");
     doc.markers.push({
       id: uid(), name, x, y, tag,
@@ -136,7 +162,7 @@ export function parseInput(input: string): { ok: true; value: Imported } | { ok:
       isObj(p) && num(p.x) !== undefined && num(p.y) !== undefined ? [{ x: num(p.x)!, y: num(p.y)! }] : [],
     );
     if (!name || points.length < 3) continue;
-    const tag = str(r.tag, 40) ?? "Regioni";
+    const tag = str(r.tag, 40) ?? DEFAULT_REGION_TAG;
     tagUsage.set(tag, "r");
     doc.regions.push({
       id: uid(), name, points, tag,
@@ -160,7 +186,7 @@ export function parseInput(input: string): { ok: true; value: Imported } | { ok:
     });
   }
 
-  return { ok: true, value: { doc, width: num(raw.width), height: num(raw.height) } };
+  return { ok: true, value: { doc: normalizeDoc(doc), width: num(raw.width), height: num(raw.height) } };
 }
 
 const compact = (o: Record<string, unknown>) =>
@@ -172,10 +198,10 @@ export function toBlock(doc: Doc, size: { w: number; h: number }): string {
     rows.length === 0 ? [`  "${key}": [],`] : [`  "${key}": [`, ...rows.map((r, i) => `    ${r}${i < rows.length - 1 ? "," : ""}`), "  ],"];
 
   const layers = doc.layers.map((l) =>
-    compact({ label: l.label, image: l.image, overlay: l.overlay || undefined, opacity: l.overlay || l.opacity !== 1 ? Number(l.opacity.toFixed(2)) : undefined }),
+    compact({ label: l.label, image: l.image }),
   );
   const tags = doc.tags
-    .filter((t) => t.icon || t.color || t.fillColor || t.kind === "r")
+    .filter((t) => t.icon || t.color || t.fillColor || (t.kind === "r" && doc.regions.some((r) => r.tag === t.name)))
     .map((t) => `${JSON.stringify(t.name)}: ${compact({ kind: t.kind === "r" ? "region" : undefined, icon: t.icon, color: t.color, fillColor: t.fillColor })}`);
   const markers = doc.markers.map((m) =>
     compact({ name: m.name, x: Math.round(m.x), y: Math.round(m.y), tag: m.tag, icon: m.icon, color: m.color, link: m.link, note: m.note, visibility: m.visibility }),

@@ -5,9 +5,11 @@ import type * as Leaflet from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { DEFAULT_ICON, iconById } from "@/lib/maps/icons";
 import { isSafeColor, pinSvg } from "@/lib/maps/pin";
+import ColorField from "./ColorField";
+import Hint from "./Hint";
 import IconPicker from "./IconPicker";
 import {
-  allVertices, emptyDoc, moveSharedVertex, parseInput, toBlock, uid,
+  allVertices, emptyDoc, moveSharedVertex, normalizeDoc, parseInput, toBlock, uid,
   type Doc, type EMarker, type ERegion, type ETag, type Pt, type Visibility,
 } from "./model";
 
@@ -22,7 +24,6 @@ type Selection = { kind: "m" | "r"; id: string } | null;
 const STORAGE_KEY = "bishop-map-editor-v1";
 const DEFAULT_MARKER_COLOR = "#c9302c";
 const DEFAULT_REGION_COLOR = "#a8854f";
-const colorValue = (c: string | undefined, fallback: string) => (c && /^#[0-9a-f]{6}$/i.test(c) ? c : fallback);
 
 export default function MapEditor({ images, notes }: Props) {
   const [doc, setDoc] = useState<Doc>(emptyDoc);
@@ -33,8 +34,8 @@ export default function MapEditor({ images, notes }: Props) {
   const [snapOn, setSnapOn] = useState(true);
   const [snapPx, setSnapPx] = useState(14);
   const [shared, setShared] = useState(true);
-  const [activeMarkerTag, setActiveMarkerTag] = useState("Luoghi");
-  const [activeRegionTag, setActiveRegionTag] = useState("Regioni");
+  const [activeMarkerTag, setActiveMarkerTag] = useState("");
+  const [activeRegionTag, setActiveRegionTag] = useState("");
   const [dims, setDims] = useState<Record<string, { w: number; h: number }>>({});
   const [leafletReady, setLeafletReady] = useState(false);
   const [importText, setImportText] = useState("");
@@ -52,13 +53,20 @@ export default function MapEditor({ images, notes }: Props) {
   const draftRef = useRef(draft); draftRef.current = draft;
   const snapRef = useRef({ on: snapOn, px: snapPx }); snapRef.current = { on: snapOn, px: snapPx };
   const sharedRef = useRef(shared); sharedRef.current = shared;
-  const activeRef = useRef({ m: activeMarkerTag, r: activeRegionTag }); activeRef.current = { m: activeMarkerTag, r: activeRegionTag };
+  // The tag new items get: the chosen one, or the first tag of that kind if it was renamed/deleted.
+  const markerTags = doc.tags.filter((t) => t.kind === "m");
+  const regionTags = doc.tags.filter((t) => t.kind === "r");
+  const newMarkerTag = markerTags.some((t) => t.name === activeMarkerTag) ? activeMarkerTag : (markerTags[0]?.name ?? "Luoghi");
+  const newRegionTag = regionTags.some((t) => t.name === activeRegionTag) ? activeRegionTag : (regionTags[0]?.name ?? "Regioni");
+  const activeRef = useRef({ m: newMarkerTag, r: newRegionTag }); activeRef.current = { m: newMarkerTag, r: newRegionTag };
 
   // Coordinate system = pixels of the first base map (as in the viewer).
-  const baseLayer = doc.layers.find((l) => !l.overlay);
+  const baseLayer = doc.layers[0];
   const size = baseLayer ? dims[baseLayer.image.toLowerCase()] : undefined;
   const sizeRef = useRef(size); sizeRef.current = size;
-  const viewName = doc.layers[Math.min(viewLayer, doc.layers.length - 1)]?.image;
+  const baseIndexes = doc.layers.map((_, i) => i);
+  const viewIndex = baseIndexes.includes(viewLayer) ? viewLayer : (baseIndexes[0] ?? -1);
+  const viewName = viewIndex >= 0 ? doc.layers[viewIndex].image : undefined;
   const viewUrl = viewName ? urlOf(viewName) : undefined;
 
   const mapEl = useRef<HTMLDivElement>(null);
@@ -77,7 +85,7 @@ export default function MapEditor({ images, notes }: Props) {
       if (saved) {
         const parsed = JSON.parse(saved) as Doc;
         if (parsed && Array.isArray(parsed.layers) && Array.isArray(parsed.markers) && Array.isArray(parsed.regions)) {
-          setDoc({ ...emptyDoc(), ...parsed });
+          setDoc(normalizeDoc({ ...emptyDoc(), ...parsed }));
           setNotice("Ho ripristinato l'ultimo lavoro salvato in questo browser.");
         }
       }
@@ -294,6 +302,10 @@ export default function MapEditor({ images, notes }: Props) {
     setDoc((d) => {
       const old = d.tags[index];
       const next = name.trim().slice(0, 40) || old.name;
+      if (next !== old.name && d.tags.some((t) => t.kind === old.kind && t.name === next)) {
+        setNotice(`Esiste già un tag «${next}».`);
+        return d;
+      }
       return {
         ...d,
         tags: d.tags.map((t, i) => (i === index ? { ...t, name: next } : t)),
@@ -308,7 +320,20 @@ export default function MapEditor({ images, notes }: Props) {
       while (d.tags.some((t) => t.name === name)) name = `${base} ${n++}`;
       return { ...d, tags: [...d.tags, { name, kind }] };
     });
-  const removeTag = (index: number) => setDoc((d) => ({ ...d, tags: d.tags.filter((_, i) => i !== index) }));
+  // The last tag of a kind cannot be removed; items of a removed tag move to the first remaining one.
+  const removeTag = (index: number) =>
+    setDoc((d) => {
+      const old = d.tags[index];
+      const rest = d.tags.filter((_, i) => i !== index);
+      const target = rest.find((t) => t.kind === old.kind);
+      if (!target) return d;
+      return {
+        ...d,
+        tags: rest,
+        markers: old.kind === "m" ? d.markers.map((k) => (k.tag === old.name ? { ...k, tag: target.name } : k)) : d.markers,
+        regions: old.kind === "r" ? d.regions.map((r) => (r.tag === old.name ? { ...r, tag: target.name } : r)) : d.regions,
+      };
+    });
 
   const flyTo = (p: Pt) => map.current?.setView(toLL(p), Math.max(map.current.getZoom(), map.current.getMinZoom() + 1.5));
 
@@ -319,8 +344,6 @@ export default function MapEditor({ images, notes }: Props) {
   };
 
   const block = useMemo(() => (size ? toBlock(doc, size) : ""), [doc, size]);
-  const markerTags = doc.tags.filter((t) => t.kind === "m");
-  const regionTags = doc.tags.filter((t) => t.kind === "r");
   const marker = selected?.kind === "m" ? doc.markers.find((m) => m.id === selected.id) : undefined;
   const region = selected?.kind === "r" ? doc.regions.find((r) => r.id === selected.id) : undefined;
 
@@ -342,8 +365,8 @@ export default function MapEditor({ images, notes }: Props) {
   );
 
   const q = filter.trim().toLowerCase();
-  const tagSelect = (kind: "m" | "r", value: string, onChange: (v: string) => void, defaultName: string) => {
-    const names = [...new Set([defaultName, ...doc.tags.filter((t) => t.kind === kind).map((t) => t.name)])];
+  const tagSelect = (kind: "m" | "r", value: string, onChange: (v: string) => void) => {
+    const names = [...new Set([value, ...doc.tags.filter((t) => t.kind === kind).map((t) => t.name)])];
     return (
       <select value={value} onChange={(e) => onChange(e.target.value)} aria-label="Tag">
         {names.map((n) => <option key={n} value={n}>{n}</option>)}
@@ -368,34 +391,34 @@ export default function MapEditor({ images, notes }: Props) {
             </button>
           ))}
         </div>
-        {mode === "marker" && <label className="me-inline">Tag {tagSelect("m", activeMarkerTag, setActiveMarkerTag, "Luoghi")}</label>}
-        {mode === "region" && <label className="me-inline">Tag {tagSelect("r", activeRegionTag, setActiveRegionTag, "Regioni")}</label>}
+        {mode === "marker" && <label className="me-inline">Tag {tagSelect("m", newMarkerTag, setActiveMarkerTag)}</label>}
+        {mode === "region" && <label className="me-inline">Tag {tagSelect("r", newRegionTag, setActiveRegionTag)}</label>}
         <label className="me-inline"><input type="checkbox" checked={snapOn} onChange={(e) => setSnapOn(e.target.checked)} /> Aggancia ai vertici</label>
         {snapOn && <label className="me-inline">entro <input type="number" min={4} max={40} value={snapPx} onChange={(e) => setSnapPx(Number(e.target.value) || 14)} style={{ width: "3.5rem" }} /> px</label>}
         <label className="me-inline" title="Quando sposti un vertice condiviso, si muove in tutte le regioni che lo usano."><input type="checkbox" checked={shared} onChange={(e) => setShared(e.target.checked)} /> Sposta i vertici condivisi</label>
-        {doc.layers.length > 1 && (
-          <label className="me-inline">Sfondo
-            <select value={viewLayer} onChange={(e) => setViewLayer(Number(e.target.value))}>
-              {doc.layers.map((l, i) => <option key={i} value={i}>{l.label}</option>)}
+        {baseIndexes.length > 1 && (
+          <label className="me-inline">Mappa
+            <select value={viewIndex} onChange={(e) => setViewLayer(Number(e.target.value))}>
+              {baseIndexes.map((i) => <option key={i} value={i}>{doc.layers[i].label}</option>)}
             </select>
           </label>
         )}
       </div>
       {mode === "region" && (
-        <p className="me-hint">
-          Clicca per mettere i vertici (si agganciano a quelli già esistenti, anche di altre regioni). Per chiudere: clicca il primo vertice, premi Invio o il pulsante.{" "}
+        <div className="me-hint">
+          <Hint title="Come disegnare una regione">Clicca per mettere i vertici (si agganciano a quelli già esistenti, anche di altre regioni). Per chiudere: clicca il primo vertice, premi Invio o il pulsante.</Hint>
           <button type="button" className="button button-small" disabled={draft.length < 3} onClick={finishRegion}>Chiudi regione ({draft.length})</button>{" "}
           <button type="button" className="button button-small button-secondary" disabled={draft.length === 0} onClick={() => setDraft((d) => d.slice(0, -1))}>Annulla ultimo punto</button>{" "}
           <button type="button" className="button button-small button-secondary" disabled={draft.length === 0} onClick={() => setDraft([])}>Scarta</button>
-        </p>
+        </div>
       )}
-      {mode === "marker" && <p className="me-hint">Clicca sulla mappa per aggiungere un punto. Poi scegli nome, icona e collegamento nel pannello a destra.</p>}
-      {mode === "select" && <p className="me-hint">Clicca un punto o una regione. Trascina un punto per spostarlo; trascina i vertici di una regione per cambiare il confine (doppio clic su un vertice per toglierlo). Canc elimina.</p>}
+      {mode === "marker" && <Hint title="Come aggiungere un punto">Clicca sulla mappa per aggiungere un punto. Poi scegli nome, icona e collegamento nel pannello a destra.</Hint>}
+      {mode === "select" && <Hint title="Come modificare">Clicca un punto o una regione. Trascina un punto per spostarlo; trascina i vertici di una regione per cambiare il confine (doppio clic su un vertice per toglierlo). Canc elimina.</Hint>}
 
       <div className="me-layout">
         <div className="me-map">
           {!size ? (
-            <p className="notice">Aggiungi almeno un livello di base (sezione «Livelli» a destra) per vedere la mappa.</p>
+            <p className="notice">Aggiungi almeno una mappa (sezione «Mappe» a destra) per vedere la mappa.</p>
           ) : (
             <div ref={mapEl} className="map-canvas me-canvas" role="application" aria-label="Editor della mappa" />
           )}
@@ -411,17 +434,14 @@ export default function MapEditor({ images, notes }: Props) {
                 <label className="field"><span className="field-label">Nome</span><input type="text" value={marker.name} maxLength={80} onChange={(e) => patchMarker(marker.id, { name: e.target.value })} /></label>
                 <label className="field"><span className="field-label">Tag</span>
                   <select value={marker.tag} onChange={(e) => patchMarker(marker.id, { tag: e.target.value })}>
-                    {[...new Set(["Luoghi", marker.tag, ...markerTags.map((t) => t.name)])].map((n) => <option key={n}>{n}</option>)}
+                    {[...new Set([marker.tag, ...markerTags.map((t) => t.name)])].map((n) => <option key={n}>{n}</option>)}
                   </select>
                 </label>
                 <div className="field"><span className="field-label">Icona</span>
-                  <IconPicker value={marker.icon} resetLabel="Usa l'icona del tag" onChange={(icon) => patchMarker(marker.id, { icon })} />
+                  <IconPicker value={marker.icon} fallback={tagOf("m", marker.tag)?.icon} resetLabel="come il tag" onChange={(icon) => patchMarker(marker.id, { icon })} />
                 </div>
                 <div className="field"><span className="field-label">Colore</span>
-                  <span className="me-color">
-                    <input type="color" value={colorValue(marker.color ?? tagOf("m", marker.tag)?.color, DEFAULT_MARKER_COLOR)} onChange={(e) => patchMarker(marker.id, { color: e.target.value })} />
-                    <button type="button" className="link-button" disabled={!marker.color} onClick={() => patchMarker(marker.id, { color: undefined })}>come il tag</button>
-                  </span>
+                  <ColorField value={marker.color} fallback={tagOf("m", marker.tag)?.color ?? DEFAULT_MARKER_COLOR} resetLabel="come il tag" onChange={(color) => patchMarker(marker.id, { color })} />
                 </div>
                 <label className="field"><span className="field-label">Nota nel fumetto</span><textarea rows={2} maxLength={300} value={marker.note ?? ""} onChange={(e) => patchMarker(marker.id, { note: e.target.value || undefined })} /></label>
                 {linkField(marker.link, (link) => patchMarker(marker.id, { link }))}
@@ -437,15 +457,12 @@ export default function MapEditor({ images, notes }: Props) {
                 <label className="field"><span className="field-label">Nome</span><input type="text" value={region.name} maxLength={80} onChange={(e) => patchRegion(region.id, { name: e.target.value })} /></label>
                 <label className="field"><span className="field-label">Tag</span>
                   <select value={region.tag} onChange={(e) => patchRegion(region.id, { tag: e.target.value })}>
-                    {[...new Set(["Regioni", region.tag, ...regionTags.map((t) => t.name)])].map((n) => <option key={n}>{n}</option>)}
+                    {[...new Set([region.tag, ...regionTags.map((t) => t.name)])].map((n) => <option key={n}>{n}</option>)}
                   </select>
                 </label>
                 <div className="field"><span className="field-label">Colori</span>
-                  <span className="me-color">
-                    Bordo <input type="color" value={colorValue(region.color ?? tagOf("r", region.tag)?.color, DEFAULT_REGION_COLOR)} onChange={(e) => patchRegion(region.id, { color: e.target.value })} />
-                    Riempimento <input type="color" value={colorValue(region.fillColor ?? tagOf("r", region.tag)?.fillColor ?? region.color ?? tagOf("r", region.tag)?.color, DEFAULT_REGION_COLOR)} onChange={(e) => patchRegion(region.id, { fillColor: e.target.value })} />
-                    <button type="button" className="link-button" disabled={!region.color && !region.fillColor} onClick={() => patchRegion(region.id, { color: undefined, fillColor: undefined })}>come il tag</button>
-                  </span>
+                  <ColorField label="Bordo" value={region.color} fallback={tagOf("r", region.tag)?.color ?? DEFAULT_REGION_COLOR} resetLabel="come il tag" onChange={(color) => patchRegion(region.id, { color })} />
+                  <ColorField label="Riempimento" value={region.fillColor} fallback={region.color ?? tagOf("r", region.tag)?.fillColor ?? tagOf("r", region.tag)?.color ?? DEFAULT_REGION_COLOR} resetLabel="come il bordo" onChange={(fillColor) => patchRegion(region.id, { fillColor })} />
                 </div>
                 <label className="field"><span className="field-label">Nota nel fumetto</span><textarea rows={2} maxLength={300} value={region.note ?? ""} onChange={(e) => patchRegion(region.id, { note: e.target.value || undefined })} /></label>
                 {linkField(region.link, (link) => patchRegion(region.id, { link }))}
@@ -476,48 +493,55 @@ export default function MapEditor({ images, notes }: Props) {
             </ul>
           </details>
 
-          <details className="me-section">
+          <details open className="me-section">
             <summary>Tag e stile</summary>
-            <p className="hint">Un tag raggruppa gli elementi: sulla mappa ha un pulsante per mostrarli o nasconderli. Icona e colore del tag valgono per tutti i suoi elementi, salvo scelte diverse.</p>
-            {(["m", "r"] as const).map((kind) => (
-              <div key={kind}>
-                <h4>{kind === "m" ? "Tag dei punti" : "Tag delle regioni"}</h4>
-                {doc.tags.map((t, i) => t.kind !== kind ? null : (
-                  <div key={i} className="me-tag">
-                    <input type="text" defaultValue={t.name} aria-label="Nome del tag" maxLength={40} onBlur={(e) => renameTag(i, e.target.value)} />
-                    <input type="color" aria-label="Colore" value={colorValue(t.color, kind === "m" ? DEFAULT_MARKER_COLOR : DEFAULT_REGION_COLOR)} onChange={(e) => patchTag(i, { color: e.target.value })} />
-                    {kind === "r" && <input type="color" aria-label="Riempimento" value={colorValue(t.fillColor ?? t.color, DEFAULT_REGION_COLOR)} onChange={(e) => patchTag(i, { fillColor: e.target.value })} />}
-                    <button type="button" className="link-button" onClick={() => removeTag(i)} aria-label={`Elimina il tag ${t.name}`}>✕</button>
-                    {kind === "m" && (
-                      <details className="me-tag-icon"><summary>Icona: {iconById(t.icon ?? DEFAULT_ICON).label}</summary>
-                        <IconPicker value={t.icon} resetLabel="Icona predefinita" onChange={(icon) => patchTag(i, { icon })} />
-                      </details>
-                    )}
-                  </div>
-                ))}
-                <button type="button" className="button button-small button-secondary" onClick={() => addTag(kind)}>＋ Tag</button>
-              </div>
-            ))}
+            <Hint>Un tag è un gruppo di elementi (es. «Città», «Regni»). Chi legge la mappa trova un pulsante per ogni tag, per mostrarlo o nasconderlo. Colore e icona del tag valgono per tutti i suoi elementi, a meno che un elemento ne scelga di suoi. Resta sempre almeno un tag per tipo.</Hint>
+            {(["m", "r"] as const).map((kind) => {
+              const ofKind = doc.tags.filter((t) => t.kind === kind);
+              return (
+                <div key={kind}>
+                  <h4>{kind === "m" ? "Tag dei punti" : "Tag delle regioni"}</h4>
+                  {doc.tags.map((t, i) => t.kind !== kind ? null : (
+                    <div key={`${t.kind}-${i}-${t.name}`} className="me-tag">
+                      <input type="text" defaultValue={t.name} aria-label="Nome del tag" maxLength={40} onBlur={(e) => renameTag(i, e.target.value)} />
+                      <button type="button" className="link-button" disabled={ofKind.length <= 1} onClick={() => removeTag(i)} aria-label={`Elimina il tag ${t.name}`} title={ofKind.length <= 1 ? "Serve almeno un tag" : "Elimina il tag (i suoi elementi passano al primo tag rimasto)"}>✕</button>
+                      <div className="me-tag-icon">
+                        <ColorField label={kind === "r" ? "Bordo" : "Colore"} value={t.color} fallback={kind === "m" ? DEFAULT_MARKER_COLOR : DEFAULT_REGION_COLOR} onChange={(color) => patchTag(i, { color })} resetLabel="predefinito" />
+                      </div>
+                      {kind === "r" && (
+                        <div className="me-tag-icon">
+                          <ColorField label="Riempimento" value={t.fillColor} fallback={t.color ?? DEFAULT_REGION_COLOR} onChange={(fillColor) => patchTag(i, { fillColor })} resetLabel="come il bordo" />
+                        </div>
+                      )}
+                      {kind === "m" && (
+                        <div className="me-tag-icon">
+                          <IconPicker value={t.icon} resetLabel="predefinita" onChange={(icon) => patchTag(i, { icon })} />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  <button type="button" className="button button-small button-secondary" onClick={() => addTag(kind)}>＋ Tag</button>
+                </div>
+              );
+            })}
           </details>
 
           <details open={doc.layers.length === 0} className="me-section">
-            <summary>Livelli ({doc.layers.length})</summary>
-            <p className="hint">Il primo livello di base dà le dimensioni e le coordinate. Gli altri livelli di base si scambiano (geografica, politica, clima…); un livello «sovrapposto» si accende sopra, semitrasparente (temperature, rotte…). Devono avere le stesse proporzioni.</p>
+            <summary>Mappe ({doc.layers.length})</summary>
+            <Hint>Ogni mappa è un&apos;immagine; devono avere tutte le stesse proporzioni (es. Politica e Geografica). Chi legge ne vede una alla volta e passa dall&apos;una all&apos;altra con i pulsanti in alto. La prima dà dimensioni e coordinate ai punti.</Hint>
             {images.length === 0 && <p className="notice notice-error">Non trovo immagini in public/img/user. Copiale lì (npm run copy-images) e riavvia.</p>}
             {doc.layers.map((l, i) => (
               <div key={i} className="me-layer">
-                <input type="text" value={l.label} maxLength={40} aria-label="Nome del livello" onChange={(e) => setDoc((d) => ({ ...d, layers: d.layers.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) }))} />
+                <input type="text" value={l.label} maxLength={40} aria-label="Nome della mappa" onChange={(e) => setDoc((d) => ({ ...d, layers: d.layers.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) }))} />
                 <select value={l.image} aria-label="Immagine" onChange={(e) => setDoc((d) => ({ ...d, layers: d.layers.map((x, j) => (j === i ? { ...x, image: e.target.value } : x)) }))}>
                   {!images.some((im) => im.name.toLowerCase() === l.image.toLowerCase()) && <option value={l.image}>{l.image} (non trovata)</option>}
                   {images.map((im) => <option key={im.url} value={im.name}>{im.name}</option>)}
                 </select>
-                <label className="me-inline"><input type="checkbox" checked={l.overlay} onChange={(e) => setDoc((d) => ({ ...d, layers: d.layers.map((x, j) => (j === i ? { ...x, overlay: e.target.checked, opacity: e.target.checked ? 0.6 : 1 } : x)) }))} /> sovrapposto</label>
-                {l.overlay && <input type="range" min={0.1} max={1} step={0.05} value={l.opacity} aria-label="Opacità" onChange={(e) => setDoc((d) => ({ ...d, layers: d.layers.map((x, j) => (j === i ? { ...x, opacity: Number(e.target.value) } : x)) }))} />}
-                <button type="button" className="link-button" onClick={() => setDoc((d) => ({ ...d, layers: d.layers.filter((_, j) => j !== i) }))} aria-label="Rimuovi il livello">✕</button>
+                <button type="button" className="link-button" onClick={() => setDoc((d) => ({ ...d, layers: d.layers.filter((_, j) => j !== i) }))} aria-label="Rimuovi la mappa">✕</button>
               </div>
             ))}
             <button type="button" className="button button-small button-secondary" disabled={images.length === 0}
-              onClick={() => setDoc((d) => ({ ...d, layers: [...d.layers, { label: d.layers.length ? `Livello ${d.layers.length + 1}` : "Mappa", image: images[0].name, overlay: false, opacity: 1 }] }))}>＋ Livello</button>
+              onClick={() => setDoc((d) => ({ ...d, layers: [...d.layers, { label: d.layers.length ? `Mappa ${d.layers.length + 1}` : "Mappa", image: images[0].name }] }))}>＋ Mappa</button>
             <label className="field"><span className="field-label">Zoom indietro consentito (livelli oltre l&apos;adattamento allo schermo)</span>
               <input type="number" min={0} max={4} step={0.5} value={doc.zoomOut} onChange={(e) => setDoc((d) => ({ ...d, zoomOut: Math.min(4, Math.max(0, Number(e.target.value) || 0)) }))} />
             </label>
@@ -525,8 +549,8 @@ export default function MapEditor({ images, notes }: Props) {
 
           <details open className="me-section">
             <summary>Esporta / importa</summary>
-            <p className="hint">Copia il blocco e incollalo nella nota (in Obsidian). Il blocco viene salvato anche in questo browser mentre lavori.</p>
-            <textarea readOnly rows={8} value={block || "Aggiungi un livello di base per generare il blocco."} className="me-output" aria-label="Blocco mappa" />
+            <Hint title="Dove incollare il blocco">Copia il blocco e incollalo nella nota (in Obsidian). Il blocco viene salvato anche in questo browser mentre lavori.</Hint>
+            <textarea readOnly rows={8} value={block || "Aggiungi una mappa per generare il blocco."} className="me-output" aria-label="Blocco mappa" />
             <p className="me-row">
               <button type="button" className="button button-small" disabled={!block}
                 onClick={async () => { try { await navigator.clipboard.writeText(block); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { setCopied(false); } }}>
@@ -546,7 +570,7 @@ export default function MapEditor({ images, notes }: Props) {
                 setImportError(undefined);
                 setDoc(result.value.doc);
                 const w = result.value.width, h = result.value.height;
-                const first = result.value.doc.layers.find((l) => !l.overlay);
+                const first = result.value.doc.layers[0];
                 if (first && w && h) setDims((d) => (d[first.image.toLowerCase()] ? d : { ...d, [first.image.toLowerCase()]: { w, h } }));
                 setSelected(null); setDraft([]); setImportText("");
                 setNotice("Importato. Se la mappa non compare, controlla che le immagini dei livelli siano in public/img/user.");

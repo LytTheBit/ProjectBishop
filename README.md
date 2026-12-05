@@ -111,8 +111,7 @@ An interactive map is a fenced block in a note:
   "width": 1600, "height": 2263, "zoomOut": 1,
   "layers": [
     {"label": "Politica", "image": "Mappa-Politica.png"},
-    {"label": "Geografica", "image": "Mappa-Geografica.png"},
-    {"label": "Temperature", "image": "Mappa-Temperature.png", "overlay": true, "opacity": 0.5}
+    {"label": "Geografica", "image": "Mappa-Geografica.png"}
   ],
   "tags": {
     "Città": {"icon": "building-community", "color": "#8b5a2b"},
@@ -128,7 +127,7 @@ An interactive map is a fenced block in a note:
 ```
 ````
 
-- **Layers**: base maps replace each other; `"overlay": true` layers are switched on top. All must have the
+- **Layers**: maps replace each other (one visible at a time). All must have the
   same proportions; `x`/`y` are pixels of the first base map. `image` is a file name from `public/img/user`.
 - **Tags** group points or regions; the map shows a button per tag to show/hide it. A tag can set a default
   `icon` (see `src/lib/maps/icons.ts`, 43 Tabler icons), `color` and `fillColor`; an item can override them.
@@ -198,3 +197,24 @@ inline Dataview `` `= this["Field"]` ``. Raw HTML is never rendered.
 
 1. Reader ✔ · 2. Accounts and roles ✔ · 3. Comments, proposals, sheet editing ✔ ·
 4. Guest mode, avatars, properties ✔ · 5. Map and Cosmo ✔ · 6. Calendars · 7. Obsidian sync.
+
+## Cosmo, palette and layout notes
+
+- **Cosmo link**: `[[Mappamondo]]` opens a page with the interactive Cosmo. The old Digital Garden stub
+  (a script redirecting to `cosmo-harret.html`) is converted automatically; any note can also hold a
+  ```` ```cosmo ```` block with `altezza: 780` (pixels) and `pannello: sì` (keeps the layer panel).
+- **Fade**: `/cosmo.html?fade=<rem>` is used by the page (7) and the embeds (2.5). The host iframe is larger than the
+  visible scene by that margin (and by the page padding at the sides) and an eased mask dissolves the margin into
+  the page background (`.cosmo-frame` in `globals.css`). `cosmo.html` moves its panel inside the clear area.
+- **Map editor**: colours come from a fixed palette of 12 colours x 3 shades (`src/lib/maps/palette.ts`; old custom
+  hex values keep working and show as "personalizzato"); icons and colours open on click; help texts are folded
+  (`Hint.tsx`). A new map starts with the tags Città, Luoghi (points) and Regni, Montagne, Boschi, Oceani (regions).
+  There are no overlay layers: old blocks with `"overlay": true` layers simply skip them.
+- **Layout**: navigation far left, the article centred (max 70rem), "in this page" far right (`.shell` grid). The root
+  font size grows on very wide screens. Scrollbars are themed (slim brass thumb) in `globals.css`.
+- **Images in notes** (`src/lib/markdown/imageOptions.ts`), Obsidian style, options combine in any order:
+  `![[map.png|300]]` width in px, `|300x200` cropped box, `|40%` share of the column, `|left` `|right` `|center`,
+  `|small` `|medium` `|large` `|full`. The same works in the alt text of a normal image (`![text|right|300](url)`)
+  or after a `#` (`![[map.png#right]]`).
+- **Cards**: the whole card is clickable (the name link is stretched over it).
+- A lone `\` line ending a paragraph is not shown (see `src/lib/markdown/strayBackslash.ts`).

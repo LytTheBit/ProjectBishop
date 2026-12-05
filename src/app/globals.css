@@ -33,11 +33,26 @@
   --font-display: "IM Fell English", "Palatino Linotype", Georgia, serif;
   --font-body: "Alegreya", Georgia, "Times New Roman", serif;
   --sidebar-w: 17.5rem;
-  --rail-w: 15rem;
+  --rail-w: 16rem;
+  --main-pad: clamp(1.25rem, 3vw, 3rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light dark; scroll-padding-top: 1.5rem; }
+
+/* Themed scrollbars: a slim rounded brass thumb, no heavy track. */
+:root { --scroll-thumb: color-mix(in srgb, var(--brass) 55%, transparent); --scroll-thumb-hover: var(--brass); }
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+}
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border: 4px solid transparent; background-clip: padding-box; border-radius: 999px; min-height: 2.5rem; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+/* Very wide monitors: everything is rem-based, so scaling the root fills the screen better. */
+@media (min-width: 1900px) { html { font-size: 106.25%; } }
+@media (min-width: 2300px) { html { font-size: 118.75%; } }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
@@ -57,11 +72,13 @@ a { color: var(--link); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
 /* ------------------------------ Shell ------------------------------ */
+/* Navigation at the far left, "in this page" at the far right, the article centred between them. */
 .shell {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--rail-w);
   min-height: 100vh;
 }
+.shell-norail, .shell-wide { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
 
 .sidebar {
   position: sticky;
@@ -75,8 +92,8 @@ a { color: var(--link); }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; }
 .logo { display: block; height: 3rem; width: auto; filter: var(--logo-filter); }
 
-.main { padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem) 5rem; max-width: 52rem; width: 100%; margin: 0 auto; }
-.rail { padding: 2.5rem 1.25rem 3rem 0; font-size: 1rem; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; }
+.main { padding: 2.5rem var(--main-pad) 5rem; min-width: 0; width: 100%; max-width: 70rem; margin: 0 auto; }
+.rail { padding: 2.5rem 1.5rem 3rem 0.5rem; font-size: 1rem; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; }
 .rail h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; margin: 0 0 0.5rem; color: var(--seal); }
 .rail section { margin-bottom: 1.75rem; }
 .rail ul { list-style: none; margin: 0; padding: 0; }
@@ -148,6 +165,13 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 .prose ul, .prose ol { padding-left: 1.4rem; }
 .prose li::marker { color: var(--brass); }
 .prose img { max-width: 100%; height: auto; }
+/* Image options from the alt text / link: ![[img.png|right|300]], ![alt|left|40%](url), ...#center */
+.prose img.img-left { float: left; margin: 0.25rem 1.25rem 0.75rem 0; max-width: 60%; }
+.prose img.img-right { float: right; margin: 0.25rem 0 0.75rem 1.25rem; max-width: 60%; }
+.prose img.img-center { display: block; margin: 1rem auto; }
+.prose::after { content: ""; display: block; clear: both; }
+.prose h2, .prose h3 { clear: both; }
+@media (max-width: 640px) { .prose img.img-left, .prose img.img-right { float: none; display: block; margin: 1rem auto; max-width: 100%; } }
 
 /* The one flourish: an illuminated initial on the opening paragraph. */
 .prose > p.has-dropcap::first-letter {
@@ -192,25 +216,35 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 .infobox-left { float: left; margin: 0.4rem 1.75rem 1.25rem 0; }
 .infobox h1 { margin: 0 0 0.6rem; text-align: center; font-size: 1.6rem; }
 .infobox h2 { margin: 0.9rem 0 0.3rem; font-size: 1.15rem; color: var(--seal); border-bottom: 1px solid var(--rule); }
-.infobox img { display: block; margin: 0 auto 0.5rem; max-height: 22rem; object-fit: contain; }
-.infobox table { display: table; width: 100%; margin: 0.25rem 0; }
-.infobox th, .infobox td { padding: 0.2rem 0.4rem; border: 0; border-bottom: 1px dotted var(--rule); }
-.infobox thead { display: none; }
-.infobox td:first-child { color: var(--muted); font-style: italic; width: 38%; }
+.infobox { overflow: hidden; }
+.infobox img { display: block; width: auto; max-width: 100%; height: auto; max-height: 20rem; margin: 0 auto 0.5rem; object-fit: contain; }
+/* Rows are label | value on ONE line. The !important guards beat the card / table layouts
+   (.dg-cards, .prose table) in case a page opts into them. */
+.infobox table { display: table !important; width: 100%; margin: 0.25rem 0; table-layout: fixed; border: 0; }
+.infobox tbody { display: table-row-group !important; }
+.infobox tr { display: table-row !important; background: none; border: 0; box-shadow: none; }
+.infobox th, .infobox td { display: table-cell !important; padding: 0.15rem 0.4rem; border: 0; border-bottom: 1px dotted var(--rule); vertical-align: baseline; overflow-wrap: anywhere; }
+.infobox thead { display: none !important; }
+.infobox td:first-child, .infobox th:first-child { width: 36%; color: var(--muted); font-style: italic; padding-left: 0.15rem; }
+.infobox td:last-child { text-align: left; font-family: inherit; }
 
 /* Cards: a table whose rows hold an image and a link (frontmatter: contentClasses: dg-cards) */
-.dg-cards table, .dg-cards tbody, .dg-cards thead { display: block; border: 0; }
-.dg-cards thead { display: none; }
-.dg-cards tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.25rem; }
-.dg-cards tr { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--brass); box-shadow: 0 0.25rem 0.8rem var(--shadow); overflow: hidden; }
-.dg-cards td { display: block; padding: 0; border: 0; }
-.dg-cards td:last-child { padding: 0.6rem 0.75rem; text-align: center; font-family: var(--font-display); }
-.dg-cards td img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.dg-cards > table, .dg-cards > table > tbody, .dg-cards > table > thead { display: block; border: 0; }
+.dg-cards > table > thead { display: none; }
+.dg-cards > table > tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.25rem; }
+.dg-cards > table > tbody > tr { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--brass); box-shadow: 0 0.25rem 0.8rem var(--shadow); overflow: hidden; }
+.dg-cards > table > tbody > tr > td { display: block; padding: 0; border: 0; }
+.dg-cards > table > tbody > tr > td:last-child { padding: 0.6rem 0.75rem; text-align: center; font-family: var(--font-display); }
+.dg-cards > table > tbody > tr { position: relative; transition: transform 0.15s, box-shadow 0.15s; }
+.dg-cards > table > tbody > tr:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1.1rem var(--shadow); }
+/* The name link stretches over the whole card, so the image is clickable too. */
+.dg-cards > table > tbody > tr > td a::after { content: ""; position: absolute; inset: 0; }
+.dg-cards > table > tbody > tr > td img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
 
 /* ----------------------------- Responsive -------------------------- */
 @media (max-width: 1100px) {
   .shell { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
-  .rail { grid-column: 2; position: static; max-height: none; padding: 0 clamp(1.25rem, 4vw, 3.5rem) 3rem; max-width: 52rem; margin: 0 auto; width: 100%; }
+  .rail { grid-column: 2; position: static; max-height: none; padding: 0 var(--main-pad) 3rem; max-width: 70rem; margin: 0 auto; width: 100%; }
 }
 @media (max-width: 860px) {
   .shell { display: block; }
@@ -421,14 +455,46 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 .map-canvas .map-pin { background: none; border: 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4)); }
 
 .embed-cosmo { margin: 1.25rem 0; }
-.embed-cosmo iframe, .cosmo-frame { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 6px; background: #02030a; }
-.cosmo-frame { height: calc(100vh - 11rem); min-height: 460px; }
+/* The scene dissolves into the page OUTSIDE its box: the iframe is larger than the visible scene
+   by --bx (sides, taken from the page padding) and --by (top and bottom), and an eased mask fades
+   those margins. The panel inside the scene is moved inwards by cosmo.html (?fade=<--by in rem>). */
+.cosmo-frame, .embed-cosmo iframe {
+  --by: 7rem;
+  --bx: var(--main-pad);
+  display: block; border: 0; background: #02030a;
+  width: calc(100% + 2 * var(--bx)); margin-inline: calc(var(--bx) * -1);
+  -webkit-mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,0.043) calc(var(--bx) * 0.125), rgba(0,0,0,0.156) calc(var(--bx) * 0.25), rgba(0,0,0,0.316) calc(var(--bx) * 0.375), rgba(0,0,0,0.5) calc(var(--bx) * 0.5), rgba(0,0,0,0.684) calc(var(--bx) * 0.625), rgba(0,0,0,0.844) calc(var(--bx) * 0.75), rgba(0,0,0,0.957) calc(var(--bx) * 0.875), #000 var(--bx), #000 calc(100% - var(--bx)), rgba(0,0,0,0.957) calc(100% - var(--bx) * 0.875), rgba(0,0,0,0.844) calc(100% - var(--bx) * 0.75), rgba(0,0,0,0.684) calc(100% - var(--bx) * 0.625), rgba(0,0,0,0.5) calc(100% - var(--bx) * 0.5), rgba(0,0,0,0.316) calc(100% - var(--bx) * 0.375), rgba(0,0,0,0.156) calc(100% - var(--bx) * 0.25), rgba(0,0,0,0.043) calc(100% - var(--bx) * 0.125), rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0.043) calc(var(--by) * 0.125), rgba(0,0,0,0.156) calc(var(--by) * 0.25), rgba(0,0,0,0.316) calc(var(--by) * 0.375), rgba(0,0,0,0.5) calc(var(--by) * 0.5), rgba(0,0,0,0.684) calc(var(--by) * 0.625), rgba(0,0,0,0.844) calc(var(--by) * 0.75), rgba(0,0,0,0.957) calc(var(--by) * 0.875), #000 var(--by), #000 calc(100% - var(--by)), rgba(0,0,0,0.957) calc(100% - var(--by) * 0.875), rgba(0,0,0,0.844) calc(100% - var(--by) * 0.75), rgba(0,0,0,0.684) calc(100% - var(--by) * 0.625), rgba(0,0,0,0.5) calc(100% - var(--by) * 0.5), rgba(0,0,0,0.316) calc(100% - var(--by) * 0.375), rgba(0,0,0,0.156) calc(100% - var(--by) * 0.25), rgba(0,0,0,0.043) calc(100% - var(--by) * 0.125), rgba(0,0,0,0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,0.043) calc(var(--bx) * 0.125), rgba(0,0,0,0.156) calc(var(--bx) * 0.25), rgba(0,0,0,0.316) calc(var(--bx) * 0.375), rgba(0,0,0,0.5) calc(var(--bx) * 0.5), rgba(0,0,0,0.684) calc(var(--bx) * 0.625), rgba(0,0,0,0.844) calc(var(--bx) * 0.75), rgba(0,0,0,0.957) calc(var(--bx) * 0.875), #000 var(--bx), #000 calc(100% - var(--bx)), rgba(0,0,0,0.957) calc(100% - var(--bx) * 0.875), rgba(0,0,0,0.844) calc(100% - var(--bx) * 0.75), rgba(0,0,0,0.684) calc(100% - var(--bx) * 0.625), rgba(0,0,0,0.5) calc(100% - var(--bx) * 0.5), rgba(0,0,0,0.316) calc(100% - var(--bx) * 0.375), rgba(0,0,0,0.156) calc(100% - var(--bx) * 0.25), rgba(0,0,0,0.043) calc(100% - var(--bx) * 0.125), rgba(0,0,0,0) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0.043) calc(var(--by) * 0.125), rgba(0,0,0,0.156) calc(var(--by) * 0.25), rgba(0,0,0,0.316) calc(var(--by) * 0.375), rgba(0,0,0,0.5) calc(var(--by) * 0.5), rgba(0,0,0,0.684) calc(var(--by) * 0.625), rgba(0,0,0,0.844) calc(var(--by) * 0.75), rgba(0,0,0,0.957) calc(var(--by) * 0.875), #000 var(--by), #000 calc(100% - var(--by)), rgba(0,0,0,0.957) calc(100% - var(--by) * 0.875), rgba(0,0,0,0.844) calc(100% - var(--by) * 0.75), rgba(0,0,0,0.684) calc(100% - var(--by) * 0.625), rgba(0,0,0,0.5) calc(100% - var(--by) * 0.5), rgba(0,0,0,0.316) calc(100% - var(--by) * 0.375), rgba(0,0,0,0.156) calc(100% - var(--by) * 0.25), rgba(0,0,0,0.043) calc(100% - var(--by) * 0.125), rgba(0,0,0,0) 100%);
+  mask-composite: intersect;
+}
+.cosmo-frame { height: calc(100vh - 11rem + 2 * var(--by)); min-height: calc(460px + 2 * var(--by)); }
+.embed-cosmo iframe { --by: 2.5rem; --bx: min(1.5rem, var(--main-pad)); height: calc(var(--h, 480px) + 2 * var(--by)); }
 .embed-caption { margin: 0.4rem 0 0; font-size: 0.95rem; text-align: right; }
 
-.shell-wide { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
-.main-wide { max-width: none; margin: 0; }
+.main-wide { max-width: none; margin: 0; --main-pad: clamp(1.25rem, 3.5vw, 4.5rem); padding-inline: var(--main-pad); }
+
+
 
 /* ----------------------------- Map editor --------------------------- */
+.me-help { margin: 0.35rem 0 0.6rem; font-size: 0.92rem; }
+.me-help > summary { cursor: pointer; color: var(--link); width: max-content; }
+.me-help-body { margin-top: 0.3rem; padding: 0.5rem 0.7rem; background: var(--panel); border-left: 3px solid var(--brass); color: var(--muted); }
+.icon-field { margin: 0.25rem 0; }
+.icon-field > summary { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.95rem; }
+.icon-current { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--ink); }
+.color-field { margin: 0.25rem 0; }
+.color-field > summary { display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; font-size: 0.95rem; }
+.color-dot { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 1px solid var(--ink); flex: none; }
+.palette { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin: 0.5rem 0 0.25rem; max-width: 22rem; }
+.swatch { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid rgba(0,0,0,0.35); border-radius: 3px; cursor: pointer; }
+.swatch:hover { outline: 2px solid var(--brass); outline-offset: 1px; }
+.swatch[aria-selected="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.palette-legend { margin: 0 0 0.25rem; font-size: 0.8rem; color: var(--muted); }
 .map-editor { display: block; }
 .me-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; align-items: center; margin-bottom: 0.5rem; }
 .me-modes { display: flex; gap: 0.3rem; }

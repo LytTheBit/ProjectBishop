@@ -100,12 +100,12 @@ export function buildMapConfig(raw: unknown, ctx: { vault: Vault; note: Note; de
       if (!isObj(l)) return [];
       const url = resolveLayerUrl(l, vault);
       if (!url) return [];
-      const overlay = l.overlay === true;
-      const opacity = Math.min(1, Math.max(0.05, num(l.opacity) ?? (overlay ? 0.6 : 1)));
-      return [{ label: text(l.label, 40) ?? "Mappa", url, overlay, opacity }];
+      // Old "overlay" layers are no longer supported: they are skipped.
+      if (l.overlay === true) return [];
+      return [{ label: text(l.label, 40) ?? "Mappa", url }];
     });
-  if (layers.length === 0 || layers.every((l) => l.overlay)) {
-    return { ok: false, error: "serve almeno un livello di base in «layers» (usa «image» con il nome del file)" };
+  if (layers.length === 0) {
+    return { ok: false, error: "serve almeno una mappa in «layers» (usa «image» con il nome del file)" };
   }
 
   // Optional defaults per tag: { "Città": { "icon": "building-community", "color": "#8b5a2b" } }

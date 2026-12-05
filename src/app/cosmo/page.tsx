@@ -16,7 +16,7 @@ export default async function CosmoPage() {
         Trascina per ruotare, usa la rotella (o pizzica) per avvicinarti, clicca un corpo celeste per aprire la sua pagina.
         Il pannello a sinistra mostra o nasconde i singoli Cieli.
       </p>
-      <iframe className="cosmo-frame" src="/cosmo.html" title="Cosmo di Harret, vista interattiva" />
+      <iframe className="cosmo-frame" src="/cosmo.html?fade=7" title="Cosmo di Harret, vista interattiva" />
     </NoteShell>
   );
 }

@@ -51,7 +51,6 @@ function centroid(points: { x: number; y: number }[]): { x: number; y: number } 
 interface Ctx {
   map: Leaflet.Map;
   bases: Leaflet.ImageOverlay[];
-  overlays: Map<number, Leaflet.ImageOverlay>;
   groups: Map<string, Leaflet.LayerGroup>;
   labels: Leaflet.Marker[];
 }
@@ -63,10 +62,8 @@ export default function MapView({ config }: { config: MapConfig }) {
   const ctx = useRef<Ctx | null>(null);
   const [ready, setReady] = useState(false);
 
-  const baseIndexes = config.layers.flatMap((l, i) => (l.overlay ? [] : [i]));
-  const overlayIndexes = config.layers.flatMap((l, i) => (l.overlay ? [i] : []));
-  const [base, setBase] = useState(baseIndexes[0] ?? 0);
-  const [overlaysOn, setOverlaysOn] = useState<Set<number>>(new Set());
+  const baseIndexes = config.layers.map((_, i) => i);
+  const [base, setBase] = useState(0);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [labels, setLabels] = useState(true);
 
@@ -88,17 +85,10 @@ export default function MapView({ config }: { config: MapConfig }) {
       const map = L.map(host.current, { crs: L.CRS.Simple, attributionControl: false, scrollWheelZoom: false, minZoom: -10, zoomSnap: 0.1 });
       // Own panes keep the images under the polygons whatever order layers are switched in.
       map.createPane("baseImages").style.zIndex = "200";
-      map.createPane("overlayImages").style.zIndex = "250";
 
       const bases: Leaflet.ImageOverlay[] = [];
-      const overlays = new Map<number, Leaflet.ImageOverlay>();
       config.layers.forEach((layer, i) => {
-        const image = L.imageOverlay(layer.url, bounds, {
-          pane: layer.overlay ? "overlayImages" : "baseImages",
-          opacity: layer.opacity,
-        });
-        if (layer.overlay) overlays.set(i, image);
-        else bases[i] = image;
+        bases[i] = L.imageOverlay(layer.url, bounds, { pane: "baseImages" });
       });
 
       map.fitBounds(bounds);
@@ -147,7 +137,7 @@ export default function MapView({ config }: { config: MapConfig }) {
       }
       groups.forEach((g) => g.addTo(map));
 
-      ctx.current = { map, bases, overlays, groups, labels: labelMarkers };
+      ctx.current = { map, bases, groups, labels: labelMarkers };
       setReady(true);
       dispose = () => {
         map.remove();
@@ -172,13 +162,6 @@ export default function MapView({ config }: { config: MapConfig }) {
       else image.remove();
     });
   }, [ready, base]);
-
-  // Overlay images (any number).
-  useEffect(() => {
-    const c = ctx.current;
-    if (!ready || !c) return;
-    c.overlays.forEach((image, i) => (overlaysOn.has(i) ? image.addTo(c.map) : image.remove()));
-  }, [ready, overlaysOn]);
 
   // Show / hide tags.
   useEffect(() => {
@@ -232,16 +215,6 @@ export default function MapView({ config }: { config: MapConfig }) {
             <span className="map-group-label">Mappa</span>
             {baseIndexes.map((i) => (
               <button key={i} type="button" role="radio" aria-checked={base === i} className="map-chip" aria-pressed={base === i} onClick={() => setBase(i)}>
-                {config.layers[i].label}
-              </button>
-            ))}
-          </div>
-        )}
-        {overlayIndexes.length > 0 && (
-          <div className="map-group" role="group" aria-label="Livelli">
-            <span className="map-group-label">Livelli</span>
-            {overlayIndexes.map((i) => (
-              <button key={i} type="button" className="map-chip" aria-pressed={overlaysOn.has(i)} onClick={() => setOverlaysOn((p) => (p.has(i) ? new Set([...p].filter((x) => x !== i)) : new Set([...p, i])))}>
                 {config.layers[i].label}
               </button>
             ))}
