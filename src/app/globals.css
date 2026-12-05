@@ -536,3 +536,15 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 .map-canvas .vertex-handle { width: 14px; height: 14px; background: #fff; border: 3px solid #c9302c; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,0.4); cursor: grab; }
 .map-canvas .map-pin.is-selected { filter: drop-shadow(0 0 4px #f4c542) drop-shadow(0 0 2px #f4c542); }
 @media (max-width: 1000px) { .me-layout { grid-template-columns: 1fr; } .me-side { max-height: none; } }
+
+/* ----------------------- Uploads: toolbar & PDF book ------------------ */
+.editor-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.editor-toolbar .button { display: inline-flex; align-items: center; gap: 0.35rem; }
+.embed-pdf, .pdf-book { margin: 1.25rem 0; }
+.pdf-book { padding: 0.75rem; background: var(--panel); border: 1px solid var(--rule); }
+.pdf-book-stage { margin-inline: auto; max-width: 100%; touch-action: pan-y; }
+.pdf-book-stage[hidden] { display: none; }
+.pdf-book-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 0.6rem; font-size: 0.95rem; }
+.pdf-book-title { font-family: var(--font-display); font-size: 1.05rem; color: var(--seal); text-transform: capitalize; }
+.pdf-book-controls { display: inline-flex; align-items: center; gap: 0.5rem; }
+.pdf-book-count { min-width: 4rem; text-align: center; color: var(--muted); }

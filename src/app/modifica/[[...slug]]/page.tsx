@@ -43,7 +43,7 @@ export default async function EditPage({ params }: { params: Promise<{ slug?: st
         Le proprietà della pagina si cambiano nel modulo qui sotto; tag e visibilità si gestiscono in Obsidian.{" "}
         <Link href={note.isHome ? "/" : note.url}>Annulla</Link>
       </p>
-      <NoteEditor action={saveNote} preview={previewMarkdown} path={note.path} initialBody={note.body} mode={mode}>
+      <NoteEditor action={saveNote} preview={previewMarkdown} path={note.path} initialBody={note.body} mode={mode} userId={viewer.user!.id}>
         <PropertiesForm
           fields={fields.map((f) => ({ key: f.key, type: f.type }))}
           initial={initialFormValues(note.frontmatter, fields)}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import ArticleEmbeds from "./embeds/ArticleEmbeds";
 import Sidebar from "./Sidebar";
 import type { MapConfig } from "@/lib/maps/types";
+import type { PdfConfig } from "@/lib/uploads";
 import type { Viewer } from "@/lib/auth/roles";
 import type { EditMode } from "@/lib/data/permissions";
 import type { Note, TreeNode } from "@/lib/content/types";
@@ -19,12 +20,14 @@ interface Props {
   infobox?: React.ReactNode;
   /** Interactive maps of the page (placeholders in the HTML). */
   maps?: MapConfig[];
+  /** PDFs of the page, shown as books (placeholders in the HTML). */
+  pdfs?: PdfConfig[];
   /** Full-width layout without the right column (Cosmo, map editor). */
   wide?: boolean;
   children?: React.ReactNode;
 }
 
-export default function NoteShell({ viewer, tree, note, html, toc = [], backlinks = [], editMode = null, infobox = null, maps = [], wide = false, children }: Props) {
+export default function NoteShell({ viewer, tree, note, html, toc = [], backlinks = [], editMode = null, infobox = null, maps = [], pdfs = [], wide = false, children }: Props) {
   const hasRail = !wide && (toc.length > 0 || backlinks.length > 0);
   // Navigation far left, article centred, "in this page" far right.
   const shellClass = wide ? "shell shell-wide" : hasRail ? "shell" : "shell shell-norail";
@@ -50,7 +53,7 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
               className={["prose", ...note.contentClasses].join(" ")}
               dangerouslySetInnerHTML={{ __html: html }}
             />
-            {maps.length > 0 && <ArticleEmbeds key={note.path} maps={maps} />}
+            {(maps.length > 0 || pdfs.length > 0) && <ArticleEmbeds key={note.path} maps={maps} pdfs={pdfs} />}
           </div>
         )}
         {children}

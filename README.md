@@ -24,8 +24,8 @@ hidden in this mode. Refused on Vercel.
 
 1. Create a project on supabase.com. In the creation form tick **Grant API access to new tables
    automatically** and **Enable RLS on new tables automatically**, and keep **Enable Data API**.
-2. SQL editor: run, in order and one at a time, the three files in `supabase/migrations/`
-   (`0001`, `0002`, `0003`).
+2. SQL editor: run, in order and one at a time, the files in `supabase/migrations/`
+   (`0001` to `0004`).
 3. Project Settings > API Keys: copy the project URL (Connect button) into `NEXT_PUBLIC_SUPABASE_URL`,
    the publishable key into `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and the **secret** key into
    `SUPABASE_SERVICE_ROLE_KEY` (server-only: never commit it, never prefix it with `NEXT_PUBLIC_`).
@@ -218,3 +218,14 @@ inline Dataview `` `= this["Field"]` ``. Raw HTML is never rendered.
   or after a `#` (`![[map.png#right]]`).
 - **Cards**: the whole card is clickable (the name link is stretched over it).
 - A lone `\` line ending a paragraph is not shown (see `src/lib/markdown/strayBackslash.ts`).
+
+## Images and PDFs from the editor
+
+In the page editor, **Immagine** / **PDF** (or drag & drop, or paste) uploads the file to the `uploads`
+bucket (migration `0004`) and inserts `![[up:<user id>/<name>.<ext>]]` at the cursor.
+
+- Images are shrunk to 1600 px and re-encoded (WebP) in the browser; GIFs up to 8 MB; PDFs up to 25 MB.
+- Image options work as usual: `![[up:...|300|right]]`.
+- A PDF becomes a book you can leaf through (pdf.js + StPageFlip, first 80 pages), with a link to the full file.
+- Only players and the master can upload. Files are public-by-URL with unguessable names (like avatars);
+  a file never shown on a page you cannot see is not discoverable. Files of rejected proposals stay in storage.

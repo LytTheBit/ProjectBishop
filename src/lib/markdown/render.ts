@@ -14,6 +14,9 @@ import { rehypeImageOptions } from "./imageOptions";
 import { preprocess } from "./preprocess";
 import { buildMapConfig } from "@/lib/maps/build";
 import type { MapConfig } from "@/lib/maps/types";
+import { UPLOAD_BUCKET } from "@/lib/uploads";
+import { supabaseUrl } from "@/lib/supabase/config";
+import type { PdfConfig } from "@/lib/uploads";
 import type { Note } from "@/lib/content/types";
 import type { Vault } from "@/lib/content/vault";
 
@@ -80,6 +83,8 @@ export interface RenderResult {
   html: string;
   /** Interactive maps found in the page, in order; the HTML holds a placeholder for each. */
   maps: MapConfig[];
+  /** PDFs found in the page (uploaded files), in order; the HTML holds a placeholder for each. */
+  pdfs: PdfConfig[];
 }
 
 const textOf = (node: any): string =>
@@ -102,6 +107,7 @@ const notice = (message: string, error = false) =>
 function rehypeEmbeds(opts: { note: Note; vault: Vault; preview: boolean }) {
   return (tree: Root, file: VFile) => {
     const maps: MapConfig[] = [];
+    const pdfs: PdfConfig[] = [];
 
     const mapNode = (source: string): Element => {
       if (opts.preview) return notice("La mappa interattiva compare nella pagina, non nell'anteprima.");
@@ -141,15 +147,31 @@ function rehypeEmbeds(opts: { note: Note; vault: Vault; preview: boolean }) {
       ]);
     };
 
+    // ```pdf  (url, title) -> placeholder the browser turns into a page-turning book.
+    // Only files of our own uploads bucket are accepted.
+    const pdfNode = (source: string): Element => {
+      const [url = "", title = "PDF"] = source.split("\n").map((l) => l.trim());
+      const allowed = `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/${UPLOAD_BUCKET}/`;
+      if (!supabaseUrl || !url.startsWith(allowed) || !url.endsWith(".pdf")) return notice("PDF non valido.", true);
+      const link = el("a", { href: url }, [{ type: "text", value: `${title} (PDF)` }]);
+      if (opts.preview) return el("p", { className: ["embed-pdf-link"] }, [link, { type: "text", value: " — nella pagina si sfoglia come un libro." }]);
+      pdfs.push({ url, title });
+      return el("div", { className: ["embed-pdf"], dataEmbed: "pdf", dataIndex: String(pdfs.length - 1) }, [
+        el("p", { className: ["embed-pdf-fallback"] }, [link]),
+      ]);
+    };
+
     visit(tree, "element", (node: Element, index, parent) => {
       if (node.tagName !== "pre" || !parent || index === undefined) return;
       const code = node.children.find((c): c is Element => c.type === "element" && c.tagName === "code");
       const lang = (code?.properties?.className as string[] | undefined)?.find((c) => c.startsWith("language-"));
-      if (lang !== "language-mappa" && lang !== "language-cosmo") return;
-      parent.children[index] = lang === "language-mappa" ? mapNode(textOf(code)) : cosmoNode(textOf(code));
+      if (lang !== "language-mappa" && lang !== "language-cosmo" && lang !== "language-pdf") return;
+      parent.children[index] =
+        lang === "language-mappa" ? mapNode(textOf(code)) : lang === "language-pdf" ? pdfNode(textOf(code)) : cosmoNode(textOf(code));
     });
 
     file.data.maps = maps;
+    file.data.pdfs = pdfs;
   };
 }
 
@@ -168,7 +190,11 @@ async function run(note: Note, vault: Vault, preview: boolean): Promise<RenderRe
     .use(rehypeEmbeds, { note, vault, preview })
     .use(rehypeStringify)
     .process(preprocess(note, vault));
-  return { html: String(file), maps: (file.data.maps as MapConfig[] | undefined) ?? [] };
+  return {
+    html: String(file),
+    maps: (file.data.maps as MapConfig[] | undefined) ?? [],
+    pdfs: (file.data.pdfs as PdfConfig[] | undefined) ?? [],
+  };
 }
 
 /** Page rendering: HTML plus the interactive maps found in it. */

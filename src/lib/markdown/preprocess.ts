@@ -3,6 +3,7 @@ import { GithubSlugger, WIKILINK_RE, type Vault } from "@/lib/content/vault";
 import type { Note } from "@/lib/content/types";
 import { convertLegacyMap } from "@/lib/maps/build";
 import { expandLists } from "./lists";
+import { UPLOAD_PREFIX, isPdfPath, uploadUrl } from "@/lib/uploads";
 
 const escapeLabel = (s: string) => s.replace(/([[\]])/g, "\\$1");
 
@@ -51,6 +52,17 @@ export function preprocess(note: Note, vault: Vault): string {
       WIKILINK_RE,
       (_all, bang: string, target: string, heading?: string, alias?: string) => {
         const base = target.split("/").pop() as string;
+
+        if (bang === "!" && target.trim().startsWith(UPLOAD_PREFIX)) {
+          // File uploaded from the editor: image -> normal image, PDF -> ```pdf block (see render.ts).
+          const path = target.trim().slice(UPLOAD_PREFIX.length);
+          const url = uploadUrl(path);
+          if (!url) return "*(file non disponibile)*";
+          const name = (path.split("/").pop() ?? "").replace(/-[0-9a-f]{8}\.\w+$/, "").replace(/-/g, " ");
+          if (isPdfPath(path)) return `\n\n\`\`\`pdf\n${url}\n${alias ?? name}\n\`\`\`\n\n`;
+          const extra = [heading, alias].filter(Boolean).join("|");
+          return `![${escapeLabel(extra ? `${name}|${extra}` : name)}](<${url}>)`;
+        }
 
         if (bang === "!") {
           // Embed: images map to /img/user/..., anything else degrades to a link.

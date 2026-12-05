@@ -39,7 +39,7 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
     notFound();
   }
 
-  const { html, maps } = await renderNoteFull(note, vault);
+  const { html, maps, pdfs } = await renderNoteFull(note, vault);
   return (
     <NoteShell
       viewer={viewer}
@@ -47,6 +47,7 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
       note={note}
       html={html}
       maps={maps}
+      pdfs={pdfs}
       toc={extractToc(note.body)}
       backlinks={vault.backlinks.get(note.path) ?? []}
       editMode={await getEditMode(viewer, note)}

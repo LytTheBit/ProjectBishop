@@ -31,7 +31,7 @@ export default async function NewPagePage() {
         {direct ? "La pagina sarà visibile subito." : "Il Master la leggerà prima di pubblicarla."}{" "}
         <Link href="/">Annulla</Link>
       </p>
-      <NoteEditor action={createPage} preview={previewMarkdown} path="" initialBody="" mode={direct ? "direct" : "propose"}>
+      <NoteEditor action={createPage} preview={previewMarkdown} path="" initialBody="" mode={direct ? "direct" : "propose"} userId={viewer.user!.id}>
         <div className="editor-fields">
           <label>
             Titolo
