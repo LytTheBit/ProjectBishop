@@ -85,24 +85,22 @@ types:
     extends: Sessione - riassunto
 
   Evento:
-    label: Evento
+    label: Evento o festa
+    # One template for everything that appears in the calendar. Fill ONE of the two groups:
+    #   - happens once (a story event): "Inizio in game" and, if it lasts days, "Fine in game"
+    #   - repeats every year (a feast): "Data annuale" and, if it lasts days, "Fine annuale"
     fields:
       - Immagine: image
       - Campagna: link
       - Sessione: link
       - Inizio in game: gdate
       - Fine in game: gdate
-      - Luogo: link
-      - Partecipanti: links
-
-  Festa:
-    label: Festa ricorrente
-    fields:
-      - Immagine: image
       - Data annuale: gday
       - Fine annuale: gday
+      - Luogo: link
       - Divinità: link
       - Culti: links
+      - Partecipanti: links
 
   Mese:
     label: Mese

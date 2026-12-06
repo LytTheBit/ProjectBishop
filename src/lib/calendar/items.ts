@@ -1,6 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
-import yaml from "js-yaml";
 import type { Note } from "@/lib/content/types";
 import type { Vault } from "@/lib/content/vault";
 import { normKey, templateName } from "@/lib/properties/schema";
@@ -72,10 +69,9 @@ export function collectCalendarData(vault: Vault): CalendarData {
       spans.push({ note, kind: type.startsWith("sessione") ? "sessione" : "evento", start, end });
     }
 
-    if (type === "festa") {
-      const from = parseGameDay(first(prop(note, "Data annuale")));
-      if (from) feasts.push({ note, from, to: parseGameDay(first(prop(note, "Fine annuale"))) ?? from });
-    }
+    // Recurring event (a feast): "Data annuale" [+ "Fine annuale"], every year.
+    const from = parseGameDay(first(prop(note, "Data annuale")));
+    if (from) feasts.push({ note, from, to: parseGameDay(first(prop(note, "Fine annuale"))) ?? from });
 
     if (type === "pg") {
       const at = parseGameDay(first(prop(note, "Compleanno")));
@@ -136,14 +132,11 @@ export function itemsForMonth(data: CalendarData, y: number, m: number): Map<num
   return out;
 }
 
-/** The in-game "today" from config/calendar.yaml (falls back to 1 Primembre 1227). */
-export function getToday(): GameDate {
-  try {
-    const doc = yaml.load(fs.readFileSync(path.join(process.cwd(), "config", "calendar.yaml"), "utf8")) as { today?: unknown } | null;
-    const parsed = parseGameDate(typeof doc?.today === "string" ? doc.today : String(doc?.today ?? ""));
-    if (parsed) return parsed;
-  } catch {
-    /* no config: use the default below */
+/** The session that ends last in in-game time (what "Ultima sessione" opens). */
+export function latestSession(data: CalendarData): { note: Note; date: GameDate } | null {
+  let best: Span | null = null;
+  for (const s of data.spans) {
+    if (s.kind === "sessione" && (!best || toOrdinal(s.end) > toOrdinal(best.end))) best = s;
   }
-  return { y: 1227, m: 1, d: 1 };
+  return best ? { note: best.note, date: best.end } : null;
 }

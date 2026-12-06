@@ -20,7 +20,7 @@ export function remarkCallouts() {
       if (!match) return;
 
       const [whole, rawType, meta, , rawTitle] = match;
-      const type = rawType.toLowerCase();
+      const type = rawType.toLowerCase() === "master" ? "dm" : rawType.toLowerCase();
       text.value = text.value.slice(whole.length);
       if (!text.value) first.children.shift();
       if (first.children.length === 0) node.children.shift();
@@ -37,7 +37,7 @@ export function remarkCallouts() {
       const title: Paragraph = {
         type: "paragraph",
         data: { hProperties: { className: ["callout-title"] } },
-        children: [{ type: "text", value: rawTitle.trim() || capitalize(type) }],
+        children: [{ type: "text", value: rawTitle.trim() || (type === "dm" ? "Solo DM" : capitalize(type)) }],
       };
       node.children.unshift(title);
       node.data = {

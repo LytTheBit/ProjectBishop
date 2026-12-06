@@ -23,12 +23,16 @@ export interface Note {
   overridden: boolean;
   /** Earlier titles of a renamed page (old [[links]] and URLs keep working). */
   formerTitles?: string[];
+  /** Folder + title the page is shown at after a move (its `path` stays the stable id). */
+  location?: string;
 }
 
 export interface TreeNode {
   name: string;
   path: string;
   note?: Note;
+  /** Folder pages: the folder's index page, a child titled "(Folder name)". */
+  indexNote?: Note;
   children: TreeNode[];
 }
 

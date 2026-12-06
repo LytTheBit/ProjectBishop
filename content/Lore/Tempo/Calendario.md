@@ -8,7 +8,7 @@ Template: "[[Lore]]"
 
 Il calendario di Harret conta gli anni a partire dalla caduta dell'Impero: l'anno 0. Gli anni successivi sono **D.I.** (dopo l'Impero), quelli precedenti **P.I.** Nella campagna siamo nel **1227 D.I.**
 
-Il [calendario interattivo](/calendario) mostra sessioni, eventi, feste e compleanni di ogni mese.
+Il [calendario interattivo](/calendario) mostra sessioni, [[Lore/Tempo/Eventi/(Eventi)|eventi e feste]] e compleanni, mese per mese o su più anni.
 
 ## Come è fatto
 - 12 [[Lore/Tempo/Mesi|mesi]], uno per ogni divinità e costellazione.

@@ -34,7 +34,7 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
 
   return (
     <div className={shellClass}>
-      <Sidebar viewer={viewer} tree={tree} current={note?.path ?? ""} />
+      <Sidebar viewer={viewer} tree={tree} current={note?.path ?? ""} currentPlace={note ? (note.location ?? note.path) : ""} />
 
       <main className={wide ? "main main-wide" : "main"}>
         {note && editMode && (
@@ -44,7 +44,7 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
             </Link>
           </div>
         )}
-        {note && !note.isHome && <p className="crumbs">{note.path.split("/").slice(0, -1).join(" › ")}</p>}
+        {note && !note.isHome && <p className="crumbs">{(note.location ?? note.path).split("/").slice(0, -1).join(" › ")}</p>}
         {note && !note.isHome && <h1 className="page-title">{note.title}</h1>}
         {note && html !== undefined && (
           <div className="note-body">

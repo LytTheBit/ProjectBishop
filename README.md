@@ -236,7 +236,22 @@ bucket (migration `0004`) and inserts `![[up:<user id>/<name>.<ext>]]` at the cu
 Rules live in `src/lib/calendar/harret.ts`; the in-game "today" in `config/calendar.yaml`.
 
 - Pages of type **Sessione**, **Evento**: `Inizio in game` and `Fine in game` (`DD/MM/YYYY`, end optional).
-- Pages of type **Festa** (folder `Lore/Tempo/Feste/`): `Data annuale` and `Fine annuale` (`DD/MM`), repeated every year.
+- Pages with `Data annuale` / `Fine annuale` (`DD/MM`, type **Evento**, folder `Lore/Tempo/Eventi/`) repeat every year (feasts).
+- A page titled `(Folder name)` inside a folder is that folder's index page: the folder links to it in the sidebar.
+- The editor can rename and move a page (migrations `0005`, `0006`); old links and URLs keep working.
 - Pages of type **PG**: `Compleanno` (`DD/MM`) and `Anno di nascita` (the age is shown).
 - The editor has day / month / year pickers for these fields (types `gdate` and `gday` in `config/note-types.yaml`).
 - A page may set a numeric `Ordine` property to be listed in that order in the sidebar.
+
+## DM-only boxes
+
+```
+> [!DM] Optional title
+> Text only the master can read.
+```
+
+(`> ![DM]` works too; a box ends at the first blank line.) The master sees a violet box. For everyone
+else the box is cut out on the server (`src/lib/content/dmBlocks.ts`): it is not in the page, the
+search index, the backlinks or the editor. A `%%DM#n%%` marker stays in its place so a player's edit
+does not delete it; the box is put back when the edit is saved or approved. The editor has a
+"Riquadro DM" button for the master.

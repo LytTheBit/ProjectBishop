@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { hasDmMarker, restoreDmBlocks, splitDmBlocks } from "@/lib/content/dmBlocks";
 import DiffView from "@/components/DiffView";
 import NoteShell from "@/components/NoteShell";
 import { getViewer } from "@/lib/auth/viewer";
@@ -19,6 +20,7 @@ interface Revision {
   id: string;
   note_path: string;
   title: string | null;
+  folder: string | null;
   kind: "edit" | "new";
   body: string;
   file_hash: string | null;
@@ -48,7 +50,7 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
   const { data } = await supabase
     .from("note_revisions")
     .select(
-      "id, note_path, title, kind, body, file_hash, frontmatter, visibility, message, status, review_note, created_at, author:profiles!author_id(display_name)",
+      "id, note_path, title, folder, kind, body, file_hash, frontmatter, visibility, message, status, review_note, created_at, author:profiles!author_id(display_name)",
     )
     .order("created_at", { ascending: false })
     .limit(100);
@@ -73,6 +75,8 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
         pending.map(async (r) => {
           const file = await getFileNote(r.note_path);
           const effective = vault.notes.find((n) => n.path === r.note_path);
+          // As the page will read once approved (DM boxes restored for the master).
+          const shownBody = hasDmMarker(r.body) ? restoreDmBlocks(r.body, splitDmBlocks(effective?.body ?? file?.body ?? "").blocks) : r.body;
           const stale = r.kind === "edit" ? !file || file.fileHash !== r.file_hash : Boolean(file);
           return (
             <article key={r.id} className="proposal">
@@ -101,6 +105,11 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
                       <strong>Titolo</strong>: <del>{effective.title}</del> → <ins>{r.title}</ins>
                     </p>
                   )}
+                  {r.folder !== null && effective && (
+                    <p className="prop-changes">
+                      <strong>Cartella</strong>: <del>{(effective.location ?? effective.path).split("/").slice(0, -1).join("/") || "(radice)"}</del> → <ins>{r.folder || "(radice)"}</ins>
+                    </p>
+                  )}
                   {Object.keys(r.frontmatter ?? {}).length > 0 && (
                     <div className="prop-changes">
                       <strong>Proprietà</strong>
@@ -122,13 +131,13 @@ export default async function ProposalsPage({ searchParams }: { searchParams: Pr
                   <details open>
                     <summary>{r.kind === "edit" ? "Differenze nel testo" : "Testo proposto"}</summary>
                     {r.kind === "edit" ? (
-                      (effective?.body ?? file?.body ?? "") === r.body ? (
+                      (effective?.body ?? file?.body ?? "") === shownBody ? (
                         <p className="hint">Il testo non è cambiato.</p>
                       ) : (
-                        <DiffView oldText={effective?.body ?? file?.body ?? ""} newText={r.body} />
+                        <DiffView oldText={effective?.body ?? file?.body ?? ""} newText={shownBody} />
                       )
                     ) : (
-                      <pre className="diff">{r.body}</pre>
+                      <pre className="diff">{shownBody}</pre>
                     )}
                   </details>
                   <div className="proposal-actions">

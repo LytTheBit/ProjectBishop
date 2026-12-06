@@ -19,7 +19,7 @@ export default async function NewPagePage() {
   if (!canWrite(viewer) || !canUseDatabase(viewer)) notFound();
 
   const vault = await getVault(viewer.role);
-  const folders = [...new Set(vault.notes.map((n) => n.path.split("/").slice(0, -1).join("/")).filter(Boolean))].sort(
+  const folders = [...new Set(vault.notes.map((n) => (n.location ?? n.path).split("/").slice(0, -1).join("/")).filter(Boolean))].sort(
     (a, b) => a.localeCompare(b, "it"),
   );
   const direct = viewer.role === "master";
@@ -30,7 +30,7 @@ export default async function NewPagePage() {
       <p className="editor-help">
         {direct ? "La pagina sarà visibile subito." : "Il Master la leggerà prima di pubblicarla."}{" "}
       </p>
-      <NoteEditor action={createPage} preview={previewMarkdown} path="" initialBody="" mode={direct ? "direct" : "propose"} userId={viewer.user!.id} cancelHref="/">
+      <NoteEditor action={createPage} preview={previewMarkdown} path="" initialBody="" mode={direct ? "direct" : "propose"} userId={viewer.user!.id} isMaster={viewer.role === "master"} cancelHref="/">
         <div className="editor-fields">
           <label>
             Titolo

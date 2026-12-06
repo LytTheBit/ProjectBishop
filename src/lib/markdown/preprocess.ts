@@ -63,6 +63,8 @@ export function preprocess(note: Note, vault: Vault): string {
       formatValue(note.frontmatter[key]),
     );
     md = md.replace(/^\{\s*\.[^}\n]*\}\s*$/gm, "");
+    // DM boxes: "> ![DM]" is read as "> [!DM]"; the markers left where boxes were cut out show nothing.
+    md = md.replace(/^(\s{0,3}>\s*)!\[(dm|master)\]/gim, "$1[!dm]").replace(/^%%DM#\d+%%[ \t]*$/gm, "");
 
     return md.replace(
       WIKILINK_RE,

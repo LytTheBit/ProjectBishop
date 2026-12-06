@@ -5,6 +5,8 @@ import { loadOverrides, type Override } from "@/lib/data/overrides";
 import { fsNoteSource } from "./fsSource";
 import { typeOf } from "@/lib/properties/schema";
 import { pathToSlug } from "./slug";
+import { resolveVisibility } from "./visibility";
+import { splitDmBlocks } from "./dmBlocks";
 import type { Note, TreeNode } from "./types";
 
 /** Matches [[target#heading|alias]], also with the "\|" escape used inside tables. */
@@ -25,6 +27,9 @@ export interface Vault {
   byFormerSlug: Map<string, Note>;
 }
 
+/** Where a page is shown: its new folder + title after a move, otherwise its path. */
+export const placeOf = (n: Note) => n.location ?? n.path;
+
 const normalize = (s: string) =>
   s.normalize("NFC").trim().replace(/\.md$/i, "").replace(/\s+/g, " ").toLowerCase();
 
@@ -32,7 +37,7 @@ function buildTree(notes: Note[]): TreeNode {
   const root: TreeNode = { name: "", path: "", children: [] };
   for (const note of notes) {
     if (note.isHome) continue;
-    const parts = note.path.split("/");
+    const parts = placeOf(note).split("/");
     let cursor = root;
     parts.forEach((part, i) => {
       const pathSoFar = parts.slice(0, i + 1).join("/");
@@ -48,6 +53,19 @@ function buildTree(notes: Note[]): TreeNode {
       cursor = child;
     });
   }
+  // A page titled "(Folder name)" inside that folder is the folder's index: the folder links to it.
+  const foldIndexes = (n: TreeNode) => {
+    n.children.forEach(foldIndexes);
+    if (!n.name) return;
+    const wanted = normalize(`(${n.name})`);
+    const idx = n.children.find((c) => c.note && normalize(c.name) === wanted);
+    if (idx?.note) {
+      n.indexNote = idx.note;
+      n.children = n.children.filter((c) => c !== idx);
+    }
+  };
+  foldIndexes(root);
+
   const sort = (n: TreeNode) => {
     n.children.sort((a, b) => {
       if (!!a.note !== !!b.note) return a.note ? 1 : -1; // folders first
@@ -70,6 +88,7 @@ function buildVault(notes: Note[], images: Map<string, string>, role: Role): Vau
 
   for (const n of notes) {
     byPath.set(normalize(n.path), n);
+    if (n.location) byPath.set(normalize(n.location), n);
     const name = normalize(n.title);
     byName.set(name, [...(byName.get(name) ?? []), n]);
     n.aliases.forEach((a) => byAlias.set(normalize(a), n));
@@ -104,10 +123,14 @@ function buildVault(notes: Note[], images: Map<string, string>, role: Role): Vau
 
   const byFormerSlug = new Map<string, Note>();
   for (const n of notes) {
-    const dir = n.path.split("/").slice(0, -1);
-    for (const former of n.formerTitles ?? []) {
-      const slug = pathToSlug([...dir, former].join("/"));
-      if (!bySlug.has(slug)) byFormerSlug.set(slug, n);
+    // Every address the page used to have: its original path, and old titles in old/new folders.
+    const dirs = [n.path.split("/").slice(0, -1), placeOf(n).split("/").slice(0, -1)];
+    const titles = [...(n.formerTitles ?? []), n.path.split("/").pop() as string];
+    for (const dir of dirs) {
+      for (const t of titles) {
+        const slug = pathToSlug([...dir, t].join("/"));
+        if (slug !== n.slug && !bySlug.has(slug)) byFormerSlug.set(slug, n);
+      }
     }
   }
 
@@ -117,6 +140,9 @@ function buildVault(notes: Note[], images: Map<string, string>, role: Role): Vau
 /** Removes master-only properties (secrets) so they never reach players, guests, search or backlinks. */
 export function redactNote(note: Note, role: Role): Note {
   if (role === "master") return note;
+  // DM-only boxes are cut out of the text (see dmBlocks.ts); a marker line stays in their place.
+  const { visible, blocks } = splitDmBlocks(note.body);
+  if (blocks.length > 0) note = { ...note, body: visible };
   const hidden = typeOf(note.frontmatter)?.fields.filter((f) => f.masterOnly).map((f) => f.key) ?? [];
   if (hidden.length === 0) return note;
   const frontmatter = { ...note.frontmatter };
@@ -136,21 +162,31 @@ export function redactNote(note: Note, role: Role): Note {
  *    (otherwise the file, edited in Obsidian, wins and the overlay is ignored as stale);
  *  - "new": adds a page that has no file.
  */
-/** Applies a rename: new title, slug and URL; the old names stay as aliases and former titles. */
-function retitle(note: Note, title: string, former: string[], slugs: Set<string>): Note {
+/** Applies a rename and/or a move: new title, folder, slug and URL; old names stay as aliases. */
+function retitle(note: Note, title: string | null, former: string[], folder: string | null, slugs: Set<string>): Note {
   if (note.isHome) return note;
   const original = note.path.split("/").pop() as string;
-  const dir = note.path.split("/").slice(0, -1);
-  const slug = pathToSlug([...dir, title].join("/"));
-  if (slug !== note.slug && slugs.has(slug)) return note; // clashes with another page: ignore the rename
-  const formerTitles = [...new Set([...former, original])].filter((t) => t !== title);
+  const finalTitle = title ?? original;
+  const dir = folder === null ? note.path.split("/").slice(0, -1) : folder.split("/").filter(Boolean);
+  const place = [...dir, finalTitle].join("/");
+  const slug = pathToSlug(place);
+  if (slug !== note.slug && slugs.has(slug)) return note; // clashes with another page: ignore it
+  const formerTitles = [...new Set([...former, original])].filter((t) => t !== finalTitle);
   slugs.delete(note.slug);
   slugs.add(slug);
+  const moved = place !== note.path;
+  // A file page has no explicit visibility: the rules of its new folder apply (e.g. Regolamento/).
+  const visibility =
+    moved && note.source === "file" && !["dm", "players", "public"].includes(String(note.frontmatter.visibility))
+      ? resolveVisibility(note.frontmatter, place)
+      : note.visibility;
   return {
     ...note,
-    title,
+    title: finalTitle,
     slug,
     url: "/" + slug,
+    location: moved ? place : undefined,
+    visibility,
     aliases: [...new Set([...note.aliases, ...formerTitles])],
     formerTitles,
   };
@@ -166,7 +202,7 @@ export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
       if (!file || file.fileHash !== o.file_hash) continue;
       // Web-edited properties are a patch over the file's frontmatter.
       const edited: Note = { ...file, body: o.body, frontmatter: { ...file.frontmatter, ...o.frontmatter }, overridden: true };
-      out.set(file.path, o.title ? retitle(edited, o.title, o.former_titles ?? [], slugs) : edited);
+      out.set(file.path, o.title || o.folder !== null ? retitle(edited, o.title, o.former_titles ?? [], o.folder, slugs) : edited);
     } else {
       const slug = pathToSlug(o.note_path);
       if (file || slugs.has(slug)) continue; // a real file with that name wins
@@ -187,7 +223,7 @@ export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
         source: "db",
         overridden: false,
       };
-      out.set(o.note_path, o.title ? retitle(created, o.title, o.former_titles ?? [], slugs) : created);
+      out.set(o.note_path, o.title || o.folder !== null ? retitle(created, o.title, o.former_titles ?? [], o.folder, slugs) : created);
     }
   }
   return [...out.values()];

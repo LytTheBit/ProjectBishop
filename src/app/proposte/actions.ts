@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getViewer } from "@/lib/auth/viewer";
 import { getAllNotes, getFileNote } from "@/lib/content/vault";
+import { hasDmMarker, restoreDmBlocks, splitDmBlocks } from "@/lib/content/dmBlocks";
 import { pathToSlug } from "@/lib/content/slug";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,8 +28,9 @@ export async function approveRevision(formData: FormData) {
   if (rev.kind === "new" && file) return;
 
   // A rename must not take the URL of another page.
-  if (rev.title) {
-    const slug = pathToSlug([...rev.note_path.split("/").slice(0, -1), rev.title].join("/"));
+  if (rev.title || rev.folder !== null) {
+    const dir = rev.folder !== null ? String(rev.folder).split("/").filter(Boolean) : rev.note_path.split("/").slice(0, -1);
+    const slug = pathToSlug([...dir, rev.title ?? (rev.note_path.split("/").pop() as string)].join("/"));
     if ((await getAllNotes()).some((n) => n.path !== rev.note_path && n.slug === slug)) return;
   }
 
@@ -36,9 +38,16 @@ export async function approveRevision(formData: FormData) {
   const visibility =
     rev.kind === "new" && ["players", "public", "dm"].includes(requested) ? requested : rev.visibility;
 
+  // A proposal made without the DM boxes gets them back now, from the page as it stands.
+  let body: string = rev.body;
+  if (hasDmMarker(body)) {
+    const current = (await getAllNotes()).find((n) => n.path === rev.note_path);
+    body = restoreDmBlocks(body, splitDmBlocks(current?.body ?? "").blocks);
+  }
+
   await supabase
     .from("note_revisions")
-    .update({ status: "approved", visibility, reviewed_by: user.id, reviewed_at: new Date().toISOString() })
+    .update({ status: "approved", body, visibility, reviewed_by: user.id, reviewed_at: new Date().toISOString() })
     .eq("id", id)
     .eq("status", "pending");
   revalidatePath("/proposte");

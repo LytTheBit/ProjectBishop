@@ -32,6 +32,9 @@ export const SEASONS = [
 
 export const WEEKDAYS = ["Geliordì", "Sylvarì", "Lumarì", "Ignarì", "Ventharì", "Noctharì"] as const;
 
+/** The year the campaign is in (D.I.): where the calendar opens when no session has a date yet. */
+export const CAMPAIGN_YEAR = 1227;
+
 export const DAYS_PER_MONTH = 30;
 export const DAYS_PER_WEEK = WEEKDAYS.length;
 export const WEEKS_PER_MONTH = DAYS_PER_MONTH / DAYS_PER_WEEK;

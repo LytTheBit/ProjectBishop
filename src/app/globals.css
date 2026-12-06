@@ -561,16 +561,11 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 .cal-title h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 2rem; color: var(--seal); }
 .cal-title h2 span { color: var(--muted); font-size: 1.25rem; }
 .cal-title p { margin: 0; color: var(--muted); }
-.cal-jump { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 0.6rem; margin-bottom: 1rem; }
-.cal-jump label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.9rem; color: var(--muted); }
-.cal-jump input[type="number"] { width: 6.5rem; }
 .cal-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 .cal-weekday { padding: 0.45rem 0.25rem; text-align: center; font-family: var(--font-display); color: var(--seal); background: var(--panel); }
 .cal-weekday a { text-decoration: none; color: inherit; }
 .cal-day { min-height: 6rem; padding: 0.3rem 0.35rem; background: var(--bg); overflow: hidden; }
-.cal-day.is-today { outline: 2px solid var(--seal); outline-offset: -2px; }
 .cal-num { display: block; font-size: 0.9rem; color: var(--muted); }
-.cal-day.is-today .cal-num { color: var(--seal); font-weight: 700; }
 .cal-day ul, .cal-list { list-style: none; margin: 0; padding: 0; }
 .cal-chip { margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.2; border-left: 3px solid var(--rule); padding-left: 0.3rem; }
 .cal-chip a { text-decoration: none; overflow-wrap: anywhere; }
@@ -587,3 +582,63 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
   .cal-sessione { background: #c9302c; } .cal-evento { background: #3498db; } .cal-festa { background: #e1a42b; } .cal-compleanno { background: #5ad16a; }
   .cal-weekday { font-size: 0.78rem; }
 }
+
+/* ----- Form controls that follow the site (also the native drop-down arrow) ----- */
+select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 1.9rem; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+}
+select:hover, select:focus { border-color: var(--brass); outline: none; }
+option { color: var(--ink); background: var(--panel); }
+.gdate-inputs select, .gdate-inputs input[type="number"], .cal-jump input[type="number"] {
+  padding: 0.4rem 0.6rem; font: inherit; color: var(--ink); background-color: var(--bg); border: 1px solid var(--rule);
+}
+.gdate-inputs select { padding-right: 1.9rem; }
+.quick-link-icon svg { vertical-align: -0.15em; }
+.tree-folder-link { text-decoration: none; color: inherit; }
+.tree-folder-link:hover { text-decoration: underline; }
+.tree-folder-link.is-current { color: var(--seal); font-weight: 700; }
+
+/* ----- Calendar: tabs, pills, legend, several-years view ----- */
+.cal-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-bottom: 0.5rem; }
+.cal-tabs a, .cal-pills a, .cal-year-step a {
+  padding: 0.18rem 0.8rem; font-size: 0.98rem; color: var(--muted); text-decoration: none;
+  border: 1px solid var(--rule); border-radius: 999px; background: transparent;
+}
+.cal-tabs a:hover, .cal-pills a:hover, .cal-year-step a:hover { color: var(--ink); border-color: var(--brass); }
+.cal-tabs a.is-active, .cal-pills a.is-active { color: var(--bg); background: var(--brass); border-color: var(--brass); }
+.cal-tabs .cal-last { margin-left: 0.8rem; border-style: dashed; }
+.cal-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; margin-bottom: 0.6rem; }
+.cal-controls-label { color: var(--muted); font-size: 0.95rem; }
+.cal-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
+.cal-year-step { display: inline-flex; align-items: center; gap: 0.4rem; }
+.cal-jump { display: inline-flex; align-items: end; gap: 0.4rem; margin: 0; }
+.cal-jump label { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.85rem; color: var(--muted); }
+.cal-jump input[type="number"] { width: 5.5rem; }
+.cal-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.1rem; margin: 0 0 0.9rem; padding: 0; list-style: none; font-size: 0.92rem; color: var(--muted); }
+.cal-dot { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.25rem; border-radius: 50%; background: var(--rule); }
+.cal-dot.cal-sessione, .cal-bg-sessione { background: #c9302c; }
+.cal-dot.cal-evento, .cal-bg-evento { background: #3498db; }
+.cal-dot.cal-festa, .cal-bg-festa { background: #e1a42b; }
+.cal-dot.cal-compleanno, .cal-bg-compleanno { background: #5ad16a; }
+.cal-year { margin: 1.4rem 0; }
+.cal-year-title { margin: 0 0 0.6rem; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--seal); border-bottom: 1px solid var(--rule); }
+.cal-seasons { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 0.9rem; }
+.cal-season { padding: 0.5rem 0.7rem 0.7rem; background: var(--panel); border: 1px solid var(--rule); }
+.cal-season h4 { margin: 0 0 0.3rem; font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; color: var(--muted); }
+.cal-minis { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.cal-mini-title { margin: 0 0 0.2rem; font-size: 0.95rem; text-align: center; }
+.cal-mini-title a { text-decoration: none; }
+.cal-mini-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.cal-mini-wd { text-align: center; font-size: 0.7rem; color: var(--muted); }
+.cal-mini-day { padding: 0.1rem 0; text-align: center; font-size: 0.78rem; color: var(--muted); text-decoration: none; border-radius: 3px; }
+.cal-mini-day.has-items { color: #fff; font-weight: 700; }
+@media (max-width: 520px) { .cal-seasons { grid-template-columns: 1fr; } .cal-tabs .cal-last { margin-left: 0; } }
+
+/* ----------------------- DM-only box ---------------------------------- */
+.callout-dm { border-left-color: #8a5cc8; background: color-mix(in srgb, #8a5cc8 10%, var(--panel)); border-style: dashed dashed dashed solid; }
+.callout-dm .callout-title { color: #8a5cc8; }
+.callout-dm .callout-title::after { content: "visibile solo al Master"; margin-left: 0.6rem; font-family: inherit; font-size: 0.8rem; font-style: italic; color: var(--muted); }

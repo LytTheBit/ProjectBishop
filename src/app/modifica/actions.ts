@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth/viewer";
 import type { Visibility } from "@/lib/content/types";
-import { buildNewPath, cleanTitle } from "@/lib/content/paths";
+import { buildNewPath } from "@/lib/content/paths";
 import { pathToSlug } from "@/lib/content/slug";
 import { getAllNotes, getVault } from "@/lib/content/vault";
 import { resolveVisibility } from "@/lib/content/visibility";
@@ -12,6 +12,7 @@ import { getNoteTypes, normKey, typeOf } from "@/lib/properties/schema";
 import { canUseDatabase, canWrite, getEditMode } from "@/lib/data/permissions";
 import { renderNote } from "@/lib/markdown/render";
 import { createClient } from "@/lib/supabase/server";
+import { restoreDmBlocks, splitDmBlocks } from "@/lib/content/dmBlocks";
 
 export interface ActionState {
   error?: string;
@@ -57,30 +58,46 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
       : patch;
 
   // Rename: the page keeps its path (its stable id); the title, URL and links follow the new name.
-  const dir = note.path.split("/").slice(0, -1);
+  const originalDir = note.path.split("/").slice(0, -1);
+  const currentDir = (note.location ?? note.path).split("/").slice(0, -1);
   const original = note.path.split("/").pop() as string;
   let title = note.title;
+  let dir = currentDir;
   if (!note.isHome && formData.has("title")) {
-    const clean = cleanTitle(String(formData.get("title") ?? ""), dir.length === 0);
-    if ("error" in clean) return { error: clean.error };
-    title = clean.title;
+    const rawFolder = String(formData.get("folder") ?? currentDir.join("/")).trim();
+    const rawTitle = String(formData.get("title") ?? "");
+    // Folder and title are checked together, like for a new page (depth, reserved names, characters).
+    const folderChanged = rawFolder !== currentDir.join("/");
+    // Unchanged folder: only the title is checked ("x" stands in for the folder so a title is never judged as a root name).
+    const built = buildNewPath(folderChanged ? rawFolder : currentDir.length ? "x" : "", rawTitle);
+    if ("error" in built) return { error: built.error };
+    const parts = built.path.split("/");
+    title = parts[parts.length - 1];
+    if (folderChanged) dir = parts.slice(0, -1);
   }
   const renamed = title !== note.title;
+  const moved = dir.join("/") !== currentDir.join("/");
+  if (moved && mode === "direct" && !isMaster) return { error: "Solo il Master può spostare una pagina: invia una proposta." };
   const newSlug = pathToSlug([...dir, title].join("/"));
-  if (renamed && (await getAllNotes()).some((n) => n.path !== note.path && n.slug === newSlug)) {
-    return { error: "Esiste già una pagina con questo titolo. Scegline un altro." };
+  if ((renamed || moved) && (await getAllNotes()).some((n) => n.path !== note.path && n.slug === newSlug)) {
+    return { error: "Esiste già una pagina con questo titolo in quella cartella. Scegli un altro titolo o un'altra cartella." };
   }
   const formerTitles = renamed ? [...new Set([...(note.formerTitles ?? []), note.title])].filter((t) => t !== title) : (note.formerTitles ?? []);
-  if (body === note.body && Object.keys(patch).length === 0 && !renamed) return { error: "Non hai cambiato nulla." };
+  if (body === note.body && Object.keys(patch).length === 0 && !renamed && !moved) return { error: "Non hai cambiato nulla." };
+
+  // Non-masters edited a copy without the DM boxes: for a direct save put them back (a proposal is
+  // restored when the master approves it, so the boxes never sit in rows the author can read).
+  const storedBody = !isMaster && mode === "direct" ? restoreDmBlocks(body, splitDmBlocks(full.body).blocks) : body;
 
   const now = new Date().toISOString();
   const supabase = await createClient();
   const { error } = await supabase.from("note_revisions").insert({
     note_path: note.path,
     title: title === original ? null : title,
+    folder: dir.join("/") === originalDir.join("/") ? null : dir.join("/"),
     former_titles: formerTitles.slice(-30),
     kind: note.source === "db" ? "new" : "edit",
-    body,
+    body: storedBody,
     file_hash: note.fileHash,
     visibility: note.visibility,
     frontmatter,
@@ -134,7 +151,7 @@ export async function createPage(_prev: ActionState, formData: FormData): Promis
   const { error } = await supabase.from("note_revisions").insert({
     note_path: built.path,
     kind: "new",
-    body,
+    body: restoreDmBlocks(body, []), // markers mean nothing on a new page
     file_hash: null,
     visibility,
     frontmatter,
