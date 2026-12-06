@@ -1,5 +1,6 @@
 import { getNoteTypes, type FieldDef, type FieldType, type NoteType } from "./schema";
 import { canonical, coerceFormValue, itemsOf, toBool, toIsoDate } from "./values";
+import { parseGameDate, parseGameDay, serializeGameDate, serializeGameDay } from "@/lib/calendar/harret";
 
 /** Fields the current person may change from the web (images are not editable here). */
 export function editableFields(type: NoteType | undefined, isMaster: boolean): FieldDef[] {
@@ -48,6 +49,13 @@ export function initialFormValues(frontmatter: Record<string, unknown>, fields: 
     if (f.type === "bool") out[f.key] = toBool(items[0]) === true;
     else if (f.type === "link" || f.type === "links") out[f.key] = items.map(String);
     else if (f.type === "date") out[f.key] = items.length ? (toIsoDate(items[0]) ?? "") : "";
+    else if (f.type === "gdate") {
+      const g = items.length ? parseGameDate(items[0]) : null;
+      out[f.key] = g ? serializeGameDate(g) : "";
+    } else if (f.type === "gday") {
+      const g = items.length ? parseGameDay(typeof items[0] === "string" ? items[0] : "") : null;
+      out[f.key] = g ? serializeGameDay(g) : "";
+    }
     else out[f.key] = items.map(String).join(", ");
   }
   return out;

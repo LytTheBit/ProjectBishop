@@ -6,6 +6,7 @@ import { encodeMarkdownPath } from "@/lib/content/slug";
 import { linkLabel } from "@/lib/content/rename";
 import { typeOf, type FieldDef } from "@/lib/properties/schema";
 import { formatDate, itemsOf, toBool, toIsoDate } from "@/lib/properties/values";
+import { formatGameDate, formatGameDay, parseGameDate, parseGameDay } from "@/lib/calendar/harret";
 
 const LINK_RE = /\[\[([^\]|#]+?)(?:#([^\]|]+?))?(?:\|([^\]]+?))?\]\]/g;
 
@@ -46,6 +47,14 @@ function renderItem(raw: unknown, field: FieldDef, vault: Vault): ReactNode {
   if (field.type === "date") {
     const iso = toIsoDate(raw);
     if (iso) return formatDate(iso);
+  }
+  if (field.type === "gdate") {
+    const g = parseGameDate(raw);
+    if (g) return formatGameDate(g, { weekday: true });
+  }
+  if (field.type === "gday") {
+    const g = parseGameDay(typeof raw === "string" ? raw : "");
+    if (g) return formatGameDay(g);
   }
   return <InlineText text={String(raw)} vault={vault} />;
 }

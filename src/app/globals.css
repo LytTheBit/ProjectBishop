@@ -552,3 +552,38 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 /* ----------------------- Embedded external pages ---------------------- */
 .embed-frame { margin: 1.25rem 0; }
 .embed-frame iframe { display: block; width: 100%; height: var(--h, 700px); border: 1px solid var(--rule); background: var(--panel); }
+
+/* ----------------------- In-game calendar ---------------------------- */
+.gdate-inputs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.gdate-inputs input[type="number"] { width: 6.5rem; }
+.cal-head { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 0.5rem 0 0.75rem; }
+.cal-title { text-align: center; }
+.cal-title h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 2rem; color: var(--seal); }
+.cal-title h2 span { color: var(--muted); font-size: 1.25rem; }
+.cal-title p { margin: 0; color: var(--muted); }
+.cal-jump { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 0.6rem; margin-bottom: 1rem; }
+.cal-jump label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.9rem; color: var(--muted); }
+.cal-jump input[type="number"] { width: 6.5rem; }
+.cal-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.cal-weekday { padding: 0.45rem 0.25rem; text-align: center; font-family: var(--font-display); color: var(--seal); background: var(--panel); }
+.cal-weekday a { text-decoration: none; color: inherit; }
+.cal-day { min-height: 6rem; padding: 0.3rem 0.35rem; background: var(--bg); overflow: hidden; }
+.cal-day.is-today { outline: 2px solid var(--seal); outline-offset: -2px; }
+.cal-num { display: block; font-size: 0.9rem; color: var(--muted); }
+.cal-day.is-today .cal-num { color: var(--seal); font-weight: 700; }
+.cal-day ul, .cal-list { list-style: none; margin: 0; padding: 0; }
+.cal-chip { margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.2; border-left: 3px solid var(--rule); padding-left: 0.3rem; }
+.cal-chip a { text-decoration: none; overflow-wrap: anywhere; }
+.cal-sessione { border-color: #c9302c; }
+.cal-evento { border-color: #3498db; }
+.cal-festa { border-color: #e1a42b; }
+.cal-compleanno { border-color: #5ad16a; }
+.cal-list li { margin: 0.35rem 0; }
+.cal-tag { padding: 0 0.4rem; font-size: 0.8rem; border-left: 3px solid var(--rule); }
+@media (max-width: 640px) {
+  .cal-day { min-height: 3.2rem; padding: 0.2rem; }
+  .cal-chip { font-size: 0; height: 0.45rem; width: 0.45rem; border: 0; border-radius: 50%; padding: 0; display: inline-block; margin: 0.15rem 0.15rem 0 0; }
+  .cal-chip a { display: block; width: 100%; height: 100%; }
+  .cal-sessione { background: #c9302c; } .cal-evento { background: #3498db; } .cal-festa { background: #e1a42b; } .cal-compleanno { background: #5ad16a; }
+  .cal-weekday { font-size: 0.78rem; }
+}

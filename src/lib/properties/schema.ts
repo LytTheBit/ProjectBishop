@@ -2,8 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
 
-export type FieldType = "text" | "number" | "date" | "bool" | "link" | "links" | "image";
-const FIELD_TYPES: FieldType[] = ["text", "number", "date", "bool", "link", "links", "image"];
+// "gdate" = a date of the in-game calendar (13/11/1227), "gday" = a yearly day without the year (13/11).
+export type FieldType = "text" | "number" | "date" | "gdate" | "gday" | "bool" | "link" | "links" | "image";
+const FIELD_TYPES: FieldType[] = ["text", "number", "date", "gdate", "gday", "bool", "link", "links", "image"];
 
 export interface FieldDef {
   key: string;

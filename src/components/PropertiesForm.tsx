@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import type { FormValue, TypeView } from "@/lib/properties/form";
+import { DAYS_PER_MONTH, MONTHS, parseGameDate, parseGameDay, serializeGameDate, serializeGameDay } from "@/lib/calendar/harret";
 
 export interface NoteOption {
   title: string;
@@ -90,6 +91,42 @@ function LinkField({ name, multiple, initial, options }: { name: string; multipl
   );
 }
 
+/** Day + month (+ year) of the in-game calendar; sent as one "DD/MM[/YYYY]" text (empty if incomplete). */
+function GameDateField({ name, label, initial, withYear }: { name: string; label: string; initial: string; withYear: boolean }) {
+  const start = withYear ? parseGameDate(initial) : parseGameDay(initial);
+  const [d, setD] = useState(start ? String(start.d) : "");
+  const [m, setM] = useState(start ? String(start.m) : "");
+  const [y, setY] = useState(start && "y" in start ? String(start.y) : "");
+
+  const day = Number(d), month = Number(m), year = Number(y);
+  const complete = Number.isInteger(day) && day >= 1 && day <= DAYS_PER_MONTH && month >= 1 && month <= 12 && d !== "" && m !== "";
+  let value = "";
+  if (complete && withYear && y !== "" && Number.isInteger(year)) value = serializeGameDate({ y: year, m: month, d: day });
+  if (complete && !withYear) value = serializeGameDay({ m: month, d: day });
+
+  return (
+    <div className="field">
+      <span className="field-label">{label}</span>
+      <input type="hidden" name={name} value={value} />
+      <div className="gdate-inputs">
+        <input type="number" min={1} max={DAYS_PER_MONTH} placeholder="Giorno" aria-label={`${label}: giorno`} value={d} onChange={(e) => setD(e.target.value)} />
+        <select aria-label={`${label}: mese`} value={m} onChange={(e) => setM(e.target.value)}>
+          <option value="">Mese</option>
+          {MONTHS.map((name, i) => (
+            <option key={name} value={i + 1}>
+              {name}
+            </option>
+          ))}
+        </select>
+        {withYear && (
+          <input type="number" placeholder="Anno (D.I.)" aria-label={`${label}: anno`} value={y} onChange={(e) => setY(e.target.value)} />
+        )}
+      </div>
+      {withYear && <span className="hint">Anni prima della caduta dell&apos;Impero: numeri negativi (P.I.).</span>}
+    </div>
+  );
+}
+
 function Field({ field, value, options }: { field: FieldView; value: FormValue | undefined; options: NoteOption[] }) {
   const name = `prop:${field.key}`;
   switch (field.type) {
@@ -101,6 +138,9 @@ function Field({ field, value, options }: { field: FieldView; value: FormValue |
           {field.key}
         </label>
       );
+    case "gdate":
+    case "gday":
+      return <GameDateField name={name} label={field.key} initial={typeof value === "string" ? value : ""} withYear={field.type === "gdate"} />;
     case "link":
     case "links":
       return (

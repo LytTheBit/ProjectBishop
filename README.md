@@ -229,3 +229,14 @@ bucket (migration `0004`) and inserts `![[up:<user id>/<name>.<ext>]]` at the cu
 - A PDF becomes a book you can leaf through (pdf.js + StPageFlip, first 80 pages), with a link to the full file.
 - Only players and the master can upload. Files are public-by-URL with unguessable names (like avatars);
   a file never shown on a page you cannot see is not discoverable. Files of rejected proposals stay in storage.
+
+## In-game calendar
+
+`/calendario` shows the calendar of Harret (12 months x 30 days, 6-day weeks, 6 seasons, years D.I./P.I.).
+Rules live in `src/lib/calendar/harret.ts`; the in-game "today" in `config/calendar.yaml`.
+
+- Pages of type **Sessione**, **Evento**: `Inizio in game` and `Fine in game` (`DD/MM/YYYY`, end optional).
+- Pages of type **Festa** (folder `Lore/Tempo/Feste/`): `Data annuale` and `Fine annuale` (`DD/MM`), repeated every year.
+- Pages of type **PG**: `Compleanno` (`DD/MM`) and `Anno di nascita` (the age is shown).
+- The editor has day / month / year pickers for these fields (types `gdate` and `gday` in `config/note-types.yaml`).
+- A page may set a numeric `Ordine` property to be listed in that order in the sidebar.

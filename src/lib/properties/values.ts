@@ -1,4 +1,5 @@
 import type { FieldType } from "./schema";
+import { formatGameDate, formatGameDay, parseGameDate, parseGameDay, serializeGameDate, serializeGameDay } from "@/lib/calendar/harret";
 
 export const WIKILINK_INLINE = /\[\[([^\]|#]+?)(?:#[^\]|]+?)?(?:\|([^\]]+?))?\]\]/g;
 
@@ -52,6 +53,14 @@ export function valueToText(raw: unknown, type?: FieldType): string {
         const iso = toIsoDate(v);
         if (iso) return formatDate(iso);
       }
+      if (type === "gdate") {
+        const g = parseGameDate(v);
+        if (g) return formatGameDate(g);
+      }
+      if (type === "gday") {
+        const g = parseGameDay(typeof v === "string" ? v : "");
+        if (g) return formatGameDay(g);
+      }
       if (type === "bool" || typeof v === "boolean") {
         const b = toBool(v);
         if (b !== null) return b ? "Sì" : "No";
@@ -76,6 +85,14 @@ export function canonical(raw: unknown, type: FieldType): unknown {
       return toBool(items[0]) === true;
     case "date":
       return toIsoDate(items[0]) ?? String(items[0]);
+    case "gdate": {
+      const g = parseGameDate(items[0]);
+      return g ? serializeGameDate(g) : String(items[0]);
+    }
+    case "gday": {
+      const g = parseGameDay(typeof items[0] === "string" ? items[0] : "");
+      return g ? serializeGameDay(g) : String(items[0]);
+    }
     case "link":
       return String(items[0]).trim();
     case "links":

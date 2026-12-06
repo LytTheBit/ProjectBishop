@@ -1,42 +1,46 @@
 ---
-{"dg-publish":true,"aliases":null,"tags":null,"dg-note-icon":"Lore","Template":"[[Lore]]","Immagine":"![[Stagioni su Harret.png]]","permalink":"/Lore/Tempo/Mesi/","dgPassFrontmatter":true,"created":"2026-06-24T22:49:03.987+02:00","updated":"2026-06-24T22:51:26.758+02:00","dg-note-properties":{"aliases":null,"tags":null,"Template":"[[Lore]]","Immagine":"![[Stagioni su Harret.png]]"}}
+dg-publish: true
+aliases: null
+tags: null
+dg-note-icon: Lore
+Template: "[[Lore]]"
+Immagine: "![[Stagioni su Harret.png]]"
 ---
 
-> [!warning] Attenzione
-> Questa nota è ancora in fase di creazione, potrebbe essere incompleta o errata!
+L'anno di Harret ha 12 mesi da 30 giorni, uno per ogni divinità e costellazione. Ogni coppia di mesi forma una stagione. Per vedere sessioni, feste e compleanni apri il [calendario](/calendario).
 
 ## 1° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Primembre|Primembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Piovosa|Stagione Piovosa]]
 
 ## 2° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Duembre|Duembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Piovosa|Stagione Piovosa]] · [[Dea del acqua]]
 
 ## 3° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Triembre|Triembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Rigogliosa|Stagione Rigogliosa]]
 
 ## 4° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Quattuembre|Quattuembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Rigogliosa|Stagione Rigogliosa]]
 
 ## 5° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Quintembre|Quintembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Radiosa|Stagione Radiosa]] · [[Dio della conoscenza]]
 
 ## 6° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Seitembre|Seitembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Radiosa|Stagione Radiosa]] · [[Dio del sole]]
 
 ## 7° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Settobre|Settobre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Afosa|Stagione Afosa]] · [[Dio della tempesta]]
 
 ## 8° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Ottembre|Ottembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Afosa|Stagione Afosa]]
 
 ## 9° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Novobre|Novobre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Ventosa|Stagione Ventosa]]
 
 ## 10° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Decatobre|Decatobre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Ventosa|Stagione Ventosa]]
 
 ## 11° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Undecembre|Undecembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]] · [[Dio dei morti]]
 
 ## 12° Mese
-### Compleanni
+[[Lore/Tempo/Mesi/Dodicembre|Dodicembre]] · [[Lore/Tempo/Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]] · [[Dea della luna]]

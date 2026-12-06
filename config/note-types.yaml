@@ -3,7 +3,8 @@
 # and `lista` blocks. Notes with a hand-written infobox keep it.
 #
 # A field is "Name" (plain text) or "Name: type" or "Name: { type, label, readonly, masterOnly }".
-#   types: text | number | date | bool | link | links | image
+#   types: text | number | date | gdate | gday | bool | link | links | image
+#   gdate = date of the in-game calendar (13/11/1227), gday = day of the year without the year (13/11)
 #   readonly   -> only the master can change it from the web
 #   masterOnly -> never sent to players or guests (secrets); only the master sees and edits it
 # `extends: Other` inherits the fields of another type.
@@ -19,7 +20,7 @@ types:
       - Specie: link
       - Stato
       - Anno di nascita: number
-      - Compleanno
+      - Compleanno: gday
       - Fede: link
       - Capelli
       - Carnagione
@@ -74,12 +75,51 @@ types:
       - Campagna: link
       - Sessione numero: number
       - Data sessione: date
+      - Inizio in game: gdate
+      - Fine in game: gdate
       - Players: links
       - PG: links
 
   Sessione - trascrizione:
     label: Sessione (trascrizione)
     extends: Sessione - riassunto
+
+  Evento:
+    label: Evento
+    fields:
+      - Immagine: image
+      - Campagna: link
+      - Sessione: link
+      - Inizio in game: gdate
+      - Fine in game: gdate
+      - Luogo: link
+      - Partecipanti: links
+
+  Festa:
+    label: Festa ricorrente
+    fields:
+      - Immagine: image
+      - Data annuale: gday
+      - Fine annuale: gday
+      - Divinità: link
+      - Culti: links
+
+  Mese:
+    label: Mese
+    fields:
+      - Immagine: image
+      - Numero: number
+      - Stagione: link
+      - Divinità: link
+      - Giorni: number
+
+  Giorno:
+    label: Giorno della seimana
+    fields:
+      - Immagine: image
+      - Numero: number
+      - Pianeta: link
+      - Elemento
 
   Quest:
     label: Quest

@@ -62,6 +62,8 @@ export default function Sidebar({ viewer, tree, current }: { viewer: Viewer; tre
         <SearchBox />
         <p className="quick-links">
           <Link href="/cosmo">✦ Cosmo interattivo</Link>
+          <br />
+          <Link href="/calendario">☾ Calendario di Harret</Link>
         </p>
         <ul className="tree">
           {tree.children.map((c) => (

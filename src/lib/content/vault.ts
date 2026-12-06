@@ -51,6 +51,9 @@ function buildTree(notes: Note[]): TreeNode {
   const sort = (n: TreeNode) => {
     n.children.sort((a, b) => {
       if (!!a.note !== !!b.note) return a.note ? 1 : -1; // folders first
+      // Pages may set a numeric "Ordine" property to be listed in a chosen order (months, weekdays...).
+      const oa = Number(a.note?.frontmatter?.Ordine), ob = Number(b.note?.frontmatter?.Ordine);
+      if (a.note && b.note && Number.isFinite(oa) && Number.isFinite(ob) && oa !== ob) return oa - ob;
       return a.name.localeCompare(b.name, "it", { numeric: true });
     });
     n.children.forEach(sort);
