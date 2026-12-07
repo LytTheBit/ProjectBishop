@@ -273,3 +273,24 @@ npm run sync:vault -- --apply --push    # then git add / commit / push (Vercel r
 - Images: only the ones the published notes mention, downscaled to 1600 px and recompressed (name and
   format are kept, so `![[name.png]]` still works). Results are cached in `.sync-cache.json`.
 - The report lists broken frontmatter, missing images, links to unpublished pages and Dataview code.
+
+## Deploying on Vercel
+
+1. vercel.com > Add New > Project > import the GitHub repo (framework: Next.js, nothing to change).
+2. Environment Variables (Production and Preview), from `.env.example`:
+   `NEXT_PUBLIC_SITE_NAME`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY` (mark it Sensitive), `NEXT_PUBLIC_SITE_URL` (the site's address).
+   Do NOT set `AUTH_DISABLED` or `DEV_ROLE`. `NEXT_PUBLIC_*` values are baked in at build time: redeploy after changing them.
+3. Supabase > Authentication > URL Configuration: Site URL = the site's address; add `https://<address>/**`
+   (and keep `http://localhost:3000/**`) to Redirect URLs.
+4. The site reads `content/` and `config/` from disk at runtime: `next.config.mjs` lists them for the
+   serverless functions (and keeps `public/` out of them). `scripts/build-image-index.mjs` writes the
+   image list (`src/generated/`, not committed) before `dev`, `build` and `typecheck`.
+
+## Dataview
+
+The site runs the common part of Obsidian's Dataview (`src/lib/markdown/dataview.ts`) when a page is shown:
+`TABLE [WITHOUT ID]` / `LIST`, `FROM` (folders, #tags, and/or), `WHERE`, `SORT`, `LIMIT`, and the functions
+`contains`, `icontains`, `startswith`, `endswith`, `length`, `lower`, `upper`, `default`, `choice`.
+It only sees the pages the visitor may see. `GROUP BY`, `FLATTEN`, `TASK`, `CALENDAR` and `dataviewjs` are not run
+(the master sees a warning in their place). A page with `cssclasses: dg-cards` shows its tables as cards.

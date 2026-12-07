@@ -1,6 +1,24 @@
 ---
-{"dg-publish":true,"aliases":null,"tags":null,"dg-note-icon":"Sessione - trascrizione","Template":"[[Sessione - trascrizione]]","Campagna":"[[Tales of the Accademy]]","Data sessione":"30/08/2026","Players":["[[Lorenzo Camuso]]","[[Lorenzo Grassi]]","[[Nodar Varazashvili]]"],"PG":["[[Mata Mata]]","[[D1-X0N]]","[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"],"Sessione numero":"5","Immagine":"![[Icona Tales of the Academy.png]]","permalink":"/Campagne/Tales of the Accademy/Sessioni/Sessione 5 - Trascrizione/","dgPassFrontmatter":true,"created":"2026-09-03T22:42:01.015+02:00","updated":"2026-09-03T22:49:25.030+02:00","dg-note-properties":{"aliases":null,"tags":null,"Template":"[[Sessione - trascrizione]]","Campagna":"[[Campagne/Tales of the Accademy/Tales of the Accademy]]","Data sessione":"30/08/2026","Players":["[[Giocatori/Lorenzo Camuso]]","[[Giocatori/Lorenzo Grassi]]","[[Giocatori/Nodar Varazashvili]]"],"PG":["[[Personaggi/PG/Mata Mata]]","[[Personaggi/PG/D1-X0N]]","[[Personaggi/PG/Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"],"Sessione numero":"5","Immagine":"![[(0) Immagini/0 (Altro)/Sito Icone/Icona Tales of the Academy.png]]"}}
+dg-publish: true
+aliases:
+tags:
+dg-note-icon: Sessione - trascrizione
+Template: "[[Sessione - trascrizione]]"
+Campagna: "[[Tales of the Accademy]]"
+Data sessione: 30/08/2026
+Players:
+  - "[[Lorenzo Camuso]]"
+  - "[[Lorenzo Grassi]]"
+  - "[[Nodar Varazashvili]]"
+PG:
+  - "[[Mata Mata]]"
+  - "[[D1-X0N]]"
+  - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
+Sessione numero: "5"
+Immagine: "![[Icona Tales of the Academy.png]]"
 ---
+> [!warning] Attenzione
+> Le trascrizioni sono piene di errori. Molte battute di due persone diverse sono state unite e molte frasi sono attribuite a persone sbagliate.
 
 [Francesco (DM)]
 registro la scena per gli assunto tanto poi dopo non è che lo condivido da nessuna parte me lo tengo soltanto per me questo non è nuovo questo è tipo di mio nonno tipo del 2019 e tipo perché se no il mio telefono comunque io lo uso cioè non è che posso tenerlo lì a registrare ok ok ok ok ok ok ok ok ok ok ok 

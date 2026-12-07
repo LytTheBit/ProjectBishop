@@ -1,7 +1,14 @@
 ---
-{"dg-publish":true,"aliases":null,"tags":null,"dg-note-icon":"Sogno","Template":"[[Sogno]]","Campagna":"[[Tales of the Accademy]]","Sessione":"[[Sessione 5 - Riassunto]]","Sognantore":"[[Mata Mata]]","Immagine":"![[Lettere Konstruct.png]]","permalink":"/Archivio/Sogni/Sogno Mata Mata/","dgPassFrontmatter":true,"created":"2026-09-01T12:40:15.748+02:00","updated":"2026-09-03T22:40:29.693+02:00","dg-note-properties":{"aliases":null,"tags":null,"Template":"[[Sogno]]","Campagna":"[[Campagne/Tales of the Accademy/Tales of the Accademy]]","Sessione":"[[Campagne/Tales of the Accademy/Sessioni/Sessione 5 - Riassunto]]","Sognantore":"[[Personaggi/PG/Mata Mata]]","Immagine":"![[(0) Immagini/Oggetti/Lettere Konstruct.png]]"}}
+dg-publish: true
+aliases:
+tags:
+dg-note-icon: Sogno
+Template: "[[Sogno]]"
+Campagna: "[[Tales of the Accademy]]"
+Sessione: "[[Sessione 5 - Riassunto]]"
+Sognantore: "[[Mata Mata]]"
+Immagine: "![[Lettere Konstruct.png]]"
 ---
-
 
 > [!tip]
 > Sogno Mata Mata

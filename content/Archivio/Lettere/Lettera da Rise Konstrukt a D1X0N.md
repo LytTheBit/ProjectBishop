@@ -1,7 +1,18 @@
 ---
-{"dg-publish":true,"aliases":["Lettera"],"tags":null,"dg-note-icon":"Lettere","Template":"[[Lettere]]","Campagna":"[[Tales of the Accademy]]","Sessione":"[[Sessione 4 - Riassunto]]","Mittente":["[[Riese Konstrukt III]]"],"Ricevente":["[[D1-X0N]]"],"Immagine":"![[Lettere Konstruct.png]]","permalink":"/Archivio/Lettere/Lettera da Rise Konstrukt a D1X0N/","dgPassFrontmatter":true,"created":"2026-07-21T19:19:32.710+02:00","updated":"2026-09-03T22:40:25.094+02:00","dg-note-properties":{"aliases":["Lettera"],"tags":null,"Template":"[[Lettere]]","Campagna":"[[Campagne/Tales of the Accademy/Tales of the Accademy]]","Sessione":"[[Campagne/Tales of the Accademy/Sessioni/Sessione 4 - Riassunto]]","Mittente":["[[Personaggi/NPC/Riese Konstrukt III]]"],"Ricevente":["[[Personaggi/PG/D1-X0N]]"],"Immagine":"![[(0) Immagini/Oggetti/Lettere Konstruct.png]]"}}
+dg-publish: true
+aliases:
+  - Lettera
+tags:
+dg-note-icon: Lettere
+Template: "[[Lettere]]"
+Campagna: "[[Tales of the Accademy]]"
+Sessione: "[[Sessione 4 - Riassunto]]"
+Mittente:
+  - "[[Riese Konstrukt III]]"
+Ricevente:
+  - "[[D1-X0N]]"
+Immagine: "![[Lettere Konstruct.png]]"
 ---
-
 
 > [!recite]
 > Salve,

@@ -53,8 +53,9 @@ export const fsNoteSource: NoteSource = {
       // NFC so accents match whether the file system stored them composed (Windows) or decomposed (macOS).
       const notePath = file.normalize("NFC").replace(/\.md$/i, "");
       const visibility = resolveVisibility(data, notePath);
-      const tags = asStringArray(data.tags);
-      const isHome = tags.includes("gardenEntry");
+      const tags = asStringArray(data.tags).map((t) => t.replace(/^#/, ""));
+      // The home page: tagged gardenEntry (Digital Garden's rule), or marked dg-home.
+      const isHome = tags.some((t) => t.toLowerCase() === "gardenentry") || data["dg-home"] === true;
       const slug = isHome ? "" : pathToSlug(notePath);
 
       notes.push({
@@ -68,7 +69,8 @@ export const fsNoteSource: NoteSource = {
         aliases: asStringArray(data.aliases),
         visibility,
         isHome,
-        contentClasses: asStringArray(data.contentClasses).flatMap((c) => c.split(/\s+/)),
+        // Obsidian's cssclasses (Digital Garden used to copy them into contentClasses / dg-content-classes).
+        contentClasses: [...new Set([data.contentClasses, data["dg-content-classes"], data.cssclasses].flatMap((v) => asStringArray(v)).flatMap((c) => c.split(/[\s,]+/)).filter(Boolean))],
         fileHash: fileFingerprint(content, data),
         source: "file",
         overridden: false,

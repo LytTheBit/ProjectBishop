@@ -1,7 +1,15 @@
 ---
-{"dg-publish":true,"aliases":null,"tags":null,"dg-note-icon":"Documento","Template":"[[Documento]]","Campagna":"[[Tales of the Accademy]]","Sessione":"[[Sessione 3 - Riassunto]]","Fonte":["[[Accademia di Wissen]]"],"Immagine":"![[Circolare sul primo esame.png]]","permalink":"/Archivio/Circolare sul primo esame/","dgPassFrontmatter":true,"created":"2026-07-21T22:42:02.654+02:00","updated":"2026-07-23T09:25:09.726+02:00","dg-note-properties":{"aliases":null,"tags":null,"Template":"[[Documento]]","Campagna":"[[Campagne/Tales of the Accademy/Tales of the Accademy]]","Sessione":"[[Campagne/Tales of the Accademy/Sessioni/Sessione 3 - Riassunto]]","Fonte":["[[Fazioni/Organizazioni/Accademia di Wissen]]"],"Immagine":"![[(0) Immagini/Archivio/Circolare sul primo esame.png]]"}}
+dg-publish: true
+aliases:
+tags:
+dg-note-icon: Documento
+Template: "[[Documento]]"
+Campagna: "[[Tales of the Accademy]]"
+Sessione: "[[Sessione 3 - Riassunto]]"
+Fonte:
+  - "[[Accademia di Wissen]]"
+Immagine: "![[Circolare sul primo esame.png]]"
 ---
-
 
  
   
@@ -48,4 +56,4 @@
 > 
 > Gianpiero Arcangeli
 
-![Circolare sul primo esame.png](/img/user/(0)%20Immagini/Archivio/Circolare%20sul%20primo%20esame.png)
+![[Circolare sul primo esame.png]]

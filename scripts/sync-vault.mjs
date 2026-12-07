@@ -141,7 +141,8 @@ for (const n of published) {
     if (m[1] === "!" && known) warnings.noteEmbeds.add(`${n.relPath}: ![[${target}]]`);
     else if (!known) warnings.deadLinks.set(target, (warnings.deadLinks.get(target) ?? 0) + 1);
   }
-  if (/```(dataview|dataviewjs|tasks)\b|<%[^%]*%>/.test(n.body)) warnings.plugins.push(n.relPath);
+  // Plain ```dataview queries (TABLE/LIST/FROM/WHERE/SORT) are run by the site; these are not.
+  if (/```(dataviewjs|tasks)\b|<%[^%]*%>/.test(n.body) || /```dataview\b(?:(?!```)[\s\S])*?\b(GROUP\s+BY|FLATTEN|CALENDAR|TASK)\b/i.test(n.body)) warnings.plugins.push(n.relPath);
 }
 
 // ---------------------------------------------------------------- 3. compare with the project
@@ -195,7 +196,7 @@ list("Notes with a frontmatter that does not parse (skipped!)", warnings.parse);
 list("Images mentioned but not found in the vault", [...new Set(warnings.missingImages)]);
 list("Links to pages that are not published (they look dead on the site)", [...warnings.deadLinks].sort((a, b) => b[1] - a[1]).map(([t, c]) => `[[${t}]] x${c}`));
 list("Page embeds ![[Note]] (the site shows them as a link, not the page's text)", [...warnings.noteEmbeds]);
-list("Dataview / Templater code (not run on the site)", warnings.plugins);
+list("Code the site cannot run: dataviewjs, tasks, Templater, Dataview GROUP BY / FLATTEN / TASK / CALENDAR", warnings.plugins);
 list("Notes embedding a PDF file (PDFs are not copied: upload them from the editor or use Incorpora)", [...warnings.pdf]);
 list("Two images with the same file name (the first one is used)", warnings.duplicateImages);
 

@@ -1,6 +1,25 @@
 ---
-{"dg-publish":true,"aliases":null,"tags":null,"dg-note-icon":"Sessione - trascrizione","Template":"[[Sessione - trascrizione]]","Campagna":"[[Tales of the Accademy]]","Data sessione":"11/10/2026","Players":["[[Lorenzo Camuso]]","[[Lorenzo Grassi]]","[[Nodar Varazashvili]]"],"PG":["[[Mata Mata]]","[[D1-X0N]]","[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"],"Sessione numero":"7","Immagine":"![[Icona Tales of the Academy.png]]","permalink":"/Campagne/Tales of the Accademy/Sessioni/Sessione 7 - Trascrizione/","dgPassFrontmatter":true,"created":"2026-10-12T18:38:02.908+02:00","updated":"2026-10-12T18:38:54.273+02:00","dg-note-properties":{"aliases":null,"tags":null,"Template":"[[Sessione - trascrizione]]","Campagna":"[[Campagne/Tales of the Accademy/Tales of the Accademy]]","Data sessione":"11/10/2026","Players":["[[Giocatori/Lorenzo Camuso]]","[[Giocatori/Lorenzo Grassi]]","[[Giocatori/Nodar Varazashvili]]"],"PG":["[[Personaggi/PG/Mata Mata]]","[[Personaggi/PG/D1-X0N]]","[[Personaggi/PG/Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"],"Sessione numero":"7","Immagine":"![[(0) Immagini/0 (Altro)/Sito Icone/Icona Tales of the Academy.png]]"}}
+dg-publish: true
+aliases:
+tags:
+dg-note-icon: Sessione - trascrizione
+Template: "[[Sessione - trascrizione]]"
+Campagna: "[[Tales of the Accademy]]"
+Data sessione: 11/10/2026
+Players:
+  - "[[Lorenzo Camuso]]"
+  - "[[Lorenzo Grassi]]"
+  - "[[Nodar Varazashvili]]"
+PG:
+  - "[[Mata Mata]]"
+  - "[[D1-X0N]]"
+  - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
+Sessione numero: "7"
+Immagine: "![[Icona Tales of the Academy.png]]"
 ---
+> [!warning] Attenzione
+> Le trascrizioni sono piene di errori. Molte battute di due persone diverse sono state unite e molte frasi sono attribuite a persone sbagliate.
+
 
 [Camiu]
 Come dopo tutto il sole guida i marinai durante le notti. Un marinaio è il sole la più grande stella. Come facciamo adesso con i professori però? 

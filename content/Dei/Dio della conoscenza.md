@@ -1,19 +1,37 @@
 ---
-{"dg-publish":true,"aliases":["Memor","Dio della conoscenza"],"tags":["V2"],"dg-note-icon":"Divinità","Template":"[[Dio]]","Nome":"Memor","Sesso":"Maschio","Numero":5,"Stagione":"[[Stagione Ombrosa]]","Mese":"[[5° mese\|5° mese]]","Costellazione":"[[Tomo dei sapienti\|Tomo dei sapienti]]","Dominio":["Libri","Conoscenze","Mente"],"Immagine":"![[Dio della conoscenza.png]]","dg-content-classes":"dg-cards","permalink":"/Dei/Dio della conoscenza/","contentClasses":"dg-cards","dgPassFrontmatter":true,"created":"2026-05-08T22:51:08.113+02:00","updated":"2026-10-19T19:37:33.348+02:00","dg-note-properties":{"aliases":["Memor","Dio della conoscenza"],"tags":["V2"],"Template":"[[(0) Template/Dio]]","Nome":"Memor","Sesso":"Maschio","Numero":5,"Stagione":"[[Stagione Ombrosa]]","Mese":"[[5° mese\|5° mese]]","Costellazione":"[[Tomo dei sapienti\|Tomo dei sapienti]]","Dominio":["Libri","Conoscenze","Mente"],"Immagine":"![[(0) Immagini/Dei/5 - conoscenza/Dio della conoscenza.png]]"}}
+dg-publish: true
+aliases:
+  - Memor
+  - Dio della conoscenza
+tags:
+  - V2
+dg-note-icon: Divinità
+Template: "[[Dio]]"
+Nome: Memor
+Sesso: Maschio
+Numero: 5
+Stagione: "[[Stagione Ombrosa]]"
+Mese: "[[5° mese]]"
+Costellazione: "[[Tomo dei sapienti]]"
+Dominio:
+  - Libri
+  - Conoscenze
+  - Mente
+Immagine: "![[Dio della conoscenza.png]]"
+dg-content-classes: dg-cards
 ---
-
 > [!infobox|right]
-> # Dio della conoscenza
-> ![(0) Immagini/Dei/5 - conoscenza/Dio della conoscenza.png\|Dio della conoscenza.png](/img/user/(0)%20Immagini/Dei/5%20-%20conoscenza/Dio%20della%20conoscenza.png)
+> # `= this.file.name`
+> `= this.Immagine`
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Nome | Memor |
-> | Sesso | Maschio |
-> | Stagione | [[Stagione Ombrosa\|Stagione Ombrosa]] |
-> | Mese | [[5° mese\|5° mese]] |
-> | Costellazione | [[Tomo dei sapienti\|Tomo dei sapienti]] |
-> | Dominio | Libri,Conoscenze,Mente |
+> | Nome | `= this.Nome` |
+> | Sesso | `= this.Sesso` |
+> | Stagione | `= this.Stagione` |
+> | Mese | `= this.Mese` |
+> | Costellazione | `= this.Costellazione` |
+> | Dominio | `= this.Dominio` |
 > | Culti | `= this.Culti` |
 
 Memor è il dio della conoscenza, della mente e dei libri (tutte le forme del sapere in generale). E' spesso visto come il patrono degli studiosi e dei ricercatori.
@@ -38,7 +56,7 @@ Ma quando un gruppo di umani cominciò a complottare per ribaltare gli dei allor
 ...
 
 ## Costellazione
-Il [[Tomo dei sapienti\|Tomo dei sapienti]] è la costellazione legata a [[Dei/Dio della conoscenza\|Memor]], il Dio della Conoscenza. Appare in cielo per circa da circa il [[3° mese\|3° mese]] al [[7° mese\|7° mese]] del anno, ma è durante il [[5° mese\|5° mese]] che risplende di tutta la sua luce.
+Il [[Tomo dei sapienti]] è la costellazione legata a [[Dio della conoscenza|Memor]], il Dio della Conoscenza. Appare in cielo per circa da circa il [[3° mese]] al [[7° mese]] del anno, ma è durante il [[5° mese]] che risplende di tutta la sua luce.
 
 #### Credenze
 Si dice che chi sia nato sotto questa costellazione sia calmo e riflessivo, e che sia portato per lo studio.
@@ -46,28 +64,32 @@ Si dice che chi sia nato sotto questa costellazione sia calmo e riflessivo, e ch
 ## Religione: 
 
 ### Clero
-|                                                                               | Clero                                                                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| ![(0) Immagini/Personaggi/NPC/Daniel Dup.png\|Daniel Dup.png](/img/user/(0)%20Immagini/Personaggi/NPC/Daniel%20Dup.png)               | [[Personaggi/NPC/Studenti Accademia di Wissen/Daniel Dup\|Daniel Dup]]                 |
-| ![(0) Immagini/Personaggi/NPC/Padre Lucas Mimer.png\|Padre Lucas Mimer.png](/img/user/(0)%20Immagini/Personaggi/NPC/Padre%20Lucas%20Mimer.png) | [[Personaggi/NPC/Professori Accademia di Wissen/Padre Lucas Mimer\|Padre Lucas Mimer]] |
-
-{ .block-language-dataview}
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Clero"
+FROM "Personaggi"
+WHERE contains(string(Fede), this.file.name + " > Clero") AND dg-publish = true
+SORT file.name ASC
+```
 
 ### Fedeli
-|                                                                                   | Fedeli                                                                                        |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| ![(0) Immagini/Personaggi/NPC/Alma Seele.png\|Alma Seele.png](/img/user/(0)%20Immagini/Personaggi/NPC/Alma%20Seele.png)                   | [[Personaggi/NPC/Alma Seele\|Alma Seele]]                                                  |
-| ![(0) Immagini/Personaggi/NPC/Gianpiero Arcangeli.png\|Gianpiero Arcangeli.png](/img/user/(0)%20Immagini/Personaggi/NPC/Gianpiero%20Arcangeli.png) | [[Personaggi/NPC/Professori Accademia di Wissen/Gianpiero Arcangeli\|Gianpiero Arcangeli]] |
-| ![(0) Immagini/Personaggi/NPC/Jake Gulpert.png\|Jake Gulpert.png](/img/user/(0)%20Immagini/Personaggi/NPC/Jake%20Gulpert.png)               | [[Personaggi/NPC/Studenti Accademia di Wissen/Jake Gulpert\|Jake Gulpert]]                 |
-| ![(0) Immagini/Personaggi/NPC/Lucas Yoshiie.png\|Lucas Yoshiie.png](/img/user/(0)%20Immagini/Personaggi/NPC/Lucas%20Yoshiie.png)             | [[Personaggi/NPC/Studenti Accademia di Wissen/Lucas Yoshiie\|Lucas Yoshiie]]               |
-| ![(0) Immagini/Personaggi/NPC/Ruggie Kerma.png\|Ruggie Kerma.png](/img/user/(0)%20Immagini/Personaggi/NPC/Ruggie%20Kerma.png)               | [[Personaggi/NPC/Studenti Accademia di Wissen/Ruggie Kerma\|Ruggie Kerma]]                 |
-
-{ .block-language-dataview}
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Fedeli"
+FROM "Personaggi"
+WHERE contains(string(Fede), this.file.name + " > Fedeli") AND dg-publish = true
+SORT file.name ASC
+```
 
 ### Luoghi
-|                                                                                | Luoghi                                                             |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| ![(0) Immagini/Mondo/Posti/Accademia di Wissen.png\|Accademia di Wissen.png](/img/user/(0)%20Immagini/Mondo/Posti/Accademia%20di%20Wissen.png) | [[Mondo/Harret/Luoghi/Castel Wissen\|Castel Wissen]]            |
-| ![(0) Immagini/Mondo/Posti/Città di Eisenbahn.png\|Città di Eisenbahn.png](/img/user/(0)%20Immagini/Mondo/Posti/Citt%C3%A0%20di%20Eisenbahn.png)   | [[Mondo/Harret/Nazioni/Città di Eisenbahn\|Città di Eisenbahn]] |
-
-{ .block-language-dataview}
+```dataview
+TABLE WITHOUT ID
+  Immagine AS " ",
+  file.link AS "Luoghi"
+FROM "Mondo"
+WHERE dg-publish = true
+  AND contains(string(Fede), this.file.name + " > Luoghi") 
+SORT file.name ASC
+```

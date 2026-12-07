@@ -1,9 +1,16 @@
 ---
-{"dg-publish":true,"aliases":null,"tags":null,"dg-note-icon":"Quest","Template":"[[Quest]]","Campagna":"[[Tales of the Accademy]]","Mandante":"[[Personaggi/PG/D1-X0N\|D1-X0N]]","Completata":true,"Immagine":"![[Icona Quest.png]]","permalink":"/Campagne/Tales of the Accademy/Quest e misteri/Decifrare i documenti/","dgPassFrontmatter":true,"created":"2026-06-14T19:19:41.765+02:00","updated":"2026-10-13T15:55:06.039+02:00","dg-note-properties":{"aliases":null,"tags":null,"Template":"[[Quest]]","Campagna":"[[Campagne/Tales of the Accademy/Tales of the Accademy]]","Mandante":"[[Personaggi/PG/D1-X0N]]","Completata":true,"Immagine":"![[(0) Immagini/0 (Altro)/Sito Icone/Icona Quest.png]]"}}
+dg-publish: true
+aliases:
+tags:
+dg-note-icon: Quest
+Template: "[[Quest]]"
+Campagna: "[[Tales of the Accademy]]"
+Mandante: "[[D1-X0N]]"
+Completata: true
+Immagine: "![[Icona Quest.png]]"
 ---
-
 ## Quest
-[[Personaggi/PG/D1-X0N\|D1-X0N]] ha rubato, prima di andare alla [[Fazioni/Organizazioni/Accademia di Wissen\|Accademia di Wissen]] dei documenti confidenziali appartenenti alla [[Fazioni/Organizazioni/Gilda di Konstrukt\|Gilda di Konstrukt]] sui segreti dietro la creazione dei [[Bestiario/Specie Senzienti/Risvegliati\|Risvegliati]]. 
+[[D1-X0N]] ha rubato, prima di andare alla [[Accademia di Wissen]] dei documenti confidenziali appartenenti alla [[Gilda di Konstrukt]] sui segreti dietro la creazione dei [[Risvegliati]]. 
 Con lo scopo di scoprire l'origine del anima di quest'ultimi.
 
 Ma anche qualcun altro sembra interessato ai documenti...
@@ -82,7 +89,7 @@ Riese Konstrukt, sia padre sia figlio, si sono entrambi molto interessati al Leo
 > Ma questi nuovi Risvegliati, questa prima generazione, è strana. Hanno un’innata capacità magica, probabilmente causati dalla micro Faglia. Ma la loro anima si consuma molto più in fretta di quella di Leon. Quasi al doppio della velocità…
 
 ## Completamento
-I documenti decifrati appartenevano ad [[Personaggi/NPC/Alma Seele\|Alma Seele]] e racchiudono i suoi studi e le sue ricerche per creare il primo [[Bestiario/Specie Senzienti/Risvegliati\|Risvegliato]], il modello [[Leon\|001-Leon]].
+I documenti decifrati appartenevano ad [[Alma Seele]] e racchiudono i suoi studi e le sue ricerche per creare il primo [[Risvegliati|Risvegliato]], il modello [[Leon|001-Leon]].
 
-[[Personaggi/NPC/Alma Seele\|Alma Seele]] voleva creare un golem capace di eseguire una complicatissima operazione al cuore per sua sorella [[Noel Seele\|Noel Seele]]. Purtroppo l'operazione fallì, ma le modifiche apportate dalla maga sul golem portarono quest'ultimo a *"risvegliarsi"* quando uccise erroneamente [[Noel Seele\|Noel]].
-[[Riese Konstrukt II\|Riese Konstrukt II]] e suo figlio [[Personaggi/NPC/Riese Konstrukt III\|Riese Konstrukt III]] scoprirono l'accaduto, e il (allora) capo della [[Fazioni/Organizazioni/Gilda di Konstrukt\|Gilda di Konstrukt]] [[Riese Konstrukt II\|Riese Konstrukt II]] decise di riprovare l'esperimento mandando golem ad attaccare un piccolo villaggio (protetto dalla [[Strong\|famiglia Strong]]). Il processo funzionò e cosi nacque la [[Bestiario/Specie Senzienti/Risvegliati#Prima Generazione\|Risvegliati#Prima Generazione]].
+[[Alma Seele]] voleva creare un golem capace di eseguire una complicatissima operazione al cuore per sua sorella [[Noel Seele]]. Purtroppo l'operazione fallì, ma le modifiche apportate dalla maga sul golem portarono quest'ultimo a *"risvegliarsi"* quando uccise erroneamente [[Noel Seele|Noel]].
+[[Riese Konstrukt II]] e suo figlio [[Riese Konstrukt III]] scoprirono l'accaduto, e il (allora) capo della [[Gilda di Konstrukt]] [[Riese Konstrukt II]] decise di riprovare l'esperimento mandando golem ad attaccare un piccolo villaggio (protetto dalla [[Strong|famiglia Strong]]). Il processo funzionò e cosi nacque la [[Risvegliati#Prima Generazione]].

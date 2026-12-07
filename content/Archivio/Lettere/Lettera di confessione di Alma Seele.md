@@ -1,7 +1,18 @@
 ---
-{"dg-publish":true,"aliases":["Lettera"],"tags":null,"dg-note-icon":"Lettere","Template":"[[Lettere]]","Campagna":"[[Tales of the Accademy]]","Sessione":"[[Sessione 8 - Riassunto]]","Mittente":["[[Alma Seele]]"],"Ricevente":["???"],"Immagine":"![[Lettere Konstruct.png]]","permalink":"/Archivio/Lettere/Lettera di confessione di Alma Seele/","dgPassFrontmatter":true,"created":"2026-10-24T21:00:51.110+02:00","updated":"2026-10-24T21:01:51.021+02:00","dg-note-properties":{"aliases":["Lettera"],"tags":null,"Template":"[[Lettere]]","Campagna":"[[Campagne/Tales of the Accademy/Tales of the Accademy]]","Sessione":"[[Campagne/Tales of the Accademy/Sessioni/Sessione 8 - Riassunto]]","Mittente":["[[Personaggi/NPC/Alma Seele]]"],"Ricevente":["???"],"Immagine":"![[(0) Immagini/Oggetti/Lettere Konstruct.png]]"}}
+dg-publish: true
+aliases:
+  - Lettera
+tags:
+dg-note-icon: Lettere
+Template: "[[Lettere]]"
+Campagna: "[[Tales of the Accademy]]"
+Sessione: "[[Sessione 8 - Riassunto]]"
+Mittente:
+  - "[[Alma Seele]]"
+Ricevente:
+  - ???
+Immagine: "![[Lettere Konstruct.png]]"
 ---
-
 > [!recite] Lettera di confessione di Alma Seele
 > Con questa missiva, io Alma Seele, Geomante della Gilda di Konstrukt, inventrice dei Risvegliati e maestra delle anime, intendo rivelare a voi tutti il segreto dietro il Risveglio dei Golem.
 > Intendo rivelare i segreti e le colpe che mi porto dietro da 10 anni.

@@ -1,18 +1,31 @@
 ---
-{"dg-publish":true,"aliases":["Harret","Terra"],"tags":null,"dg-note-icon":"CorpoCeleste","Template":"[[Corpo Celeste]]","Immagine":"![[Harret.png]]","dg-content-classes":["dg-cards","map-page"],"dg-show-inline-title":true,"mapWidth":1600,"mapHeight":2263,"mapZoomOut":"1","permalink":"/Mondo/Harret/Pianeta di Harret/","contentClasses":"dg-cards map-page","dgShowInlineTitle":true,"dgPassFrontmatter":true,"created":"2026-05-15T19:48:16.855+02:00","updated":"2026-09-03T22:18:26.940+02:00","dg-note-properties":{"aliases":["Harret","Terra"],"tags":null,"Template":"[[Corpo Celeste]]","Immagine":"![[(0) Immagini/Mondo/Pianeti/Harret.png]]","mapWidth":1600,"mapHeight":2263,"mapZoomOut":"1"}}
+dg-publish: true
+aliases:
+  - Harret
+  - Terra
+tags:
+dg-note-icon: CorpoCeleste
+Template: "[[Corpo Celeste]]"
+Immagine: "![[Harret.png]]"
+dg-content-classes: 
+- "dg-cards"
+- "map-page"
+dg-show-inline-title: true
+mapWidth: 1600
+mapHeight: 2263
+mapZoomOut: "1"
 ---
-
 
 > [!infobox|right]
 > # Pianeta di Harret
-> ![Harret.png](/img/user/(0)%20Immagini/Mondo/Pianeti/Harret.png)
+> ![[Harret.png]]
 > ## Dettagli
 > *Il centro del cosmo, il primo pianeta forgiato dagli dei. Attorno a cui ruota il sole, la luna, le stelle e gli altri pianeti.*
 
-Harret è il pianeta al centro del [[Mondo/Cosmo\|Cosmo]]. E' il pianeta più grande per dimensioni, ed anche quello con la più vasta biodiversità
+Harret è il pianeta al centro del [[Cosmo]]. E' il pianeta più grande per dimensioni, ed anche quello con la più vasta biodiversità
 
 ## Storia
- Si racconta che sia stato creato dagli [[Lore/Religione e divinità\|Dei]] nel luogo della loro vittoria sugli [[Arcidraghi\|Arcidraghi]] come simbolo della loro supremazia.
+ Si racconta che sia stato creato dagli [[Religione e divinità|Dei]] nel luogo della loro vittoria sugli [[Arcidraghi]] come simbolo della loro supremazia.
 Fu uno sforzo condiviso da tutti gli dei.
 
 ## Habitat
@@ -20,32 +33,37 @@ Harret è il pianeta con la più ampia biodiversità, sia in termini di fauna ch
 
 In termini di Habitat i più comuni sono senz'altro foreste, pianure, montagne, oceani e deserti. Ma non mancano vulcani, taighe, altopiani e molto altro.
 
-Aiuta il fatto che la maggior parte delle [[Lore/(TODO) Faglie\|(TODO) Faglie]] passano da qui. Cosa che ha permesso molti movimenti migratori sia di specie senzienti che di quelle animali.
+Aiuta il fatto che la maggior parte delle [[(TODO) Faglie]] passano da qui. Cosa che ha permesso molti movimenti migratori sia di specie senzienti che di quelle animali.
 
-La popolazione senziente più diffusa su Harret sono senz'altro gli [[Bestiario/Specie Senzienti/Umani\|Umani]].
+La popolazione senziente più diffusa su Harret sono senz'altro gli [[Umani]].
 
 ## Peculiarità
 #### Stagioni
-Vista la sua posizione centrale nel [[Mondo/Cosmo\|Cosmo]], Harret subisce gli effetti degli altri pianeti, portando al esistenza di sei stagioni molto distinte tra di loro.
-Per saperne di più: [[Lore/Tempo/Stagioni su Harret\|Stagioni su Harret]]
+Vista la sua posizione centrale nel [[Cosmo]], Harret subisce gli effetti degli altri pianeti, portando al esistenza di sei stagioni molto distinte tra di loro.
+Per saperne di più: [[Stagioni su Harret]]
 
 ## Cosa c'è ad Harret?
 
 #### Regni di Harret
-|                                                                              | Nazioni                                                            |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| ![(0) Immagini/Mondo/Concept Città Libera.png\|Concept Città Libera.png](/img/user/(0)%20Immagini/Mondo/Concept%20Citt%C3%A0%20Libera.png)   | [[Mondo/Harret/Nazioni/Città di Dumar\|Città di Dumar]]         |
-| ![(0) Immagini/Mondo/Posti/Città di Eisenbahn.png\|Città di Eisenbahn.png](/img/user/(0)%20Immagini/Mondo/Posti/Citt%C3%A0%20di%20Eisenbahn.png) | [[Mondo/Harret/Nazioni/Città di Eisenbahn\|Città di Eisenbahn]] |
-
-{ .block-language-dataview}
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Nazioni"
+FROM "Mondo/Harret/Nazioni"
+WHERE dg-publish = true AND Template = [[Nazione]]
+SORT file.name ASC
+```
 
 #### Luoghi di Harret
 
-|                                                                                | Luoghi                                                  |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| ![(0) Immagini/Mondo/Posti/Accademia di Wissen.png\|Accademia di Wissen.png](/img/user/(0)%20Immagini/Mondo/Posti/Accademia%20di%20Wissen.png) | [[Mondo/Harret/Luoghi/Castel Wissen\|Castel Wissen]] |
-
-{ .block-language-dataview}
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Luoghi"
+FROM "Mondo/Harret/Luoghi"
+WHERE dg-publish = true AND Template = [[Posto]]
+SORT file.name ASC
+```
 
 
 ## Mappa

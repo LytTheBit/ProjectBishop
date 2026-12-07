@@ -3,6 +3,7 @@ import { GithubSlugger, WIKILINK_RE, type Vault } from "@/lib/content/vault";
 import type { Note } from "@/lib/content/types";
 import { convertLegacyMap } from "@/lib/maps/build";
 import { expandLists } from "./lists";
+import { expandDataview } from "./dataview";
 import { linkLabel } from "@/lib/content/rename";
 import { safeEmbedUrl } from "@/lib/embedHosts";
 import { UPLOAD_PREFIX, isPdfPath, uploadUrl } from "@/lib/uploads";
@@ -56,7 +57,7 @@ function convertLegacyIframes(body: string): string {
  *  - leftover "{ .class }" attribute lines are dropped.
  */
 export function preprocess(note: Note, vault: Vault): string {
-  return outsideFences(expandLists(convertLegacyIframes(convertLegacyCosmo(convertLegacyMap(note.body, note))), note, vault), (chunk) => {
+  return outsideFences(expandDataview(expandLists(convertLegacyIframes(convertLegacyCosmo(convertLegacyMap(note.body, note))), note, vault), note, vault), (chunk) => {
     let md = chunk;
 
     md = md.replace(/`=\s*this\[\s*"([^"]+)"\s*\]`/g, (_, key: string) =>

@@ -1,20 +1,34 @@
 ---
-{"dg-publish":true,"aliases":["Valor Stone"],"tags":["NPC","V2"],"dg-note-icon":"Oggetti","Template":"[[Oggetti]]","Tipo di Oggetto":"Gemma","Possessori":["[[D1-X0N]]"],"Rarità":"Non comune","Unico":"Si","Campagne":["[[Tales of the Accademy]]"],"Immagine":"![[G0-P1-T Core.png]]","permalink":"/Oggetti/Altro/G0-P1-T Core/","dgPassFrontmatter":true,"created":"2026-07-22T23:03:20.487+02:00","updated":"2026-10-22T22:44:52.326+02:00","dg-note-properties":{"aliases":["Valor Stone"],"tags":["NPC","V2"],"Template":"[[Oggetti]]","Tipo di Oggetto":"Gemma","Possessori":["[[Personaggi/PG/D1-X0N]]"],"Rarità":"Non comune","Unico":"Si","Campagne":["[[Campagne/Tales of the Accademy/Tales of the Accademy]]"],"Immagine":"![[(0) Immagini/Oggetti/G0-P1-T Core.png]]"}}
+dg-publish: true
+aliases:
+  - Valor Stone
+tags:
+  - Oggetto
+  - V2
+dg-note-icon: Oggetti
+Template: "[[Oggetti]]"
+Tipo di Oggetto: Gemma
+Possessori:
+  - "[[D1-X0N]]"
+Rarità: Non comune
+Unico: Si
+Campagne:
+  - "[[Tales of the Accademy]]"
+Immagine: "![[G0-P1-T Core.png]]"
 ---
 
-
 > [!infobox|right]
-> # G0-P1-T Core
-> ![(0) Immagini/Oggetti/G0-P1-T Core.png\|G0-P1-T Core.png](/img/user/(0)%20Immagini/Oggetti/G0-P1-T%20Core.png)
+> # `= this.file.name`
+> `= this.Immagine`
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Tipo di Oggetto | Gemma |
-> | Rarità | Non comune |
-> | Unico | Oggetto Unico |
-> | Possessore | [[Personaggi/PG/D1-X0N\|D1-X0N]] |
+> | Tipo di Oggetto | `= this["Tipo di Oggetto"]` |
+> | Rarità | `= this["Rarità"]` |
+> | Unico | `= choice(this.Unico = "Si", "Oggetto Unico", "Non unico")` |
+> | `= choice(this.Unico = "Si", "Possessore", "Possessori conosciuti")` | `= this.Possessori` |
 
-Gemma magica ricavata dal nucleo instabile di [[Personaggi/NPC/Studenti Accademia di Wissen/G0-P1-T\|G0-P1-T]].
+Gemma magica ricavata dal nucleo instabile di [[G0-P1-T]].
 
 ## Poteri e capacità
 #### Valor Stone
@@ -27,4 +41,4 @@ Resiliente: Prima di contrassegnare il tuo ultimo Slot Armatura, tira un d6. Con
 
 ## Possessori e note utili
 #### Tales of the Accademy
-Dopo lo scontro con i [[Risvegliati Insorti\|Risvegliati Insorti]] la gemma venne estratta dal corpo di [[Personaggi/NPC/Studenti Accademia di Wissen/G0-P1-T\|G0-P1-T]].
+Dopo lo scontro con i [[Risvegliati Insorti]] la gemma venne estratta dal corpo di [[G0-P1-T]].

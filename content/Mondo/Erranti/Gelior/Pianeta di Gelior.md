@@ -1,14 +1,22 @@
 ---
-{"dg-publish":true,"aliases":["Gelior","Luna del acqua","Piano del acqua"],"tags":null,"dg-note-icon":"CorpoCeleste","Template":"[[Corpo Celeste]]","Immagine":"![[Gelior.png]]","dg-content-classes":"dg-cards","permalink":"/Mondo/Erranti/Gelior/Pianeta di Gelior/","contentClasses":"dg-cards","dgPassFrontmatter":true,"created":"2026-05-15T19:48:50.401+02:00","updated":"2026-06-17T22:25:15.291+02:00","dg-note-properties":{"aliases":["Gelior","Luna del acqua","Piano del acqua"],"tags":null,"Template":"[[Corpo Celeste]]","Immagine":"![[(0) Immagini/Mondo/Pianeti/Gelior.png]]"}}
+dg-publish: true
+aliases:
+  - Gelior
+  - Luna del acqua
+  - Piano del acqua
+tags:
+dg-note-icon: CorpoCeleste
+Template: "[[Corpo Celeste]]"
+Immagine: "![[Gelior.png]]"
+dg-content-classes: dg-cards
 ---
-
 > [!infobox|right]
 > # Pianeta di Harret
-> ![Gelior.png](/img/user/(0)%20Immagini/Mondo/Pianeti/Gelior.png)
+> ![[Gelior.png]]
 > ## Dettagli
 > *Il piano del acqua. Dove onde bollenti e ghiacci perenni si incontrano.*
 
-Gelior è uno dei pianeti del [[Mondo/Cosmo\|Cosmo]] che ruota attorno ad [[Mondo/Harret/Pianeta di Harret\|Harret]]. E' ricoperto per il 90% di acqua.
+Gelior è uno dei pianeti del [[Cosmo]] che ruota attorno ad [[Pianeta di Harret|Harret]]. E' ricoperto per il 90% di acqua.
 
 ## Storia
 ...
@@ -19,7 +27,7 @@ Purtroppo molta di questa vive nelle profondità, per cui è quasi totalmente sc
 
 In termini di Habitat i più comuni sono senz'altro mari, e oceani. Interrotti da isole tropicali, ghiacciai. Non mancano isole con climi unici, soprattutto attorno al equatore, come vulcani o taighe.
 
-Alcune delle popolazioni senziente più diffusa su Gelior sono senz'altro i [[Bestiario/Specie Senzienti/Galapa\|Galapa]].
+Alcune delle popolazioni senziente più diffusa su Gelior sono senz'altro i [[Galapa]].
 
 ###### Nord
 Il nord è per lo più ricoperto di ghiacci, i venti sono freddi e le giornate sono corte. Non è però disabitato. Diverse popolazioni hanno adottato abitudini eschimesi o simili per resistere al freddo. Cacciando Foche testure o balene delle profondità per sopravvivere.
@@ -37,14 +45,22 @@ Per via della sua inclinazione e rotazione le temperature di Gelior variano molt
 ## Cosa c'è ad Gelior?
 
 #### Regni di Gelior
-|   | Nazioni |
-| - | ------- |
-
-{ .block-language-dataview}
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Nazioni"
+FROM "Mondo/Gelior/Nazioni"
+WHERE dg-publish = true AND Template = [[Nazione]]
+SORT file.name ASC
+```
 
 #### Luoghi di Gelior
 
-|   | Luoghi |
-| - | ------ |
-
-{ .block-language-dataview}
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Luoghi"
+FROM "Mondo/Gelior/Luoghi"
+WHERE dg-publish = true AND Template = [[Posto]]
+SORT file.name ASC
+```

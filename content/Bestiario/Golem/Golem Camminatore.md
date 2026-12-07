@@ -1,25 +1,42 @@
 ---
-{"dg-publish":true,"aliases":["Sun Walker","Campanari"],"tags":["Specie","V2","Golem"],"dg-note-icon":"Mostro","Template":"[[Voce bestiario]]","Nome":"Golem Camminatore","Tipo di mostro":"[[Bestiario/Golem/(Golem)\|(Golem)]]","Taglia":"Media","Pericolosità":"Media","Allineamento":"Legale-Neutrale","Habitat":["Aree Urbane","Deserti"],"Immagine":"![[Sun Walker.jpg]]","permalink":"/Bestiario/Golem/Golem Camminatore/","dgPassFrontmatter":true,"created":"2026-08-17T15:02:12.697+02:00","updated":"2026-10-17T21:52:06.506+02:00","dg-note-properties":{"aliases":["Sun Walker","Campanari"],"tags":["Specie","V2","Golem"],"Template":"[[(0) Template/Specie/Voce bestiario]]","Nome":"Golem Camminatore","Tipo di mostro":"[[Bestiario/Golem/(Golem)]]","Taglia":"Media","Pericolosità":"Media","Allineamento":"Legale-Neutrale","Habitat":["Aree Urbane","Deserti"],"Immagine":"![[(0) Immagini/Bestiario/Golem/Sun Walker.jpg]]"}}
+dg-publish: true
+aliases:
+  - Sun Walker
+  - Campanari
+tags:
+  - Specie
+  - V2
+  - Golem
+dg-note-icon: Mostro
+Template: "[[Voce bestiario]]"
+Nome: Golem Camminatore
+Tipo di mostro: "[[(Golem)]]"
+Taglia: Media
+Pericolosità: Media
+Allineamento: Legale-Neutrale
+Habitat:
+  - Aree Urbane
+  - Deserti
+Immagine: "![[Sun Walker.jpg]]"
 ---
-
 > [!infobox|right]
-> # Golem Camminatore
-> ![(0) Immagini/Bestiario/Golem/Sun Walker.jpg\|Sun Walker.jpg](/img/user/(0)%20Immagini/Bestiario/Golem/Sun%20Walker.jpg)
+> # `= this.file.name`
+> `= this.Immagine`
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Tipo | [[Bestiario/Golem/(Golem)\|(Golem)]] |
-> | Taglia | Media |
-> | Pericolosità | Media |
-> | Habitat | Aree Urbane,Deserti |
+> | Tipo | `= this["Tipo di mostro"]` |
+> | Taglia | `= this.Taglia` |
+> | Pericolosità | `= choice(this.Pericolosità, this.Pericolosità, "???")` |
+> | Habitat | `= this.Habitat` |
 
 
 ## Descrizione
-I Golem Camminatore sono modelli di golem prodotti dalla [[Fazioni/Organizazioni/Gilda di Konstrukt\|Gilda di Konstrukt]]. Sono spesso usati come guardie del corpo per carovane e mercanti. Da qui il nome "Camminatori".
+I Golem Camminatore sono modelli di golem prodotti dalla [[Gilda di Konstrukt]]. Sono spesso usati come guardie del corpo per carovane e mercanti. Da qui il nome "Camminatori".
 
-Questa specie di golem è anche quella a cui appartengono i primi 100 [[Bestiario/Specie Senzienti/Risvegliati\|Risvegliati]] della prima generazione.
+Questa specie di golem è anche quella a cui appartengono i primi 100 [[Risvegliati]] della prima generazione.
 
-Sono uno dei primi modelli di [[Bestiario/Golem/(Golem)\|(Golem)]] ad essere prodotti in grandi quantità.
+Sono uno dei primi modelli di [[(Golem)]] ad essere prodotti in grandi quantità.
 
 Sono anche conosciuti come *Campanari* per via del loro corpo in ottone e la testa a forma di campana.
 

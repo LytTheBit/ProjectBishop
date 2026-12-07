@@ -1,18 +1,34 @@
 ---
-{"dg-publish":true,"aliases":[null],"tags":["Specie","V2","Animale"],"dg-note-icon":"Mostro","Template":"[[Voce bestiario]]","Nome":"Capigufo","Tipo di creatura":"[[(Animali)]]","Taglia":"Grande","Pericolosità":"Media","Allineamento":"Neutrale-Malvagio","Habitat":["Foreste","Taiga"],"Immagine":"![[Lupi zannuti.png]]","permalink":"/Bestiario/Animali/Lupi zannuti/","dgPassFrontmatter":true,"created":"2026-09-22T18:53:43.954+02:00","updated":"2026-09-22T19:11:43.022+02:00","dg-note-properties":{"aliases":[null],"tags":["Specie","V2","Animale"],"Template":"[[(0) Template/Specie/Voce bestiario]]","Nome":"Capigufo","Tipo di creatura":"[[Bestiario/Animali/(Animali)]]","Taglia":"Grande","Pericolosità":"Media","Allineamento":"Neutrale-Malvagio","Habitat":["Foreste","Taiga"],"Immagine":"![[(0) Immagini/Bestiario/Animali/Lupi zannuti.png]]"}}
+dg-publish: true
+aliases:
+  - 
+tags:
+  - Specie
+  - V2
+  - Animale
+dg-note-icon: Animale
+Template: "[[Voce bestiario]]"
+Nome: Capigufo
+Tipo di creatura: "[[(Animali)]]"
+Taglia: Grande
+Pericolosità: Media
+Allineamento: Neutrale-Malvagio
+Habitat:
+  - Foreste
+  - Taiga
+Immagine: "![[Lupi zannuti.png]]"
 ---
-
 > [!infobox|right]
-> # Lupi zannuti
-> ![(0) Immagini/Bestiario/Animali/Lupi zannuti.png\|Lupi zannuti.png](/img/user/(0)%20Immagini/Bestiario/Animali/Lupi%20zannuti.png)
+> # `= this.file.name`
+> `= this.Immagine`
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Tipo | [[Bestiario/Animali/(Animali)\|(Animali)]] |
-> | Taglia | Grande |
-> | Pericolosità | Media |
-> | Habitat | Foreste,Taiga |
-> | Allineamento | Neutrale-Malvagio |
+> | Tipo | `= this["Tipo di creatura"]` |
+> | Taglia | `= this.Taglia` |
+> | Pericolosità | `= choice(this.Pericolosità, this.Pericolosità, "???")` |
+> | Habitat | `= this.Habitat` |
+> | Allineamento | `= this.Allineamento` |
 
 
 

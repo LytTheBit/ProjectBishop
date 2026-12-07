@@ -1,18 +1,34 @@
 ---
-{"dg-publish":true,"aliases":[null],"tags":["Specie","V2","Animale"],"dg-note-icon":"Mostro","Template":"[[Voce bestiario]]","Nome":"Capigufo","Tipo di creatura":"[[(Animali)]]","Taglia":"Grande","Pericolosità":"Media-Alta","Allineamento":"Neutrale-Neutrale","Habitat":["Montagna","Taiga"],"Immagine":"![[Orsi cornuti.png]]","permalink":"/Bestiario/Animali/Orsi cornuti/","dgPassFrontmatter":true,"created":"2026-09-22T18:53:38.465+02:00","updated":"2026-09-22T19:04:22.839+02:00","dg-note-properties":{"aliases":[null],"tags":["Specie","V2","Animale"],"Template":"[[(0) Template/Specie/Voce bestiario]]","Nome":"Capigufo","Tipo di creatura":"[[Bestiario/Animali/(Animali)]]","Taglia":"Grande","Pericolosità":"Media-Alta","Allineamento":"Neutrale-Neutrale","Habitat":["Montagna","Taiga"],"Immagine":"![[(0) Immagini/Bestiario/Animali/Orsi cornuti.png]]"}}
+dg-publish: true
+aliases:
+  - 
+tags:
+  - Specie
+  - V2
+  - Animale
+dg-note-icon: Animale
+Template: "[[Voce bestiario]]"
+Nome: Orsi cornuti
+Tipo di creatura: "[[(Animali)]]"
+Taglia: Grande
+Pericolosità: Media-Alta
+Allineamento: Neutrale-Neutrale
+Habitat:
+  - Montagna
+  - Taiga
+Immagine: "![[Orsi cornuti.png]]"
 ---
-
 > [!infobox|right]
-> # Orsi cornuti
-> ![(0) Immagini/Bestiario/Animali/Orsi cornuti.png\|Orsi cornuti.png](/img/user/(0)%20Immagini/Bestiario/Animali/Orsi%20cornuti.png)
+> # `= this.file.name`
+> `= this.Immagine`
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Tipo | [[Bestiario/Animali/(Animali)\|(Animali)]] |
-> | Taglia | Grande |
-> | Pericolosità | Media-Alta |
-> | Habitat | Montagna,Taiga |
-> | Allineamento | Neutrale-Neutrale |
+> | Tipo | `= this["Tipo di creatura"]` |
+> | Taglia | `= this.Taglia` |
+> | Pericolosità | `= choice(this.Pericolosità, this.Pericolosità, "???")` |
+> | Habitat | `= this.Habitat` |
+> | Allineamento | `= this.Allineamento` |
 
 
 

@@ -1,11 +1,15 @@
 ---
-{"dg-publish":true,"aliases":null,"tags":null,"dg-note-icon":"Lore","Template":"[[Lore]]","Immagine":"![[Seimane.png]]","permalink":"/Lore/Tempo/Seimane/","dgPassFrontmatter":true,"created":"2026-08-30T15:34:07.022+02:00","updated":"2026-08-30T15:42:41.819+02:00","dg-note-properties":{"aliases":null,"tags":null,"Template":"[[Lore]]","Immagine":"![[Seimane.png]]"}}
+dg-publish: true
+aliases:
+tags:
+dg-note-icon: Lore
+Template: "[[Lore]]"
+Immagine: "![[Seimane.png]]"
 ---
-
 > [!warning] Attenzione
 > Questa nota è ancora in fase di creazione, potrebbe essere incompleta o errata!
 
-Su [[Mondo/Harret/Pianeta di Harret\|Harret]] la settimana è divisa in 6 giorni. Ogni mese conta 5 Seimane, per un totale di 30 giorni.
+Su [[Pianeta di Harret|Harret]] la settimana è divisa in 6 giorni. Ogni mese conta 5 Seimane, per un totale di 30 giorni.
 
 | Geliodì                                                                                       | Sylvarì                                               | Lumarì                                                                                            | Ignarì                                               | Ventharì                                                                                              | Noctharì                                            |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |

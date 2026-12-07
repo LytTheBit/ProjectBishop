@@ -1,29 +1,48 @@
 ---
-{"dg-publish":true,"aliases":["Riese Konstrukt","Riese","Konstrukt III"],"tags":["NPC","V2"],"dg-note-icon":"NPC","Template":"[[NPC]]","Sesso":"Maschio","Stato":"Vivo","Nome":"Riese","Cognome":"[[Konstruckt]]","Specie":"[[Giganti|Gigante]]","Anno di nascita":null,"Affiliazioni":["[[Gilda di Konstrukt]]"],"Campagne":["[[Tales of the Accademy]]"],"Immagine":"![[Persona Placeholder.png]]","permalink":"/Personaggi/NPC/Riese Konstrukt III/","dgPassFrontmatter":true,"created":"2026-06-29T15:57:14.355+02:00","updated":"2026-10-21T19:19:05.875+02:00","dg-note-properties":{"aliases":["Riese Konstrukt","Riese","Konstrukt III"],"tags":["NPC","V2"],"Template":"[[(0) Template/Personaggi/NPC]]","Sesso":"Maschio","Stato":"Vivo","Nome":"Riese","Cognome":"[[Konstruckt]]","Specie":"[[Bestiario/Specie Senzienti/TODO/Giganti|Gigante]]","Anno di nascita":null,"Affiliazioni":["[[Fazioni/Organizazioni/Gilda di Konstrukt]]"],"Campagne":["[[Campagne/Tales of the Accademy/Tales of the Accademy]]"],"Immagine":"![[(0) Immagini/Personaggi/Persona Placeholder.png]]"}}
+dg-publish: true
+aliases:
+  - Riese Konstrukt
+  - Riese
+  - Konstrukt III
+tags:
+  - NPC
+  - V2
+dg-note-icon: NPC
+Template: "[[NPC]]"
+Sesso: Maschio
+Stato: Vivo
+Nome: Riese
+Cognome: "[[Konstruckt]]"
+Specie: "[[Giganti|Gigante]]"
+Anno di nascita:
+Affiliazioni:
+  - "[[Gilda di Konstrukt]]"
+Campagne:
+  - "[[Tales of the Accademy]]"
+Immagine: "![[Persona Placeholder.png]]"
 ---
-
 > [!infobox|right]
-> # Riese Konstrukt III
-> ![(0) Immagini/Personaggi/Persona Placeholder.png\|Persona Placeholder.png](/img/user/(0)%20Immagini/Personaggi/Persona%20Placeholder.png)
+> # `= this.file.name`
+> `= this.Immagine`
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Nome | Riese |
-> | Cognome | [[Konstruckt\|Konstruckt]] |
-> | Sesso | Maschio |
-> | Specie | [[Bestiario/Specie Senzienti/TODO/Giganti\|Gigante]] |
-> | Età | ??? |
-> | Affiliato | [[Fazioni/Organizazioni/Gilda di Konstrukt\|Gilda di Konstrukt]]|
+> | Nome | `= this.Nome` |
+> | Cognome | `= this.Cognome` |
+> | Sesso | `= this.Sesso` |
+> | Specie | `= this.Specie` |
+> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Affiliato | `= this.Affiliazioni`|
 
 .
 .
 .
 ## Legami
-Affiliato ad  [[Fazioni/Organizazioni/Gilda di Konstrukt\|Gilda di Konstrukt]] 
+Affiliato ad  `= this.Affiliazioni` 
 .
 .
 ## Aspetto e carattere
-è un Maschio
+è un `= this.Sesso`
 .
 .
 ## Capacità
