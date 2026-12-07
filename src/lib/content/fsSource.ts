@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import yaml from "js-yaml";
 import { fileFingerprint } from "./hash";
+import imageIndex from "@/generated/image-index.json";
 import { normalizeDates } from "@/lib/properties/values";
 import { resolveVisibility } from "./visibility";
 import { pathToSlug } from "./slug";
@@ -78,7 +79,9 @@ export const fsNoteSource: NoteSource = {
 
   async listImages() {
     const map = new Map<string, string>();
-    for (const rel of walk(IMAGE_DIR, IMAGE_EXT)) {
+    // Production (Vercel) cannot list public/: use the list generated at build time (scripts/build-image-index.mjs).
+    const files = imageIndex.files.length > 0 ? imageIndex.files : walk(IMAGE_DIR, IMAGE_EXT);
+    for (const rel of files) {
       const name = rel.split("/").pop() as string;
       const key = name.normalize("NFC").toLowerCase();
       if (!map.has(key)) map.set(key, "/img/user/" + rel);

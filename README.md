@@ -255,3 +255,21 @@ else the box is cut out on the server (`src/lib/content/dmBlocks.ts`): it is not
 search index, the backlinks or the editor. A `%%DM#n%%` marker stays in its place so a player's edit
 does not delete it; the box is put back when the edit is saved or approved. The editor has a
 "Riquadro DM" button for the master.
+
+## Publishing the Obsidian vault (vault -> site)
+
+The vault is the source of truth. `npm run sync:vault` copies its published part into the project:
+
+```powershell
+# once: put the vault path in .env.local
+#   VAULT_PATH=C:\Users\Utente\OneDrive\Obsidian\Harret
+npm run sync:vault                      # preview: shows what would change, writes nothing
+npm run sync:vault -- --apply           # copy notes (content/) and images (public/img/user/)
+npm run sync:vault -- --apply --prune   # also remove what is no longer in the vault
+npm run sync:vault -- --apply --push    # then git add / commit / push (Vercel redeploys)
+```
+
+- Notes: every page with `dg-publish: true`, copied as written in Obsidian (same sub-folders).
+- Images: only the ones the published notes mention, downscaled to 1600 px and recompressed (name and
+  format are kept, so `![[name.png]]` still works). Results are cached in `.sync-cache.json`.
+- The report lists broken frontmatter, missing images, links to unpublished pages and Dataview code.

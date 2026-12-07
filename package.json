@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "fix-names": "node scripts/fix-mangled-names.mjs",
-    "copy-images": "node scripts/copy-images.mjs"
+    "copy-images": "node scripts/copy-images.mjs",
+    "sync:vault": "node scripts/sync-vault.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -35,6 +36,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0",
     "vfile": "^6.0.3"
