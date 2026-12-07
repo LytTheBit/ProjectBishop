@@ -4,9 +4,12 @@
   "private": true,
   "description": "Fantasy campaign wiki for D&D / Daggerheart, fed by an Obsidian vault.",
   "scripts": {
+    "predev": "node scripts/build-image-index.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/build-image-index.mjs",
     "build": "next build",
     "start": "next start",
+    "pretypecheck": "node scripts/build-image-index.mjs",
     "typecheck": "tsc --noEmit",
     "fix-names": "node scripts/fix-mangled-names.mjs",
     "copy-images": "node scripts/copy-images.mjs",
