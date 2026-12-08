@@ -25,7 +25,7 @@ hidden in this mode. Refused on Vercel.
 1. Create a project on supabase.com. In the creation form tick **Grant API access to new tables
    automatically** and **Enable RLS on new tables automatically**, and keep **Enable Data API**.
 2. SQL editor: run, in order and one at a time, the files in `supabase/migrations/`
-   (`0001` to `0004`).
+   (`0001` to `0006`; run any new one when it appears).
 3. Project Settings > API Keys: copy the project URL (Connect button) into `NEXT_PUBLIC_SUPABASE_URL`,
    the publishable key into `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and the **secret** key into
    `SUPABASE_SERVICE_ROLE_KEY` (server-only: never commit it, never prefix it with `NEXT_PUBLIC_`).
@@ -235,12 +235,9 @@ bucket (migration `0004`) and inserts `![[up:<user id>/<name>.<ext>]]` at the cu
 `/calendario` shows the calendar of Harret (12 months x 30 days, 6-day weeks, 6 seasons, years D.I./P.I.).
 Rules live in `src/lib/calendar/harret.ts`; the in-game "today" in `config/calendar.yaml`.
 
-- Pages of type **Sessione**, **Evento**: `Data di inizio` and `Data di fine` (in-game, `DD/MM/YYYY`, end optional).
-- Tick `Ricorrente` (type **Evento**, folder `Lore/Tempo/Eventi/`) to repeat every year (feasts): the year can be left empty.
-- Older names (`Inizio in game`, `Fine in game`, `Data annuale`, `Fine annuale`) are still read.
-- Each calendar item gets its own shade (hue of its kind, nudged per page); overlaps are shown as stripes.
-- Infobox: automatic only when the page's template has filled fields besides the picture; `infobox: false` hides it, `infobox: true` forces it.
-- A page whose whole title is in brackets, e.g. `(Mesi)`, is its folder's index page: the folder links to it in the sidebar.
+- Pages of type **Sessione**, **Evento**: `Inizio in game` and `Fine in game` (`DD/MM/YYYY`, end optional).
+- Pages with `Data annuale` / `Fine annuale` (`DD/MM`, type **Evento**, folder `Lore/Tempo/Eventi/`) repeat every year (feasts).
+- A page titled `(Folder name)` inside a folder is that folder's index page: the folder links to it in the sidebar.
 - The editor can rename and move a page (migrations `0005`, `0006`); old links and URLs keep working.
 - Pages of type **PG**: `Compleanno` (`DD/MM`) and `Anno di nascita` (the age is shown).
 - The editor has day / month / year pickers for these fields (types `gdate` and `gday` in `config/note-types.yaml`).
@@ -286,7 +283,11 @@ npm run sync:vault -- --apply --push    # then git add / commit / push (Vercel r
    Do NOT set `AUTH_DISABLED` or `DEV_ROLE`. `NEXT_PUBLIC_*` values are baked in at build time: redeploy after changing them.
 3. Supabase > Authentication > URL Configuration: Site URL = the site's address; add `https://<address>/**`
    (and keep `http://localhost:3000/**`) to Redirect URLs.
-4. The site reads `content/` and `config/` from disk at runtime: `next.config.mjs` lists them for the
+4. Set `CRON_SECRET` (any long random string, Production only). `vercel.json` runs `/api/keepalive` every
+   day at 06:00 UTC: a tiny database query that stops the free Supabase project from being paused after
+   a week of inactivity. Without the secret the endpoint answers 503 and the pause protection does nothing.
+   Check it in Vercel > Project > Settings > Cron Jobs (Run button) or in the function logs.
+5. The site reads `content/` and `config/` from disk at runtime: `next.config.mjs` lists them for the
    serverless functions (and keeps `public/` out of them). `scripts/build-image-index.mjs` writes the
    image list (`src/generated/`, not committed) before `dev`, `build` and `typecheck`.
 
