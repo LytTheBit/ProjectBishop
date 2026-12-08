@@ -56,6 +56,8 @@ export function valueToText(raw: unknown, type?: FieldType): string {
       if (type === "gdate") {
         const g = parseGameDate(v);
         if (g) return formatGameDate(g);
+        const day = parseGameDay(typeof v === "string" ? v : "");
+        if (day) return formatGameDay(day);
       }
       if (type === "gday") {
         const g = parseGameDay(typeof v === "string" ? v : "");
@@ -87,7 +89,9 @@ export function canonical(raw: unknown, type: FieldType): unknown {
       return toIsoDate(items[0]) ?? String(items[0]);
     case "gdate": {
       const g = parseGameDate(items[0]);
-      return g ? serializeGameDate(g) : String(items[0]);
+      if (g) return serializeGameDate(g);
+      const day = parseGameDay(typeof items[0] === "string" ? items[0] : "");
+      return day ? serializeGameDay(day) : String(items[0]);
     }
     case "gday": {
       const g = parseGameDay(typeof items[0] === "string" ? items[0] : "");

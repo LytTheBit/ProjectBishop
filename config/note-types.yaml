@@ -75,8 +75,8 @@ types:
       - Campagna: link
       - Sessione numero: number
       - Data sessione: date
-      - Inizio in game: gdate
-      - Fine in game: gdate
+      - Data di inizio: gdate   # in-game date (the real-world one is "Data sessione")
+      - Data di fine: gdate
       - Players: links
       - PG: links
 
@@ -86,17 +86,16 @@ types:
 
   Evento:
     label: Evento o festa
-    # One template for everything that appears in the calendar. Fill ONE of the two groups:
-    #   - happens once (a story event): "Inizio in game" and, if it lasts days, "Fine in game"
-    #   - repeats every year (a feast): "Data annuale" and, if it lasts days, "Fine annuale"
+    # Everything that appears in the calendar. In-game dates (year optional for yearly events):
+    #   - "Data di inizio" and, if it lasts more days, "Data di fine"
+    #   - "Ricorrente" ticked: it repeats every year (a feast); the year is ignored
     fields:
       - Immagine: image
       - Campagna: link
       - Sessione: link
-      - Inizio in game: gdate
-      - Fine in game: gdate
-      - Data annuale: gday
-      - Fine annuale: gday
+      - Data di inizio: gdate
+      - Data di fine: gdate
+      - Ricorrente: bool
       - Luogo: link
       - Divinità: link
       - Culti: links

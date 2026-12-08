@@ -235,9 +235,12 @@ bucket (migration `0004`) and inserts `![[up:<user id>/<name>.<ext>]]` at the cu
 `/calendario` shows the calendar of Harret (12 months x 30 days, 6-day weeks, 6 seasons, years D.I./P.I.).
 Rules live in `src/lib/calendar/harret.ts`; the in-game "today" in `config/calendar.yaml`.
 
-- Pages of type **Sessione**, **Evento**: `Inizio in game` and `Fine in game` (`DD/MM/YYYY`, end optional).
-- Pages with `Data annuale` / `Fine annuale` (`DD/MM`, type **Evento**, folder `Lore/Tempo/Eventi/`) repeat every year (feasts).
-- A page titled `(Folder name)` inside a folder is that folder's index page: the folder links to it in the sidebar.
+- Pages of type **Sessione**, **Evento**: `Data di inizio` and `Data di fine` (in-game, `DD/MM/YYYY`, end optional).
+- Tick `Ricorrente` (type **Evento**, folder `Lore/Tempo/Eventi/`) to repeat every year (feasts): the year can be left empty.
+- Older names (`Inizio in game`, `Fine in game`, `Data annuale`, `Fine annuale`) are still read.
+- Each calendar item gets its own shade (hue of its kind, nudged per page); overlaps are shown as stripes.
+- Infobox: automatic only when the page's template has filled fields besides the picture; `infobox: false` hides it, `infobox: true` forces it.
+- A page whose whole title is in brackets, e.g. `(Mesi)`, is its folder's index page: the folder links to it in the sidebar.
 - The editor can rename and move a page (migrations `0005`, `0006`); old links and URLs keep working.
 - Pages of type **PG**: `Compleanno` (`DD/MM`) and `Anno di nascita` (the age is shown).
 - The editor has day / month / year pickers for these fields (types `gdate` and `gday` in `config/note-types.yaml`).

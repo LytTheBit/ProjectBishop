@@ -1,12 +1,12 @@
 import type { Note } from "@/lib/content/types";
 import type { Vault } from "@/lib/content/vault";
 import { normKey, templateName } from "@/lib/properties/schema";
-import { itemsOf } from "@/lib/properties/values";
+import { itemsOf, toBool } from "@/lib/properties/values";
 import {
   DAYS_PER_MONTH,
   dayInYearlyRange,
-  parseGameDate,
   parseGameDay,
+  parseLooseDate,
   toOrdinal,
   type GameDate,
   type GameDay,
@@ -20,6 +20,20 @@ export interface DayItem {
   href: string;
   /** Extra line: "giorno 2 di 3", "compie 21 anni"... */
   detail?: string;
+  /** This item's own colour: the hue of its kind, shifted a little per page so they can be told apart. */
+  color: string;
+}
+
+const BASE_HUE: Record<ItemKind, number> = { sessione: 2, evento: 208, festa: 38, compleanno: 132 };
+
+/** Same page, same colour: the kind sets the hue, the page name nudges hue and lightness. */
+export function itemColor(kind: ItemKind, key: string): string {
+  let h = 0;
+  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const hue = BASE_HUE[kind] + ((h % 9) - 4) * 4; // +-16 degrees
+  const light = 40 + ((h >>> 4) % 4) * 5; // 40..55 %
+  const sat = 58 + ((h >>> 8) % 3) * 8; // 58..74 %
+  return `hsl(${hue} ${sat}% ${light}%)`;
 }
 
 interface Span {
@@ -62,16 +76,23 @@ export function collectCalendarData(vault: Vault): CalendarData {
   for (const note of vault.notes) {
     const type = normKey(templateName(note.frontmatter) ?? "");
 
-    const start = parseGameDate(first(prop(note, "Inizio in game")));
+    // "Data di inizio" / "Data di fine" (older pages: "Inizio in game" / "Fine in game"); "Ricorrente"
+    // makes the event repeat every year (older pages: "Data annuale" / "Fine annuale").
+    const startRaw = first(prop(note, "Data di inizio")) ?? first(prop(note, "Inizio in game")) ?? first(prop(note, "Data annuale"));
+    const endRaw = first(prop(note, "Data di fine")) ?? first(prop(note, "Fine in game")) ?? first(prop(note, "Fine annuale"));
+    const start = parseLooseDate(startRaw);
     if (start) {
-      let end = parseGameDate(first(prop(note, "Fine in game"))) ?? start;
-      if (toOrdinal(end) < toOrdinal(start)) end = start;
-      spans.push({ note, kind: type.startsWith("sessione") ? "sessione" : "evento", start, end });
+      const end = parseLooseDate(endRaw) ?? start;
+      const recurring = toBool(prop(note, "Ricorrente")) || (prop(note, "Data annuale") !== undefined && prop(note, "Data di inizio") === undefined);
+      if (recurring) {
+        feasts.push({ note, from: { m: start.m, d: start.d }, to: { m: end.m, d: end.d } });
+      } else if (start.y !== null) {
+        const from = { y: start.y, m: start.m, d: start.d };
+        let to = { y: end.y ?? start.y, m: end.m, d: end.d };
+        if (toOrdinal(to) < toOrdinal(from)) to = from;
+        spans.push({ note, kind: type.startsWith("sessione") ? "sessione" : "evento", start: from, end: to });
+      }
     }
-
-    // Recurring event (a feast): "Data annuale" [+ "Fine annuale"], every year.
-    const from = parseGameDay(first(prop(note, "Data annuale")));
-    if (from) feasts.push({ note, from, to: parseGameDay(first(prop(note, "Fine annuale"))) ?? from });
 
     if (type === "pg") {
       const at = parseGameDay(first(prop(note, "Compleanno")));
@@ -113,10 +134,11 @@ export function itemsForMonth(data: CalendarData, y: number, m: number): Map<num
         label: s.note.title,
         href: href(s.note),
         detail: b > a ? `giorno ${here - a + 1} di ${b - a + 1}` : undefined,
+        color: itemColor(s.kind, s.note.path),
       });
     }
     for (const f of data.feasts) {
-      if (dayInYearlyRange(f.from, f.to, m, d)) add(d, { kind: "festa", label: f.note.title, href: href(f.note) });
+      if (dayInYearlyRange(f.from, f.to, m, d)) add(d, { kind: "festa", label: f.note.title, href: href(f.note), color: itemColor("festa", f.note.path) });
     }
     for (const b of data.birthdays) {
       if (b.at.m !== m || b.at.d !== d) continue;
@@ -126,6 +148,7 @@ export function itemsForMonth(data: CalendarData, y: number, m: number): Map<num
         label: `Compleanno di ${b.note.title}`,
         href: href(b.note),
         detail: age !== null && age > 0 ? `compie ${age} anni` : undefined,
+        color: itemColor("compleanno", b.note.path),
       });
     }
   }

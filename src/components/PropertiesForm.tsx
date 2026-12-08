@@ -101,8 +101,9 @@ function GameDateField({ name, label, initial, withYear }: { name: string; label
   const day = Number(d), month = Number(m), year = Number(y);
   const complete = Number.isInteger(day) && day >= 1 && day <= DAYS_PER_MONTH && month >= 1 && month <= 12 && d !== "" && m !== "";
   let value = "";
+  // the year is optional: without it the date is a day of the year (yearly events)
   if (complete && withYear && y !== "" && Number.isInteger(year)) value = serializeGameDate({ y: year, m: month, d: day });
-  if (complete && !withYear) value = serializeGameDay({ m: month, d: day });
+  else if (complete) value = serializeGameDay({ m: month, d: day });
 
   return (
     <div className="field">
@@ -122,7 +123,7 @@ function GameDateField({ name, label, initial, withYear }: { name: string; label
           <input type="number" placeholder="Anno (D.I.)" aria-label={`${label}: anno`} value={y} onChange={(e) => setY(e.target.value)} />
         )}
       </div>
-      {withYear && <span className="hint">Anni prima della caduta dell&apos;Impero: numeri negativi (P.I.).</span>}
+      {withYear && <span className="hint">Anno facoltativo (vuoto per gli eventi ricorrenti). Prima della caduta dell&apos;Impero: numeri negativi (P.I.).</span>}
     </div>
   );
 }

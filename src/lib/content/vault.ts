@@ -57,8 +57,8 @@ function buildTree(notes: Note[]): TreeNode {
   const foldIndexes = (n: TreeNode) => {
     n.children.forEach(foldIndexes);
     if (!n.name) return;
-    const wanted = normalize(`(${n.name})`);
-    const idx = n.children.find((c) => c.note && normalize(c.name) === wanted);
+    // Any page whose whole title is in brackets, e.g. "(Mesi)", is the folder's index.
+    const idx = n.children.find((c) => c.note && /^\([^()]+\)$/.test(c.name.trim()));
     if (idx?.note) {
       n.indexNote = idx.note;
       n.children = n.children.filter((c) => c !== idx);

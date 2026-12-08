@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import NoteShell from "@/components/NoteShell";
@@ -29,8 +30,7 @@ const KIND_LABEL: Record<ItemKind, string> = {
   festa: "Festa",
   compleanno: "Compleanno",
 };
-// When several things fall on one day, the mini calendar shows the most important colour.
-const KIND_PRIORITY: ItemKind[] = ["sessione", "evento", "festa", "compleanno"];
+const KIND_ORDER: ItemKind[] = ["sessione", "evento", "festa", "compleanno"];
 const MAX_YEARS = 5;
 
 const intParam = (v: string | string[] | undefined) => {
@@ -42,7 +42,7 @@ const text = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
 function Legend() {
   return (
     <ul className="cal-legend" aria-label="Legenda">
-      {KIND_PRIORITY.map((k) => (
+      {KIND_ORDER.map((k) => (
         <li key={k}>
           <span className={`cal-dot cal-${k}`} /> {KIND_LABEL[k]}
         </li>
@@ -154,12 +154,18 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                               {Array.from({ length: DAYS_PER_MONTH }, (_, i) => i + 1).map((d) => {
                                 const here = items.get(d);
                                 if (!here?.length) return <span key={d} className="cal-mini-day">{d}</span>;
-                                const kind = KIND_PRIORITY.find((k) => here.some((x) => x.kind === k)) as ItemKind;
+                                // Several things on one day: the cell is split into stripes, one per item.
+                                const colors = [...new Set(here.map((x) => x.color))].slice(0, 4);
+                                const background =
+                                  colors.length === 1
+                                    ? colors[0]
+                                    : `linear-gradient(115deg, ${colors.map((c, i) => `${c} ${(i * 100) / colors.length}% ${((i + 1) * 100) / colors.length}%`).join(", ")})`;
                                 return (
                                   <Link
                                     key={d}
                                     href={monthHref(y, m)}
-                                    className={`cal-mini-day has-items cal-bg-${kind}`}
+                                    style={{ background }}
+                                    className="cal-mini-day has-items"
                                     title={`${d} ${monthName(m)}: ${here.map((x) => x.label).join(", ")}`}
                                   >
                                     {d}
@@ -198,7 +204,10 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
       {tabs}
 
       <div className="cal-head">
-        <Link className="button button-small button-secondary" href={monthHref(prev.y, prev.m)} aria-label="Mese precedente">
+        <Link className="button button-small button-secondary" href={monthHref(year - 1, month)} aria-label="Anno precedente" title="Anno precedente">
+          «
+        </Link>
+        <Link className="button button-small button-secondary" href={monthHref(prev.y, prev.m)} aria-label="Mese precedente" title="Mese precedente">
           ‹
         </Link>
         <div className="cal-title">
@@ -209,8 +218,11 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
             {month}° mese · {seasonName(month)}
           </p>
         </div>
-        <Link className="button button-small button-secondary" href={monthHref(next.y, next.m)} aria-label="Mese successivo">
+        <Link className="button button-small button-secondary" href={monthHref(next.y, next.m)} aria-label="Mese successivo" title="Mese successivo">
           ›
+        </Link>
+        <Link className="button button-small button-secondary" href={monthHref(year + 1, month)} aria-label="Anno successivo" title="Anno successivo">
+          »
         </Link>
       </div>
 
@@ -222,21 +234,13 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
             </Link>
           ))}
         </span>
-        <span className="cal-year-step">
-          <Link href={monthHref(year - 1, month)} aria-label="Anno precedente">
-            ‹
-          </Link>
-          <form className="cal-jump" action="/calendario" method="get">
-            <input type="hidden" name="m" value={month} />
-            <input type="number" name="a" defaultValue={year} aria-label="Anno" />
-            <button type="submit" className="button button-small">
-              Vai
-            </button>
-          </form>
-          <Link href={monthHref(year + 1, month)} aria-label="Anno successivo">
-            ›
-          </Link>
-        </span>
+        <form className="cal-jump" action="/calendario" method="get">
+          <input type="hidden" name="m" value={month} />
+          <input type="number" name="a" defaultValue={year} aria-label="Anno" />
+          <button type="submit" className="button button-small">
+            Vai
+          </button>
+        </form>
       </div>
       <Legend />
 
@@ -256,7 +260,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
               <span className="cal-num">{d}</span>
               <ul>
                 {here.map((it, i) => (
-                  <li key={i} className={`cal-chip cal-${it.kind}`}>
+                  <li key={i} className={`cal-chip cal-${it.kind}`} style={{ "--c": it.color } as CSSProperties}>
                     <Link href={it.href} title={`${KIND_LABEL[it.kind]}: ${it.label}${it.detail ? ` (${it.detail})` : ""}`}>
                       {it.label}
                     </Link>
@@ -279,7 +283,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                 <strong>
                   {d} {monthName(month)}
                 </strong>{" "}
-                · <span className={`cal-tag cal-${it.kind}`}>{KIND_LABEL[it.kind]}</span> <Link href={it.href}>{it.label}</Link>
+                · <span className={`cal-tag cal-${it.kind}`} style={{ "--c": it.color } as CSSProperties}>{KIND_LABEL[it.kind]}</span> <Link href={it.href}>{it.label}</Link>
                 {it.detail ? <span className="hint"> — {it.detail}</span> : null}
               </li>
             )),

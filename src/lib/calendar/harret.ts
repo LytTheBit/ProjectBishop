@@ -82,6 +82,19 @@ export function parseGameDate(raw: unknown): GameDate | null {
   return null;
 }
 
+/** A date whose year may be missing ("11/11" for a yearly event, "11/11/1227" for a one-off one). */
+export interface LooseDate {
+  y: number | null;
+  m: number;
+  d: number;
+}
+export function parseLooseDate(raw: unknown): LooseDate | null {
+  const full = parseGameDate(raw);
+  if (full) return full;
+  const day = parseGameDay(raw);
+  return day ? { y: null, m: day.m, d: day.d } : null;
+}
+
 /** "13/11" (day/month). Also accepts a full date and drops the year. */
 export function parseGameDay(raw: unknown): GameDay | null {
   if (typeof raw !== "string") return null;

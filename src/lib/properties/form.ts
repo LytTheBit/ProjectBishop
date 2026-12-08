@@ -50,8 +50,10 @@ export function initialFormValues(frontmatter: Record<string, unknown>, fields: 
     else if (f.type === "link" || f.type === "links") out[f.key] = items.map(String);
     else if (f.type === "date") out[f.key] = items.length ? (toIsoDate(items[0]) ?? "") : "";
     else if (f.type === "gdate") {
+      // a full date, or just day/month (the year is optional: yearly events)
       const g = items.length ? parseGameDate(items[0]) : null;
-      out[f.key] = g ? serializeGameDate(g) : "";
+      const day = !g && items.length ? parseGameDay(typeof items[0] === "string" ? items[0] : "") : null;
+      out[f.key] = g ? serializeGameDate(g) : day ? serializeGameDay(day) : "";
     } else if (f.type === "gday") {
       const g = items.length ? parseGameDay(typeof items[0] === "string" ? items[0] : "") : null;
       out[f.key] = g ? serializeGameDay(g) : "";

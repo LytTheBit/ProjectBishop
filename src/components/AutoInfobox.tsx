@@ -52,6 +52,8 @@ function renderItem(raw: unknown, field: FieldDef, vault: Vault): ReactNode {
   if (field.type === "gdate") {
     const g = parseGameDate(raw);
     if (g) return formatGameDate(g, { weekday: true });
+    const day = parseGameDay(typeof raw === "string" ? raw : "");
+    if (day) return formatGameDay(day);
   }
   if (field.type === "gday") {
     const g = parseGameDay(typeof raw === "string" ? raw : "");
@@ -81,13 +83,23 @@ function imageSource(raw: unknown, vault: Vault): string | null {
 export default function AutoInfobox({ note, vault }: { note: Note; vault: Vault }) {
   const type = typeOf(note.frontmatter);
   if (!type || /^\s*>\s*\[!infobox/m.test(note.body)) return null;
+  // `infobox: false` in the page hides it, `infobox: true` forces it (even with only a picture).
+  const setting = note.frontmatter.infobox;
+  if (setting === false || String(setting).toLowerCase() === "false") return null;
+  const forced = setting === true || String(setting).toLowerCase() === "true";
 
   const imageField = type.fields.find((f) => f.type === "image");
-  const image = imageField ? imageSource(note.frontmatter[imageField.key], vault) : null;
+  const rawImage = imageField ? note.frontmatter[imageField.key] : undefined;
+  let image = imageField ? imageSource(rawImage, vault) : null;
+  // The page already shows this picture in its text: do not repeat it in the panel.
+  const fileName = /!\[\[([^\]|]+)/.exec(String(itemsOf(rawImage)[0] ?? ""))?.[1]?.split("/").pop()?.toLowerCase();
+  if (image && fileName && note.body.toLowerCase().includes(fileName)) image = null;
   const rows = type.fields
     .filter((f) => f.type !== "image")
     .map((f) => ({ field: f, items: itemsOf(note.frontmatter[f.key]) }))
     .filter((r) => r.items.length > 0);
+  // Automatic panels only when there is something to list besides the picture.
+  if (rows.length === 0 && !forced) return null;
   if (!image && rows.length === 0) return null;
 
   return (
