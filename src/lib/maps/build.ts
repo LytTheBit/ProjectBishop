@@ -1,3 +1,4 @@
+import { lookupImage } from "@/lib/content/images";
 import { canSee } from "@/lib/auth/roles";
 import { encodeMarkdownPath } from "@/lib/content/slug";
 import type { Note } from "@/lib/content/types";
@@ -60,7 +61,7 @@ export function resolveMapLink(raw: unknown, vault: Vault): string | undefined {
 function resolveLayerUrl(layer: Record<string, unknown>, vault: Vault): string | undefined {
   const image = text(layer.image, 300);
   if (image) {
-    const hit = vault.images.get(image.split("/").pop()!.normalize("NFC").toLowerCase());
+    const hit = lookupImage(vault.images, image);
     if (hit) return encodeMarkdownPath(hit);
   }
   const url = text(layer.url, 500);

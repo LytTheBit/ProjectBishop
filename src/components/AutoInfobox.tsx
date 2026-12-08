@@ -4,6 +4,7 @@ import type { Note } from "@/lib/content/types";
 import { GithubSlugger, type Vault } from "@/lib/content/vault";
 import { encodeMarkdownPath } from "@/lib/content/slug";
 import { linkLabel } from "@/lib/content/rename";
+import { lookupImage } from "@/lib/content/images";
 import { typeOf, type FieldDef } from "@/lib/properties/schema";
 import { formatDate, itemsOf, toBool, toIsoDate } from "@/lib/properties/values";
 import { formatGameDate, formatGameDay, parseGameDate, parseGameDay } from "@/lib/calendar/harret";
@@ -65,7 +66,7 @@ function imageSource(raw: unknown, vault: Vault): string | null {
   if (typeof text !== "string") return null;
   const embed = /!\[\[([^\]|]+)/.exec(text);
   if (embed) {
-    const url = vault.images.get(embed[1].trim().split("/").pop()!.normalize("NFC").toLowerCase());
+    const url = lookupImage(vault.images, embed[1]);
     return url ? encodeMarkdownPath(url) : null;
   }
   const md = /!\[[^\]]*\]\(([^)]+(?:\([^)]*\)[^)]*)*)\)/.exec(text);

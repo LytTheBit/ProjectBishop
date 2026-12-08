@@ -69,7 +69,7 @@ function tokenize(src: string): Tok[] {
     const two = src.slice(i, i + 2);
     if (["!=", "<=", ">=", "==", "&&", "||"].includes(two)) { out.push({ t: "op", v: two }); i += 2; continue; }
     if ("=<>!+-*/&|".includes(c)) { out.push({ t: "op", v: c }); i++; continue; }
-    if ("(),".includes(c)) { out.push({ t: "p", v: c }); i++; continue; }
+    if ("(),[]".includes(c)) { out.push({ t: "p", v: c }); i++; continue; }
     throw new DataviewError(`Carattere non supportato: ${c}`);
   }
   out.push({ t: "end", v: "" });
@@ -81,6 +81,7 @@ type Expr =
   | { k: "lit"; v: Value }
   | { k: "field"; name: string }
   | { k: "call"; name: string; args: Expr[] }
+  | { k: "index"; a: Expr; key: Expr }
   | { k: "bin"; op: string; a: Expr; b: Expr }
   | { k: "not"; a: Expr }
   | { k: "neg"; a: Expr };
@@ -132,6 +133,18 @@ class Parser {
     return this.primary();
   }
   private primary(): Expr {
+    let e = this.atom();
+    // x["key"]: a property of a page (this["Anno di nascita"], [[Dati]]["Anno corrente"])
+    while (this.peek().t === "p" && this.peek().v === "[") {
+      this.next();
+      const key = this.or();
+      if (!(this.peek().t === "p" && this.peek().v === "]")) throw new DataviewError('Manca "]".');
+      this.next();
+      e = { k: "index", a: e, key };
+    }
+    return e;
+  }
+  private atom(): Expr {
     const t = this.next();
     if (t.t === "num") return { k: "lit", v: Number(t.v) };
     if (t.t === "str") return { k: "lit", v: t.v };
@@ -181,11 +194,15 @@ function toValue(raw: unknown): Value {
 }
 
 interface Ctx {
-  note: Note;
+  note: Note; // the page the expression runs on (a row of a query, or the page itself)
+  current: Note; // `this`: the page that holds the query
   vault: Vault;
 }
 
-function field(name: string, { note }: Ctx): Value {
+function field(name: string, ctx: Ctx): Value {
+  if (name === "this") return { link: ctx.current.path, display: ctx.current.title };
+  if (name.startsWith("this.")) return field(name.slice(5), { ...ctx, note: ctx.current });
+  const note = ctx.note;
   if (name.toLowerCase().startsWith("file.")) {
     const f = name.slice(5).toLowerCase();
     const place = placeOf(note);
@@ -247,6 +264,14 @@ function evaluate(e: Expr, ctx: Ctx): Value {
   switch (e.k) {
     case "lit": return e.v;
     case "field": return field(e.name, ctx);
+    case "index": {
+      const base = evaluate(e.a, ctx), key = text(evaluate(e.key, ctx));
+      if (isLink(base)) {
+        const page = base.link === ctx.current.path ? ctx.current : ctx.vault.resolve(base.link);
+        return page ? field(key, { ...ctx, note: page }) : null;
+      }
+      return null;
+    }
     case "not": return !truthy(evaluate(e.a, ctx));
     case "neg": return -Number(evaluate(e.a, ctx));
     case "bin": {
@@ -261,9 +286,12 @@ function evaluate(e: Expr, ctx: Ctx): Value {
         case "<=": return compare(a, b) <= 0;
         case ">=": return compare(a, b) >= 0;
         case "+": return typeof a === "number" && typeof b === "number" ? a + b : text(a) + text(b);
-        case "-": return Number(text(a)) - Number(text(b));
-        case "*": return Number(text(a)) * Number(text(b));
-        case "/": return Number(text(a)) / Number(text(b));
+        case "-": case "*": case "/": {
+          // arithmetic on a missing value is a missing value
+          if (a === null || b === null) return null;
+          const x = Number(text(a)), y = Number(text(b));
+          return e.op === "-" ? x - y : e.op === "*" ? x * y : x / y;
+        }
       }
       return null;
     }
@@ -285,6 +313,20 @@ function evaluate(e: Expr, ctx: Ctx): Value {
         case "lower": return text(x ?? null).toLowerCase();
         case "upper": return text(x ?? null).toUpperCase();
         case "default": return x === null || x === undefined ? (y ?? null) : x;
+        case "string": return x === null || x === undefined ? "" : text(x);
+        case "number": {
+          if (typeof x === "number") return x;
+          const m = /-?\d+(?:\.\d+)?/.exec(text(x ?? null));
+          return m ? Number(m[0]) : null;
+        }
+        case "round": return typeof x === "number" ? Math.round(x) : null;
+        case "floor": return typeof x === "number" ? Math.floor(x) : null;
+        case "ceil": return typeof x === "number" ? Math.ceil(x) : null;
+        case "min": case "max": {
+          const nums = args.flatMap((a) => (Array.isArray(a) ? a : [a])).map((a) => Number(text(a))).filter(Number.isFinite);
+          return nums.length ? Math[e.name](...nums) : null;
+        }
+        case "join": return Array.isArray(x) ? x.map(text).join(y === undefined || y === null ? ", " : text(y)) : text(x ?? null);
         case "choice": return truthy(x ?? null) ? (args[1] ?? null) : (args[2] ?? null);
         default: throw new DataviewError(`Funzione non supportata: ${e.name}()`);
       }
@@ -398,12 +440,12 @@ export function runQuery(src: string, current: Note, vault: Vault): string {
     return { expr: parseExpr(m[1]), desc: /^desc/i.test(m[2] ?? "") };
   });
 
-  let rows = vault.notes.filter((n) => n.path !== current.path || true).filter((n) => source(n));
-  rows = rows.filter((n) => !where || truthy(evaluate(where, { note: n, vault })));
+  let rows = vault.notes.filter((n) => source(n));
+  rows = rows.filter((n) => !where || truthy(evaluate(where, { note: n, current, vault })));
   if (sorts.length === 0) sorts.push({ expr: parseExpr("file.name"), desc: false });
   rows = [...rows].sort((a, b) => {
     for (const s of sorts) {
-      const c = compare(evaluate(s.expr, { note: a, vault }), evaluate(s.expr, { note: b, vault }));
+      const c = compare(evaluate(s.expr, { note: a, current, vault }), evaluate(s.expr, { note: b, current, vault }));
       if (c !== 0) return s.desc ? -c : c;
     }
     return 0;
@@ -419,7 +461,7 @@ export function runQuery(src: string, current: Note, vault: Vault): string {
     return rows
       .map((n) => {
         const link = cell({ link: n.path, display: n.title });
-        const extra = expr ? cell(evaluate(expr, { note: n, vault })) : "";
+        const extra = expr ? cell(evaluate(expr, { note: n, current, vault })) : "";
         return withoutId && expr ? `- ${extra}` : `- ${link}${extra ? ": " + extra : ""}`;
       })
       .join("\n");
@@ -436,7 +478,7 @@ export function runQuery(src: string, current: Note, vault: Vault): string {
 
   const header = `| ${cols.map((c) => escapeCell(c.name) || " ").join(" | ")} |`;
   const divider = `| ${cols.map(() => "---").join(" | ")} |`;
-  const body = rows.map((n) => `| ${cols.map((c) => cell(evaluate(c.expr, { note: n, vault }))).join(" | ")} |`);
+  const body = rows.map((n) => `| ${cols.map((c) => cell(evaluate(c.expr, { note: n, current, vault }))).join(" | ")} |`);
   return [header, divider, ...body].join("\n");
 }
 
@@ -453,4 +495,18 @@ export function expandDataview(md: string, current: Note, vault: Vault): string 
       }
     })
     .replace(BLOCK_JS, (all) => warn("dataviewjs non è supportato.", all.replace(/^```dataviewjs\n|\n```$/g, "")));
+}
+
+/**
+ * Inline expressions: `= this.Nome`, `= this["Anno di nascita"]`, `= choice(...)` are replaced by their
+ * value (Obsidian shows the value in reading view). `this` is the page itself. Text only: no code blocks.
+ */
+export function expandInlineDataview(md: string, current: Note, vault: Vault): string {
+  return md.replace(/`= ([^`\n]+)`/g, (all, src: string) => {
+    try {
+      return cell(evaluate(parseExpr(src), { note: current, current, vault }));
+    } catch {
+      return vault.role === "master" ? all : ""; // the master keeps seeing what could not be run
+    }
+  });
 }

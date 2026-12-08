@@ -119,12 +119,26 @@ for (const n of published) {
   for (const a of [].concat(n.data.aliases ?? [])) if (a) titles.add(key(String(a)));
 }
 
-const MENTION = /([^\\/\[\]()|"'`<>:\n]+?\.(?:png|jpe?g|webp|gif|svg|avif))/gi;
+// Like the site: "%20" decoded, case ignored, and a different image extension accepted
+// (a note says "Map.png" but the vault has "Map.jpeg").
+const EXTS = ["png", "jpg", "jpeg", "webp", "gif", "avif", "svg"];
+function findImage(raw) {
+  let name = raw.trim();
+  try { name = decodeURIComponent(name); } catch { /* not encoded */ }
+  name = nfc(name.split("/").pop()).toLowerCase();
+  if (vaultImages.has(name)) return vaultImages.get(name);
+  const stem = name.replace(/\.(png|jpe?g|webp|gif|avif|svg)$/, "");
+  for (const ext of EXTS) if (vaultImages.has(`${stem}.${ext}`)) return vaultImages.get(`${stem}.${ext}`);
+  return undefined;
+}
+// Names with spaces, apostrophes (Knight's Gauntlet.png) and accents; "(" ")" "[" "]" "|" "/" "\\" end a name.
+const MENTION = /([^\\/\[\]()|"`<>:\n]+?\.(?:png|jpe?g|webp|gif|svg|avif))/gi;
 const needed = new Set(); // absolute paths of images to copy
 for (const n of published) {
   for (const m of n.raw.matchAll(MENTION)) {
     const name = m[1].trim();
-    const hit = vaultImages.get(key(name));
+    // a YAML 'quoted' value or a sentence can put a quote / word in front: try the name as it is, then without it
+    const hit = findImage(name) ?? findImage(name.replace(/^['\u2019\u2018\s]+/, ""));
     if (hit) needed.add(hit);
     else warnings.missingImages.push(`${n.relPath}: ${name}`);
   }

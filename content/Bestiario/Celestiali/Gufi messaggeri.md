@@ -30,9 +30,10 @@ Immagine: "![[Gufi messaggeri.png]]"
 > | Allineamento | `= this.Allineamento` |
 
 ## Descrizione
-Una `= this.Nome` di taglia `= this.Taglia` si presenta come...
-.
-.
+I [[Gufi messaggeri]] sono gufi benedetti dal potere degli dei.
+Sono solitamente creati a partire dalla benedizione del [[Dio della conoscenza]].
+
+Sono usati in tutto il mondo per spedire e ricevere lettere. Sono infatti molto più intelligenti e veloci di un gufo normale. E sono capaci di riconosce centinaia di destinazione e di ritrovare il loro padrone anche a distanza di kilometri
 
 ## Habitat e distribuzione
 Si trova principalmente in `= this.Habitat`.
@@ -44,4 +45,5 @@ Si trova principalmente in `= this.Habitat`.
 .
 .
 
-
+## Gufi Messaggeri conosciuti
+Il [[gufo dorato]] era un gufo messaggero creato da [[Gianpiero Arcangeli]] per spiare [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]

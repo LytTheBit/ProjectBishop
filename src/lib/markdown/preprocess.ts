@@ -3,8 +3,9 @@ import { GithubSlugger, WIKILINK_RE, type Vault } from "@/lib/content/vault";
 import type { Note } from "@/lib/content/types";
 import { convertLegacyMap } from "@/lib/maps/build";
 import { expandLists } from "./lists";
-import { expandDataview } from "./dataview";
+import { expandDataview, expandInlineDataview } from "./dataview";
 import { linkLabel } from "@/lib/content/rename";
+import { lookupImage } from "@/lib/content/images";
 import { safeEmbedUrl } from "@/lib/embedHosts";
 import { UPLOAD_PREFIX, isPdfPath, uploadUrl } from "@/lib/uploads";
 
@@ -63,6 +64,7 @@ export function preprocess(note: Note, vault: Vault): string {
     md = md.replace(/`=\s*this\[\s*"([^"]+)"\s*\]`/g, (_, key: string) =>
       formatValue(note.frontmatter[key]),
     );
+    md = expandInlineDataview(md, note, vault); // = this.Nome, = choice(...), ...
     md = md.replace(/^\{\s*\.[^}\n]*\}\s*$/gm, "");
     // DM boxes: "> ![DM]" is read as "> [!DM]"; the markers left where boxes were cut out show nothing.
     md = md.replace(/^(\s{0,3}>\s*)!\[(dm|master)\]/gim, "$1[!dm]").replace(/^%%DM#\d+%%[ \t]*$/gm, "");
@@ -85,7 +87,7 @@ export function preprocess(note: Note, vault: Vault): string {
 
         if (bang === "!") {
           // Embed: images map to /img/user/..., anything else degrades to a link.
-          const imageUrl = vault.images.get(target.trim().split("/").pop()!.normalize("NFC").toLowerCase());
+          const imageUrl = lookupImage(vault.images, target);
           // <...> lets the destination contain parentheses safely.
           // The part after "|" (size, position, alias) travels in the alt text; see imageOptions.ts.
           const extra = [heading, alias].filter(Boolean).join("|"); // "#right" and "|right" both work
