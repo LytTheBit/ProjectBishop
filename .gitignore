@@ -6,3 +6,11 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .sync-cache.json
+
+# IDE and Windows folder decorations
+.idea/
+desktop.ini
+.foldermania*
+
+.sync-cache.json
+*.tsbuildinfo
