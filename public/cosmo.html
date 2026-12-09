@@ -20,7 +20,17 @@
      (see .cosmo-frame in globals.css). The panel is moved inside the clear area by cosmo.html,
      and the built-in vignette is off, because the host mask does that job. */
   body.fade #vignette { display:none; }
-  #panel h1 { font-size:15px; margin:0 0 10px 0; letter-spacing:0.5px; color:#f2d9a6; }
+  #panel h1 {
+    font-size:15px; margin:0 0 10px 0; letter-spacing:0.5px; color:#f2d9a6;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+  }
+  #panel h1::after { content:'\25BE'; font-size:13px; opacity:0.75; transition:transform .15s; }
+  /* Collapsed: only the title bar stays on screen, so the scene remains usable on phones. */
+  #panel.collapsed { width:auto; padding:10px 14px; }
+  #panel.collapsed h1 { margin:0; }
+  #panel.collapsed h1::after { transform:rotate(-90deg); }
+  #panel.collapsed #panelBody { display:none; }
   #panel label { display:flex; align-items:center; gap:8px; margin:6px 0; cursor:pointer; }
   #panel input[type=checkbox] { accent-color:#f2d9a6; }
   #panel .row { display:flex; align-items:center; justify-content:space-between; margin-top:4px;}
@@ -47,7 +57,8 @@
 <body>
 <div id="app">
   <div id="panel">
-    <h1>☾ Cosmo di Harret ☉</h1>
+    <h1 id="panelToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="panelBody">☾ Cosmo di Harret ☉</h1>
+    <div id="panelBody">
     <label title="Il pianeta natale, al centro del Cosmo."><input type="checkbox" id="c0" checked> 0 · Harret</label>
     <label title="Il cielo più vicino ad Harret. Qui si muovono i venti, le nubi e gli uccelli: compongono il clima e l'atmosfera del mondo."><input type="checkbox" id="c1" checked> I · Cielo dei Venti e delle Nubi</label>
     <label title="Cielo apparentemente vuoto, eccezion fatta per la Luna. Talvolta vi passano stelle cadenti e bestie magiche."><input type="checkbox" id="c2" checked> II · Cielo della Luna</label>
@@ -62,6 +73,7 @@
     <div class="row"><span>Forme a icosaedro (d20)</span><input type="checkbox" id="lowPoly"></div>
     <div class="row"><span>Etichette</span><input type="checkbox" id="showLabels" checked></div>
     <div class="row"><span>Vignetta/Bloom</span><input type="checkbox" id="fxToggle" checked></div>
+    </div>
   </div>
   <div id="vignette"></div>
   <div id="labels"></div>
@@ -120,6 +132,23 @@ if(miniMode){
   const panelEl = document.getElementById('panel');
   if(panelEl) panelEl.style.display = 'none';
 }
+
+// Collapsible control panel: tap/click the title to fold it. On small screens it starts folded,
+// otherwise it covers most of the scene and blocks dragging/zooming.
+(function(){
+  const panelEl = document.getElementById('panel');
+  const toggleEl = document.getElementById('panelToggle');
+  if(!panelEl || !toggleEl) return;
+  const setCollapsed = (collapsed)=>{
+    panelEl.classList.toggle('collapsed', collapsed);
+    toggleEl.setAttribute('aria-expanded', String(!collapsed));
+  };
+  setCollapsed(isMobile);
+  toggleEl.addEventListener('click', ()=> setCollapsed(!panelEl.classList.contains('collapsed')));
+  toggleEl.addEventListener('keydown', e=>{
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleEl.click(); }
+  });
+})();
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x02030a);

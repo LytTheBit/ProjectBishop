@@ -81,6 +81,12 @@ export default function AuthForm({ signIn, signUp, next, initialMode, error, mes
         </button>
       </div>
 
+      {!signup && (
+        <p className="guest-entry">
+          <Link href="/recupera-password">Password dimenticata?</Link>
+        </p>
+      )}
+
       <p className="guest-entry">
         oppure <Link href="/">continua come ospite</Link>
         <span className="hint"> (sola lettura, senza le pagine delle persone)</span>
