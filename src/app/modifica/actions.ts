@@ -5,13 +5,15 @@ import { getViewer } from "@/lib/auth/viewer";
 import type { Visibility } from "@/lib/content/types";
 import { buildNewPath } from "@/lib/content/paths";
 import { pathToSlug } from "@/lib/content/slug";
-import { getAllNotes, getVault } from "@/lib/content/vault";
+import { getAllNotes, getFileNote, getVault } from "@/lib/content/vault";
+import { stableStringify } from "@/lib/content/hash";
 import { resolveVisibility } from "@/lib/content/visibility";
 import { diffProps, readProps } from "@/lib/properties/form";
 import { getNoteTypes, normKey, typeOf } from "@/lib/properties/schema";
 import { canUseDatabase, canWrite, getEditMode } from "@/lib/data/permissions";
 import { renderNote } from "@/lib/markdown/render";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient, isAdminConfigured } from "@/lib/supabase/admin";
 import { restoreDmBlocks, splitDmBlocks } from "@/lib/content/dmBlocks";
 
 export interface ActionState {
@@ -51,11 +53,19 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
   const full = (await getAllNotes()).find((n) => n.path === note.path) ?? note;
   const patch = diffProps(full.frontmatter, readProps(formData, typeOf(note.frontmatter), isMaster), typeOf(note.frontmatter));
 
-  // A page that only exists in the database stores its whole frontmatter; a file stores just the patch.
+  // A page that only exists in the database stores its whole frontmatter; a file stores a patch over the
+  // FILE's frontmatter. Only the latest approved edit is laid over the file, so that patch must carry the
+  // properties changed by earlier edits too (not just what changed this time).
+  const fileNote = note.source === "file" ? await getFileNote(note.path) : undefined;
+  const nextProps = { ...full.frontmatter, ...patch };
   const frontmatter =
     note.source === "db"
-      ? Object.fromEntries(Object.entries({ ...full.frontmatter, ...patch }).filter(([, v]) => v !== null && v !== undefined))
-      : patch;
+      ? Object.fromEntries(Object.entries(nextProps).filter(([, v]) => v !== null && v !== undefined))
+      : Object.fromEntries(
+          Object.keys(nextProps)
+            .filter((k) => stableStringify(nextProps[k]) !== stableStringify(fileNote?.frontmatter[k]))
+            .map((k) => [k, nextProps[k]]),
+        );
 
   // Rename: the page keeps its path (its stable id); the title, URL and links follow the new name.
   const originalDir = note.path.split("/").slice(0, -1);
@@ -91,7 +101,9 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
 
   const now = new Date().toISOString();
   const supabase = await createClient();
-  const { error } = await supabase.from("note_revisions").insert({
+  const { data: inserted, error } = await supabase
+    .from("note_revisions")
+    .insert({
     note_path: note.path,
     title: title === original ? null : title,
     folder: dir.join("/") === originalDir.join("/") ? null : dir.join("/"),
@@ -106,8 +118,20 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
     status: mode === "direct" ? "approved" : "pending",
     reviewed_by: mode === "direct" ? viewer.user.id : null,
     reviewed_at: mode === "direct" ? now : null,
-  });
-  if (error) return { error: "Salvataggio non riuscito. Riprova." };
+    })
+    .select("id")
+    .single();
+  if (error || !inserted) return { error: "Salvataggio non riuscito. Riprova." };
+
+  // The file's text as it was at this moment, for npm run pull:edits (conflict detection). It may contain
+  // DM boxes, so it lives in its own table that only the service role can read. Best effort: a failure
+  // here must never lose the edit.
+  if (fileNote && isAdminConfigured) {
+    const { error: baseError } = await createAdminClient()
+      .from("note_revision_bases")
+      .insert({ revision_id: inserted.id, body: fileNote.body });
+    if (baseError) console.error("[saveNote] could not store the base text:", baseError.message);
+  }
 
   redirect(mode === "direct" ? (note.isHome ? "/" : "/" + newSlug) : "/proposte?inviata=1");
 }

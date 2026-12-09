@@ -12,5 +12,6 @@ next-env.d.ts
 desktop.ini
 .foldermania*
 
-.sync-cache.json
-*.tsbuildinfo
+# Local output of npm run pull:edits
+pull-backup/
+pull-conflicts/

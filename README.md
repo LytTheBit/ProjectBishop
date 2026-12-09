@@ -274,6 +274,27 @@ npm run sync:vault -- --apply --push    # then git add / commit / push (Vercel r
   format are kept, so `![[name.png]]` still works). Results are cached in `.sync-cache.json`.
 - The report lists broken frontmatter, missing images, links to unpublished pages and Dataview code.
 
+## Bringing web edits back into the vault (site -> vault)
+
+Edits approved on the site live in Supabase. `npm run pull:edits` writes them into the Obsidian vault.
+Run it **before** `sync:vault`: a page changed by the sync makes older web edits of that page obsolete.
+
+```powershell
+npm run pull:edits                          # preview: lists what would change, writes nothing
+npm run pull:edits -- --apply               # asks for confirmation, then writes the vault
+npm run pull:edits -- --dismiss <id>        # mark a conflicting edit as done after merging it by hand
+npm run sync:vault -- --apply --prune --push   # then publish (--prune removes the old names)
+```
+
+- Text, properties (patched in place, the rest of the frontmatter is untouched) and new pages.
+- Renames and moves: the file is renamed or moved, `[[Old]]` becomes `[[New]]` in the other notes (link text and
+  `#section` are kept; links with a folder keep it and get the new path), and the old name is added to `aliases`.
+- Images uploaded from the editor are downloaded to the `Allegati dal sito` folder of the vault and the embed becomes
+  `![[name.webp]]`. PDFs stay `![[up:...]]` embeds (the site reads them from Supabase).
+- If the vault page changed after the web edit it is a conflict: nothing is overwritten, the site's version is saved
+  in `pull-conflicts/` (git-ignored). Originals are copied to `pull-backup/` before every write.
+- Needs migration `0007_pull_support.sql` (run it before deploying the code that saves the starting text of each edit).
+
 ## Deploying on Vercel
 
 1. vercel.com > Add New > Project > import the GitHub repo (framework: Next.js, nothing to change).
