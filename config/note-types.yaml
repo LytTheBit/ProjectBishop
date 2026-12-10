@@ -141,7 +141,7 @@ types:
       - Immagine: image
       - Campagna: link
       - Sessione: link
-      - Sognantore: link
+      - Sognatore: link
 
   Documento:
     label: Documento
@@ -175,12 +175,16 @@ types:
       - Pericolosità
       - Allineamento
       - Habitat: links
+      - Campagne: links
 
   Specie Senziente:
     label: Specie senziente
     fields:
       - Immagine: image
       - Stirpe
+      - Taglia
+      - Longevità
+      - Origine: link
 
   Oggetti:
     label: Oggetto
@@ -212,6 +216,17 @@ types:
       - Sede Principale: link
       - Data di fondazione
       - Motto
+
+  Religione:
+    label: Religione o culto
+    fields:
+      - Immagine: image
+      - Capo: link
+      - Sede Principale: link
+      - Data di fondazione
+      - Motto
+      - Divinità: links
+      - Simbolo
 
   Nazione:
     label: Nazione
@@ -246,6 +261,9 @@ types:
     label: Corpo celeste
     fields:
       - Immagine: image
+      - Tipo
+      - Cielo
+      - Elemento
 
   Info:
     label: Informazione
@@ -258,3 +276,16 @@ types:
     fields:
       - Immagine: image
       - Data
+
+  Manuale:
+    label: Manuale
+    fields:
+      - Immagine: image
+      - Sistema
+      - Lingua
+
+  # Folder index pages, the "(Folder name)" notes. They carry a hand-written infobox.
+  Indice:
+    label: Indice di cartella
+    fields:
+      - Immagine: image

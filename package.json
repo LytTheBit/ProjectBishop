@@ -14,7 +14,8 @@
     "fix-names": "node scripts/fix-mangled-names.mjs",
     "copy-images": "node scripts/copy-images.mjs",
     "sync:vault": "node scripts/sync-vault.mjs",
-    "pull:edits": "node scripts/pull-edits.mjs"
+    "pull:edits": "node scripts/pull-edits.mjs",
+    "tidy:vault": "node scripts/vault-tidy.mjs"
   },
   "engines": {
     "node": ">=20"
