@@ -8,7 +8,6 @@ tags:
   - Specie
   - Senziente
   - Risvegliato
-dg-note-icon: Specie Senziente
 Template: "[[Specie Senziente]]"
 Immagine: "![[Risvegliato.png]]"
 Stirpe: Quinta stirpe

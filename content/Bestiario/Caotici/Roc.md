@@ -6,7 +6,6 @@ tags:
   - Specie
   - Mostro
   - V2
-dg-note-icon: Mostro
 Template: "[[Voce bestiario]]"
 Nome: Roc
 Tipo di creatura: "[[(Caotici)]]"

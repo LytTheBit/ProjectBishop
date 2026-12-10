@@ -4,7 +4,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato:
@@ -14,7 +13,7 @@ Specie: "[[Moblin]]"
 Anno di nascita: 1210
 Affiliazioni:
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Gregory.png]]"
 Fede: "[[Dio del sole#Fedeli]]"
 ---

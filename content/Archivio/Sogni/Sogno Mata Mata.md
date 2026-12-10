@@ -2,11 +2,10 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Sogno
 Template: "[[Sogno]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Sessione: "[[Sessione 5 - Riassunto]]"
-Sognantore: "[[Mata Mata]]"
+Sognatore: "[[Mata Mata]]"
 Immagine: "![[Lettere Konstruct.png]]"
 ---
 

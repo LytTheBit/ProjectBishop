@@ -6,7 +6,6 @@ aliases:
   - Omeria
 tags:
   - V2
-dg-note-icon: Divinità
 Template: "[[Dio]]"
 Nome: Omeria
 Sesso: Femmina

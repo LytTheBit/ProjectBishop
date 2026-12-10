@@ -2,9 +2,8 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Sessione - trascrizione
 Template: "[[Sessione - trascrizione]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 18/10/2026
 Players:
   - "[[Lorenzo Camuso]]"

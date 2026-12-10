@@ -1,9 +1,9 @@
 ---
 dg-publish: true
-aliases: null
+aliases:
+  - Mesi
 tags: null
-dg-note-icon: Lore
-Template: "[[Lore]]"
+Template: "[[Indice]]"
 Immagine: "![[Stagioni su Harret.png]]"
 ---
 

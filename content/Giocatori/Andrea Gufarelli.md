@@ -4,7 +4,6 @@ aliases:
   - Andrea
 tags:
   - Player
-dg-note-icon: PersonaReale
 Template: "[[Persona Reale]]"
 Sesso: Maschio
 Nascita: ??/??/2002

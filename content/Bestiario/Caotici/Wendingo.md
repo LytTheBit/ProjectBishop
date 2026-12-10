@@ -6,7 +6,6 @@ tags:
   - Specie
   - Mostro
   - V2
-dg-note-icon: Mostro
 Template: "[[Voce bestiario]]"
 Nome: Wendingo
 Tipo di creatura: "[[(Caotici)]]"

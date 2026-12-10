@@ -2,7 +2,6 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Geografia
 Template: "[[Geografia]]"
 Tipo: Catena Montuosa
 Regione: "[[Continente X]]"

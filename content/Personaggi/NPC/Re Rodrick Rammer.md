@@ -6,7 +6,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: "639"
@@ -18,7 +17,7 @@ Affiliazioni:
   - "[[(TODO) Regno di Rumiria]]"
   - "[[Accademia di Wissen#Fondatori]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Re Rodrick Rammer.png]]"
 Fede: "[[Dio del sole#Fedeli]]"
 ---

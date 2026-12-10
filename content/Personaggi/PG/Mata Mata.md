@@ -5,7 +5,6 @@ aliases:
 tags:
   - PG
   - V2
-dg-note-icon: PG
 Template: "[[PG]]"
 Sesso: Maschio
 Stato: Vivo
@@ -22,7 +21,7 @@ Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
   - "[[Arcipelago Tangata]]"
 Campagna:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Matamata.png]]"
 Fede: "[[Dea del acqua#Fedeli]]"
 ---

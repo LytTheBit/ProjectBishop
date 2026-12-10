@@ -6,14 +6,13 @@ tags:
   - V2
   - Città
   - Nazione
-dg-note-icon: Nazione
 Template: "[[Nazione]]"
 Stato: Esiste
 Tipo: "[[Città Libere|Città Libera]]"
 Anno di fondazione: ???
 Affiliazioni:
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Concept Città Libera.png]]"
 Fede: "[[Dio del sole#Luoghi]]"
 SpecieTipiche:

@@ -4,7 +4,6 @@ aliases:
   - Cosmonido
   - Universo
 tags:
-dg-note-icon: CorpoCeleste
 Template: "[[Corpo Celeste]]"
 Immagine: "![[Cosmo.png]]"
 dg-content-classes: dg-cards

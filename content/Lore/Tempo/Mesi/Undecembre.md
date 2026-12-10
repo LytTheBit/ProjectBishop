@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["11° mese", "11° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 11
 Numero: 11

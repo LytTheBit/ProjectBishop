@@ -6,7 +6,6 @@ aliases:
 tags:
   - Oggetto
   - V2
-dg-note-icon: Oggetti
 Template: "[[Oggetti]]"
 Tipo di Oggetto: "[[Maschere di Chinam|Maschera di Chinam]]"
 Possessori:
@@ -14,7 +13,7 @@ Possessori:
 Unico: Si
 Rarità: Raro
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Maschera della tenacia.png]]"
 ---
 

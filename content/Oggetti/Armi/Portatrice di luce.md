@@ -6,7 +6,6 @@ tags:
   - Oggetto
   - V2
   - Cosmite
-dg-note-icon: Oggetti
 Template: "[[Oggetti]]"
 Tipo di Oggetto: "[[Spada]]"
 Possessori:
@@ -14,7 +13,7 @@ Possessori:
 Unico: Si
 Rarità: Leggendario
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Portatrice di luce.png]]"
 ---
 
@@ -45,3 +44,4 @@ Una volta per riposo lungo, puoi attivare questa maschera dopo che un attacco co
 Durante il suo scontro contro i [[Risvegliati Insorti]] [[D1-X0N]] è finito atterra. In quel momento [[Araldo Chinam|Chinam]] li è apparso davanti, offrendoli di aiutarlo. 
 Come bonus li ha regalato questa maschera.
 
+![[Portatrice di luce.png]]

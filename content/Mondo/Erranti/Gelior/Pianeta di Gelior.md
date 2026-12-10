@@ -5,7 +5,6 @@ aliases:
   - Luna del acqua
   - Piano del acqua
 tags:
-dg-note-icon: CorpoCeleste
 Template: "[[Corpo Celeste]]"
 Immagine: "![[Gelior.png]]"
 dg-content-classes: dg-cards

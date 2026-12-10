@@ -6,7 +6,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Femmina
 Stato: Vivo
@@ -17,7 +16,7 @@ Anno di nascita: 1201
 Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Sarah Strong.png]]"
 Fede: "[[Dio del sole#Fedeli]]"
 ---
@@ -40,7 +39,7 @@ Fede: "[[Dio del sole#Fedeli]]"
 
 Studentessa del quinto anno del [[Accademia di Wissen]], a capo del [[Accademia di Wissen#Consiglio Studentesco|Consiglio Studentesco]], e membro della famiglia di cavalieri [[Strong]], delle terre del sud.
 
-è stata rapita nel bel mezzo della campagna [[Tales of the Accademy]]
+è stata rapita nel bel mezzo della campagna [[(Tales of the Accademy)]]
 
 ## Legami
 Sua sorella (sorellastra) minore è [[Stephany Strong]] è anche essa una studentessa del [[Accademia di Wissen]], al primo anno.

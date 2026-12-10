@@ -2,9 +2,8 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Sessione - riassunto
 Template: "[[Sessione - riassunto]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 18/10/2026
 Players:
   - "[[Lorenzo Camuso]]"
@@ -16,6 +15,8 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "8"
 Immagine: "![[Icona Tales of the Academy.png]]"
+Fine in game: 08/03/1227
+Inizio in game: 28/02/1227
 ---
 Inizia lo scontro con i [[Risvegliati Insorti]] con una palla di fuoco di [[D1-X0N]]. 
 [[002 (Cavaliere)]] fa uscire [[G0-P1-T]] che ha rapito e sta tenendo come ostaggio [[Amity Drusilla Dumar|Amity]]. Dopo di che [[002 (Cavaliere)]] prova a spiegare le sue ragioni e a convincere [[D1-X0N]] ad unirsi a loro. Li spiega che vuole sacrificare gli studenti per allungare la vita agli altri [[Risvegliati]], che sennò morirebbero tra pochi anni.

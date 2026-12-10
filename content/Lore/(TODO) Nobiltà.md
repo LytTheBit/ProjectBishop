@@ -2,7 +2,6 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Lore
 Template: "[[Lore]]"
 Immagine: "![[Concept Città Libera.png]]"
 ---

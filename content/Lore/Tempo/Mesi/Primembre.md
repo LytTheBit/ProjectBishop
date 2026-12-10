@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["1° mese", "1° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 1
 Numero: 1

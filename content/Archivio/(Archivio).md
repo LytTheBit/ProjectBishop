@@ -1,10 +1,9 @@
 ---
 dg-publish: true
 aliases:
-  - Caotici
+  - Archivio
 tags:
-dg-note-icon: Lore
-Template: "[[Lore]]"
+Template: "[[Indice]]"
 Immagine: "![[Archivio.png]]"
 dg-content-classes: dg-cards
 ---
@@ -12,31 +11,17 @@ dg-content-classes: dg-cards
 > # Archivio
 > ![[Archivio.png]]
 > ## Dettagli
-> *Lettere e documenti apparsi nella campagna*
+> *Lettere e documenti apparsi nelle campagne*
 
+Sono qui conservati lettere, documenti e altri scritti trovati o scambiati nel corso delle campagne.
 
-Sono qui conservate lettere e altri documenti apparsi nel corso delle campagne.
-.
-.
-.
-.
-.
-.
-.
-.
-.
-.
-.
-
-
-## Lettere
-
+## Sezioni
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
-  file.link as "Caotici"
+  file.link as "Sezioni"
 FROM "Archivio"
-WHERE dg-publish = true AND Template = [[Lettere]]
+WHERE Template = [[Indice]] AND file.name != this.file.name AND dg-publish = true
 SORT file.name ASC
 ```
 
@@ -44,8 +29,8 @@ SORT file.name ASC
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
-  file.link as "Lettere"
+  file.link as "Documenti"
 FROM "Archivio"
-WHERE dg-publish = true AND Template = [[Documento]]
+WHERE Template = [[Documento]] AND dg-publish = true
 SORT file.name ASC
 ```

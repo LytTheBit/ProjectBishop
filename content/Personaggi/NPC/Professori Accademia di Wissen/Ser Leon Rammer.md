@@ -6,7 +6,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: Vivo
@@ -18,7 +17,7 @@ Affiliazioni:
   - "[[Accademia di Wissen#Professori]]"
   - "[[(TODO) Regno di Rumiria]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Leon Rammer.png]]"
 Fede: "[[Dio del sole#Fedeli]]"
 ---

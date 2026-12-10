@@ -8,7 +8,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC-Araldo
 Template: "[[NPC-Araldo]]"
 Sesso: ???
 Stato: Vivo
@@ -18,7 +17,7 @@ Specie: "[[Araldi|Araldo]]"
 Anno di nascita: -2000
 Affiliazioni:
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Araldo Chinam.png]]"
 Fede: "[[Dio dei morti#Araldi]]"
 Titolo: Signore dalle molte maschere

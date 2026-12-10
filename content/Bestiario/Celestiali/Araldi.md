@@ -6,7 +6,6 @@ tags:
   - Specie
   - V2
   - Celestiale
-dg-note-icon: Mostro
 Template: "[[Voce bestiario]]"
 Nome: Araldi
 Tipo di creatura: "[[(Celestiali)]]"

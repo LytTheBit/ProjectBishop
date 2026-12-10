@@ -6,7 +6,6 @@ aliases:
 tags:
   - Oggetto
   - V2
-dg-note-icon: Oggetti
 Template: "[[Oggetti]]"
 Tipo di Oggetto: Guanto
 Possessori:
@@ -15,7 +14,7 @@ Possessori:
 Unico: No
 Rarità: Non comune
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Chevalier's Gauntlet.png]]"
 ---
 

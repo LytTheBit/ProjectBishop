@@ -2,7 +2,6 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Posto
 Template: "[[Posto]]"
 Tipo: Istituzione
 Regione: "[[Vette Grigie]]"

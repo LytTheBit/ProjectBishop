@@ -5,7 +5,6 @@ aliases:
   - Lancelot
 tags:
   - Player
-dg-note-icon: PersonaReale
 Template: "[[Persona Reale]]"
 Sesso: Maschio
 Nascita: 04/05/2001

@@ -4,8 +4,7 @@ aliases:
 tags:
   - Campagna
   - Daggerheart
-dg-note-icon: Campagna
-Template: "[[0-Template/Off game/Campagna]]"
+Template: "[[Indice]]"
 Generi:
   - Fantasy
   - Slice of life

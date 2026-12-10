@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["3° mese", "3° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 3
 Numero: 3

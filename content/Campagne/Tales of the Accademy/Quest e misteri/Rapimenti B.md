@@ -2,9 +2,8 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Quest
 Template: "[[Quest]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Mandante: "[[Accademia di Wissen]]"
 Completata: false
 Immagine: "![[Icona Quest.png]]"

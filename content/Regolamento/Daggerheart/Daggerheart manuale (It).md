@@ -5,7 +5,6 @@ aliases:
 tags:
   - "#Daggerheart"
   - Italiano
-dg-note-icon: Manuale
 Template: "[[Manuale]]"
 ---
 [**DOWNLOAD: Daggerheart - Manuale Base.pdf**](https://1drv.ms/b/c/27bbecfab8705da6/IQBSrdXxSh-PT6ZuAbqk2b_6AaoFrN-hFQ_32L6XhUAWp8s?e=CaVRUd)

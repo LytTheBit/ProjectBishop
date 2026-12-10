@@ -6,7 +6,6 @@ tags:
   - Specie
   - V2
   - Celestiale
-dg-note-icon: Mostro
 Template: "[[Voce bestiario]]"
 Nome: Pegasi
 Tipo di creatura: "[[(Celestiali)]]"

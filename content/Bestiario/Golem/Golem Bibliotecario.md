@@ -6,7 +6,6 @@ tags:
   - Specie
   - V2
   - Golem
-dg-note-icon: Mostro
 Template: "[[Voce bestiario]]"
 Nome: Golem Bibliotecario
 Tipo di mostro: "[[(Golem)]]"

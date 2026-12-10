@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["4° mese", "4° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 4
 Numero: 4

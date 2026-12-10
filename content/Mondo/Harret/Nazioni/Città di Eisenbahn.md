@@ -6,7 +6,6 @@ tags:
   - V2
   - Città
   - Nazione
-dg-note-icon: Nazione
 Template: "[[Nazione]]"
 Stato: Esiste
 Tipo: "[[Città Libere|Città Libera]]"
@@ -14,7 +13,7 @@ Anno di fondazione: ???
 Affiliazioni:
   - "[[Gilda di Konstrukt]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Città di Eisenbahn.png]]"
 Fede: "[[Dio della conoscenza#Luoghi]]"
 SpecieTipiche:

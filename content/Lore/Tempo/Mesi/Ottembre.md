@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["8° mese", "8° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 8
 Numero: 8

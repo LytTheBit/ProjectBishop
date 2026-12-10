@@ -8,7 +8,6 @@ tags:
   - Specie
   - Senziente
   - Galapa
-dg-note-icon: Specie Senziente
 Template: "[[Specie Senziente]]"
 Immagine: "![[Moblin.png]]"
 Stirpe: Quarta stirpe

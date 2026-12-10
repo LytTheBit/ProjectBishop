@@ -8,7 +8,6 @@ tags:
   - NPC
   - Prete
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: Vivo
@@ -20,7 +19,7 @@ Affiliazioni:
   - "[[Accademia di Wissen#Professori]]"
   - "[[Dio della conoscenza#Fedeli]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Padre Lucas Mimer.png]]"
 Fede: "[[Dio della conoscenza#Clero]]"
 ---

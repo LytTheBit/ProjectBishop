@@ -2,9 +2,8 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Sessione - riassunto
 Template: "[[Sessione - riassunto]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 15/11/2026
 Players:
   - "[[Lorenzo Camuso]]"
@@ -17,7 +16,7 @@ PG:
 Sessione numero: "10"
 Immagine: "![[Icona Tales of the Academy.png]]"
 ---
-Siamo all'inizio del 4° [[Mesi|mese]].
+Siamo all'inizio del 4° [[(Mesi)|mese]].
 
 La sessione inizia con il party che organizza la riunione con gli altri studenti: [[Poooooooooooooo...|Poul]], [[Enkidu Dantalion Qamar|Enkidu]], [[Marcus Ion|Marcus]] e [[Stephany Strong|Stephany]].
 Spiegano che sanno dove potrebbero essere [[Sarah Strong|Sarah]] e [[Uta Napish|Uta]] e mostrano le cartine fatte da [[Mata Mata|Mata]] e [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]. Il piano: entrare di notte nelle caverne dal passaggio nascosto del giardino e seguire i percorsi scoperti nel diario fino alla sala del rituale. Hanno anche degli infiltrati tra i [[Moblin]].

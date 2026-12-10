@@ -7,7 +7,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato:
@@ -18,7 +17,7 @@ Anno di nascita: 1154
 Affiliazioni:
   - "[[Accademia di Wissen#Professori]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Gianpiero Arcangeli.png]]"
 Fede: "[[Dio della conoscenza#Fedeli]]"
 ---

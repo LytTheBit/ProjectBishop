@@ -5,7 +5,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Femmina
 Stato: Vivo
@@ -16,7 +15,7 @@ Anno di nascita: 1191
 Affiliazioni:
   - "[[Gilda di Konstrukt]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Alma Seele.png]]"
 Fede: "[[Dio della conoscenza#Fedeli]]"
 ---

@@ -3,9 +3,8 @@ dg-publish: true
 aliases:
   - Lettera
 tags:
-dg-note-icon: Lettere
 Template: "[[Lettere]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Sessione: "[[Sessione 1 - Riassunto]]"
 Mittente:
   - "[[Pinta Galapodi]]"

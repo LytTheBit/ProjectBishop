@@ -6,7 +6,6 @@ tags:
   - Specie
   - V2
   - Animale
-dg-note-icon: Animale
 Template: "[[Voce bestiario]]"
 Nome: Ragni a mille piedi
 Tipo di creatura: "[[(Animali)]]"

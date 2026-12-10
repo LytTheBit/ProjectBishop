@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["7° mese", "7° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 7
 Numero: 7

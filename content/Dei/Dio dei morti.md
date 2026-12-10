@@ -5,7 +5,6 @@ aliases:
   - Il senza nome
 tags:
   - V2
-dg-note-icon: Divinità
 Template: "[[Dio]]"
 Nome: -Senza nome-
 Sesso: ???

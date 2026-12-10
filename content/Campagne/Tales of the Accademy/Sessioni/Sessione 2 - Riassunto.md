@@ -2,9 +2,8 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Sessione - riassunto
 Template: "[[Sessione - riassunto]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 20/06/2026
 Players:
   - "[[Lorenzo Camuso]]"

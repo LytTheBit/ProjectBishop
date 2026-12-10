@@ -5,8 +5,7 @@ aliases:
   - Specie senzienti
   - Creature senzienti
 tags:
-dg-note-icon: Lore
-Template: "[[Lore]]"
+Template: "[[Indice]]"
 Immagine: "![[Concept Senzienti.png]]"
 dg-content-classes: dg-cards
 ---
@@ -14,29 +13,18 @@ dg-content-classes: dg-cards
 > # Specie Senzienti
 > ![[Concept Senzienti.png]]
 > ## Dettagli
-> *Le creazioni più perfette degli dei. Creature capaci di pensare e volere.*
+> *Le creazioni più perfette degli dei. Creature capaci di pensare e volere*
 
+Le specie senzienti sono le creature capaci di pensiero, linguaggio e volontà propria. Fondano città, regni e religioni, e sono le protagoniste della storia di [[Pianeta di Harret|Harret]].
 
-I celestiali sono creature divine, benedette dal potere di uno o più dei.
+Alcune sono state create direttamente dagli [[Religione e divinità|Dei]], altre sono nate dall'incontro tra specie diverse o, come i [[Risvegliati]], da qualcosa di completamente nuovo.
 
-Una creatura non nasce celestiale, ma viene elevata a tale tramite un rituale sacro.
-L'esempio più comune sono i [[Pegasi]], cavalli elevati al rango di celestiale da una divinità buona (come ad esempio il [[Dio del sole]]).
-
-In base alla divinità che benedice l'animale, può cambiare il celestiale che nascerà. 
-Il [[Dio del sole]] potrebbe benedire un cavallo e nascerebbe un [[Pegasi|pegaso]].
-Mentre magari la [[Dea del acqua]] che benedice un cavallo potrebbe generare un [[Kelpie]].
-
-Il processo per elevare una creatura a celestiale è molto complesso, e i riti variano da culto a culto.
-Non tutte le creature possono essere elevate a Celestiali, e non da tutti i sacerdoti. Ci sono requisiti molto specifici e formali da rispettare.
-
-Sotto molti punti di visti i [[(Celestiali)|Celestiali]] sono l'opposto del [[(Caotici)|Caotici]].
-
-
+## Elenco
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
-  file.link as "Celestiali"
+  file.link as "Specie"
 FROM "Bestiario/Specie Senzienti"
-WHERE dg-publish = true AND Template = [[Specie Senziente]]
+WHERE Template = [[Specie Senziente]] AND dg-publish = true
 SORT file.name ASC
 ```

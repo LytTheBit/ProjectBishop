@@ -5,7 +5,6 @@ aliases:
 tags:
   - Oggetto
   - V2
-dg-note-icon: Oggetti
 Template: "[[Oggetti]]"
 Tipo di Oggetto: Scrigno
 Possessori:
@@ -13,7 +12,7 @@ Possessori:
   - "[[Uta Napish]]"
 Unico: No
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Scrigno vuoto.png]]"
 Rarità: Comune
 ---
@@ -41,6 +40,6 @@ Questo scrigno magico appare vuoto. Quando pronunci una parola chiave o compi un
 
 ## Possessori e note utili
 #### Tales of the Accademy
-In [[Tales of the Accademy]] uno scriglio vuoto venne regalato al gruppo su consiglio di [[Uta Napish]] come ringraziamento per aver aiutato il suo gruppo durante il [[Esami accademia - 1°|primo esame]].
+In [[(Tales of the Accademy)]] uno scriglio vuoto venne regalato al gruppo su consiglio di [[Uta Napish]] come ringraziamento per aver aiutato il suo gruppo durante il [[Esami accademia - 1°|primo esame]].
 
 In seguito si è scoperto che anche [[Uta Napish]] ne possedeva uno, in cui nascondeva i frutti delle sue ricerche sulla famiglia [[Aurelian]].

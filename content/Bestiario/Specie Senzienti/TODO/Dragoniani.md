@@ -8,7 +8,6 @@ aliases:
 tags:
   - Specie
   - Senziente
-dg-note-icon: Specie Senziente
 Template: "[[Specie Senziente]]"
 Immagine: "![[Dragonidi.png]]"
 Stirpe: Terza stirpe

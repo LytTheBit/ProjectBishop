@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["5° mese", "5° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 5
 Numero: 5

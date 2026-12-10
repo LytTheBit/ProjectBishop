@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["9° mese", "9° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 9
 Numero: 9

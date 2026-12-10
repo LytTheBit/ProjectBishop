@@ -6,7 +6,6 @@ tags:
   - Specie
   - V2
   - Animale
-dg-note-icon: Animale
 Template: "[[Voce bestiario]]"
 Nome: Volpi multiple
 Tipo di creatura: "[[(Animali)]]"

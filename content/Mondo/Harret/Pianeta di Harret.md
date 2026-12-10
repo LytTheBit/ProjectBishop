@@ -4,7 +4,6 @@ aliases:
   - Harret
   - Terra
 tags:
-dg-note-icon: CorpoCeleste
 Template: "[[Corpo Celeste]]"
 Immagine: "![[Harret.png]]"
 dg-content-classes: 

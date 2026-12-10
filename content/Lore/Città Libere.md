@@ -6,7 +6,6 @@ aliases:
   - Città Indipendente
   - Città Libera
 tags:
-dg-note-icon: Info
 Template: "[[Info]]"
 Immagine: "![[Concept Città Libera.png]]"
 ---

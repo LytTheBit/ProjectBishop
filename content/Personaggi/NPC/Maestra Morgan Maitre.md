@@ -5,7 +5,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: "646"
@@ -17,7 +16,7 @@ Affiliazioni:
   - "[[Ordine dei maghi di torre storta]]"
   - "[[Accademia di Wissen#Fondatori]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Maestra Morgan Maitre.png]]"
 Fede:
   - "[[Dio della conoscenza#Fedeli]]"

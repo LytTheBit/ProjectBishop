@@ -5,7 +5,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: Morto
@@ -17,7 +16,7 @@ Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
   - "[[Gilda di Konstrukt]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Ruggie Kerma.png]]"
 Fede: "[[Dio della conoscenza#Fedeli]]"
 ---

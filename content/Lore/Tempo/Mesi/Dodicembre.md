@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["12° mese", "12° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 12
 Numero: 12

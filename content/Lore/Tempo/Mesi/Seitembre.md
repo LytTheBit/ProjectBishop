@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["6° mese", "6° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 6
 Numero: 6

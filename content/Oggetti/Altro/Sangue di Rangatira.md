@@ -5,7 +5,6 @@ aliases:
 tags:
   - Oggetto
   - V2
-dg-note-icon: Oggetti
 Template: "[[Oggetti]]"
 Tipo di Oggetto: Sangue
 Possessori:
@@ -13,7 +12,7 @@ Possessori:
 Rarità: ???
 Unico: Si
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Sangue di Rangatira2.png]]"
 ---
 

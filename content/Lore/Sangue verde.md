@@ -5,7 +5,6 @@ aliases:
   - Sangue di rettile
   - Sangue ferroso
 tags:
-dg-note-icon: Info
 Template: "[[Info]]"
 Immagine: "![[Sangue verde.png]]"
 ---

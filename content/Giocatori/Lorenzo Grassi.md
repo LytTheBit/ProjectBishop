@@ -5,7 +5,6 @@ aliases:
   - Grassi
 tags:
   - Player
-dg-note-icon: PersonaReale
 Template: "[[Persona Reale]]"
 Sesso: Maschio
 Nascita: 05/09/2002

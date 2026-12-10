@@ -5,7 +5,6 @@ aliases:
   - Dio della conoscenza
 tags:
   - V2
-dg-note-icon: Divinità
 Template: "[[Dio]]"
 Nome: Memor
 Sesso: Maschio

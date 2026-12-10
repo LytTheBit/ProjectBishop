@@ -6,7 +6,6 @@ aliases:
   - Muschio blu
   - Muschio magico
 tags:
-dg-note-icon: Info
 Template: "[[Info]]"
 Immagine: "![[Muschio magico.png]]"
 ---

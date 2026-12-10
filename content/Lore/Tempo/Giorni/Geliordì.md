@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["Geliodì"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Giorno]]"
 Ordine: 1
 Numero: 1

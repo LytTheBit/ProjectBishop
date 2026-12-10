@@ -7,7 +7,6 @@ tags:
   - Specie
   - V2
   - Golem
-dg-note-icon: Mostro
 Template: "[[Voce bestiario]]"
 Nome: Golem Camminatore
 Tipo di mostro: "[[(Golem)]]"

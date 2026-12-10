@@ -8,7 +8,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Assessuato
 Stato: "1227"
@@ -20,7 +19,7 @@ Affiliazioni:
   - "[[Gilda di Konstrukt]]"
   - "[[Risvegliati Insorti]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[072 Moschettiere.png]]"
 Fede: ???
 ---

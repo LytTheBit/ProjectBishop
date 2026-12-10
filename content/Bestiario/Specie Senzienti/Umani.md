@@ -8,7 +8,6 @@ tags:
   - Specie
   - Senziente
   - Umano
-dg-note-icon: Specie Senziente
 Template: "[[Specie Senziente]]"
 Immagine: "![[Umani.jpg]]"
 Stirpe: Quarta stirpe

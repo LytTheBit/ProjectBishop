@@ -2,8 +2,7 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Lore
-Template: "[[Lore]]"
+Template: "[[Indice]]"
 Immagine: "![[Stagioni su Harret.png]]"
 ---
 > [!question] In sviluppo

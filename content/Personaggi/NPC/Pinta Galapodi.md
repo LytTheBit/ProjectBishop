@@ -6,7 +6,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: Vivo
@@ -18,7 +17,7 @@ Affiliazioni:
   - "[[Scuola militare testuggine]]"
   - "[[Arcipelago Tangata]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Pinta Galapodi.png]]"
 Fede: "[[Dea del acqua#Fedeli]]"
 ---

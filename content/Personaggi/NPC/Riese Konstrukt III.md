@@ -7,7 +7,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: Vivo
@@ -18,7 +17,7 @@ Anno di nascita:
 Affiliazioni:
   - "[[Gilda di Konstrukt]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Persona Placeholder.png]]"
 ---
 > [!infobox|right]

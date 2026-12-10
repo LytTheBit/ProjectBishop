@@ -3,8 +3,7 @@ dg-publish: true
 aliases:
   - Celestiali
 tags:
-dg-note-icon: Lore
-Template: "[[Lore]]"
+Template: "[[Indice]]"
 Immagine: "![[Concept Celestiali.png]]"
 dg-content-classes: dg-cards
 ---

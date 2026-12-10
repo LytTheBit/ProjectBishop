@@ -3,9 +3,8 @@ dg-publish: true
 aliases:
   - Lettera
 tags:
-dg-note-icon: Documento
 Template: "[[Documento]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Sessione: "[[Sessione 1 - Riassunto]]"
 Fonte:
   - "[[Accademia di Wissen#Consiglio Studentesco]]"

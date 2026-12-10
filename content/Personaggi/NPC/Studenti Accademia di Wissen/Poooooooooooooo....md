@@ -6,7 +6,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: Vivo
@@ -17,7 +16,7 @@ Anno di nascita: 1206
 Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Poul.png]]"
 Fede: "[[Dea della luna#Fedeli]]"
 ---

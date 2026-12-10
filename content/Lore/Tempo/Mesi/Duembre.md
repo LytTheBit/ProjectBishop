@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["2° mese", "2° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 2
 Numero: 2

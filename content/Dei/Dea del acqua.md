@@ -4,7 +4,6 @@ aliases:
   - Kaitani
 tags:
   - V2
-dg-note-icon: Divinità
 Template: "[[Dio]]"
 Nome: Kaitani
 Sesso: Femmina

@@ -6,7 +6,6 @@ aliases:
   - Dei
 tags:
   - "#Lore"
-dg-note-icon: Info
 Template: "[[Info]]"
 Argomento: Divinità su Harret
 dg-content-classes: dg-cards

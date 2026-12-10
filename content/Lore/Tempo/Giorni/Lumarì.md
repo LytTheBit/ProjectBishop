@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: null
 tags: null
-dg-note-icon: Lore
 Template: "[[Giorno]]"
 Ordine: 3
 Numero: 3

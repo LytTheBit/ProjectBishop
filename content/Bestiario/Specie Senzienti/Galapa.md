@@ -6,7 +6,6 @@ tags:
   - Specie
   - Senziente
   - Galapa
-dg-note-icon: Specie Senziente
 Template: "[[Specie Senziente]]"
 Immagine: "![[Galapa.png]]"
 Stirpe: Terza stirpe

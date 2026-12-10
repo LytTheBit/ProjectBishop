@@ -6,13 +6,12 @@ aliases:
   - Re degli dei
 tags:
   - V2
-dg-note-icon: Divinità
 Template: "[[Dio]]"
 Nome: Aurelius
 Sesso: Maschio
 Numero: 6
 Stagione: "[[Stagione Radiosa]]"
-Mese: "[[Mesi#6° Mese|6° Mese]]"
+Mese: "[[(Mesi)#6° Mese|6° Mese]]"
 Costellazione: "[[Sole del mattino]]"
 Dominio:
   - Sole
@@ -56,7 +55,7 @@ Nei miti, si racconta di come [[Dio del sole|Aurelius]] durante il caos primordi
 Si racconta di come, una volta finita la guerra. Quando gli altri dei si dedicavano alla creazione dei pianeti e delle prime specie. [[Dio del sole|Aurelius]] prese una ciocca della sua chioma, e da quella forgiò il sole. Lo fece poi ruotare attorno ad [[Pianeta di Harret]] con i suoi poteri per scandire l'alternarsi del giorno e della notte.
 
 ## Costellazione
-Il [[Sole del mattino]] è la costellazione legata a [[Dio del sole|Aurelius]], il Dio del Sole. Appare in cielo per circa cinque mesi da circa il [[Mesi#4° Mese|4° Mese]] al [[Mesi#8° Mese|8° Mese]] del anno, ma è durante il [[Mesi#6° Mese|6° Mese]] che risplende di tutta la sua luce.
+Il [[Sole del mattino]] è la costellazione legata a [[Dio del sole|Aurelius]], il Dio del Sole. Appare in cielo per circa cinque mesi da circa il [[(Mesi)#4° Mese|4° Mese]] al [[(Mesi)#8° Mese|8° Mese]] del anno, ma è durante il [[(Mesi)#6° Mese|6° Mese]] che risplende di tutta la sua luce.
 
 #### Credenze
 Si dice che chi sia nato sotto questa costellazione destinato ad essere un leader. A guidare la folla e le genti.

@@ -6,7 +6,6 @@ aliases:
   - Nova
 tags:
   - Player
-dg-note-icon: PersonaReale
 Template: "[[Persona Reale]]"
 Sesso: Femmina
 Nascita: 28/12/2002

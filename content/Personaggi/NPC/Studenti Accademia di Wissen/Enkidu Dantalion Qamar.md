@@ -5,7 +5,6 @@ aliases:
 tags:
   - NPC
   - V2
-dg-note-icon: NPC
 Template: "[[NPC]]"
 Sesso: Maschio
 Stato: Vivo
@@ -17,7 +16,7 @@ Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
   - "[[(TODO) Regno di Uruck]]"
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Enkidu Qamar 1.png]]"
 Fede: "[[Dea della luna#Fedeli]]"
 ---

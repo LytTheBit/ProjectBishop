@@ -6,7 +6,6 @@ aliases:
 tags:
   - PG
   - V2
-dg-note-icon: PG
 Template: "[[PG]]"
 Sesso: Maschio
 Stato: Vivo
@@ -24,7 +23,7 @@ Carnagione: Chiara
 Cibo preferito:
 Giocatore: "[[Nodar Varazashvili]]"
 Campagna:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Lugalin Gilgamesh d’Aurelian.png]]"
 ---
 > [!infobox|right]

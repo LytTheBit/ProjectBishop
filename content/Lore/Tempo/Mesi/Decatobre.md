@@ -2,7 +2,6 @@
 dg-publish: true
 aliases: ["10° mese", "10° Mese"]
 tags: null
-dg-note-icon: Lore
 Template: "[[Mese]]"
 Ordine: 10
 Numero: 10

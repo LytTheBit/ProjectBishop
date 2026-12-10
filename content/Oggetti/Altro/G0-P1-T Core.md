@@ -5,7 +5,6 @@ aliases:
 tags:
   - Oggetto
   - V2
-dg-note-icon: Oggetti
 Template: "[[Oggetti]]"
 Tipo di Oggetto: Gemma
 Possessori:
@@ -13,7 +12,7 @@ Possessori:
 Rarità: Non comune
 Unico: Si
 Campagne:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[G0-P1-T Core.png]]"
 ---
 

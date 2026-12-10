@@ -10,7 +10,6 @@ tags:
   - Specie
   - Senziente
   - Galapa
-dg-note-icon: Specie Senziente
 Template: "[[Specie Senziente]]"
 Immagine: "![[Chorchi.png]]"
 Stirpe: Quarta stirpe

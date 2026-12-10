@@ -5,7 +5,6 @@ aliases:
 tags:
   - PG
   - V2
-dg-note-icon: PG
 Template: "[[PG]]"
 Sesso: Assessuato
 Stato: Vivo
@@ -23,7 +22,7 @@ Carnagione: Legno, metallo e pietra
 Cibo preferito:
 Giocatore: "[[Lorenzo Grassi]]"
 Campagna:
-  - "[[Tales of the Accademy]]"
+  - "[[(Tales of the Accademy)]]"
 Immagine: "![[Persona Placeholder.png]]"
 ---
 > [!infobox|right]

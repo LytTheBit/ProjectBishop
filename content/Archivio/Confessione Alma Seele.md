@@ -2,9 +2,8 @@
 dg-publish: true
 aliases:
 tags:
-dg-note-icon: Documento
 Template: "[[Documento]]"
-Campagna: "[[Tales of the Accademy]]"
+Campagna: "[[(Tales of the Accademy)]]"
 Sessione: "[[Sessione 7 - Riassunto]]"
 Fonte:
   - "[[Alma Seele]]"

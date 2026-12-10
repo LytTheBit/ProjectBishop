@@ -4,7 +4,6 @@ aliases:
   - Camiu
 tags:
   - Player
-dg-note-icon: PersonaReale
 Template: "[[Persona Reale]]"
 Sesso: Maschio
 Nascita: 11/05/2001

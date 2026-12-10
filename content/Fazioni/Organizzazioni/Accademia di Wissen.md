@@ -29,7 +29,7 @@ Immagine: "![[Bandiera Accademia di Wissen.png]]"
 
 L'Accademia di Wissen è una prestigiosa università per eroi. Ha sede nel omonimo [[Castel Wissen]], in zona neutrale sulla catena montuosa delle [[Vette Grigie]]. Fu fondata seicento anni fa da tre valorosi eroi dopo aver sconfitto un antico drago, e oggi conta sei percorsi di studi.
 
-E' l'ambientazione principale della campagna [[Tales of the Accademy]]
+E' l'ambientazione principale della campagna [[(Tales of the Accademy)]]
 
 ## Storia
 L'accademia fu fondata seicento anni fa da tre valorosi eroi che, dopo aver salvato il mondo da un antico drago che minacciava il continente, decisero di erigere una scuola sul monte stesso in cui sconfissero la bestia, affinché le generazioni future potessero imparare dalle

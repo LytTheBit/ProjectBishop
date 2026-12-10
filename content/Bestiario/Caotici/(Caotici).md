@@ -3,8 +3,7 @@ dg-publish: true
 aliases:
   - Caotici
 tags:
-dg-note-icon: Lore
-Template: "[[Lore]]"
+Template: "[[Indice]]"
 Immagine: "![[Concept Caotici.png]]"
 dg-content-classes: dg-cards
 ---
