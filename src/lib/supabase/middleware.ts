@@ -17,6 +17,8 @@ export async function updateSession(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getUser();
+  // Refreshes an expired session and verifies the token. With asymmetric JWT signing keys this is
+  // done locally, without a trip to the Auth server on every request.
+  await supabase.auth.getClaims();
   return response;
 }

@@ -12,6 +12,7 @@ import { remarkCallouts } from "./callouts";
 import { remarkStrayBackslash } from "./strayBackslash";
 import { rehypeImageOptions } from "./imageOptions";
 import { preprocess } from "./preprocess";
+import { typeOf } from "@/lib/properties/schema";
 import { buildMapConfig } from "@/lib/maps/build";
 import type { MapConfig } from "@/lib/maps/types";
 import { UPLOAD_BUCKET } from "@/lib/uploads";
@@ -66,6 +67,35 @@ function rehypeFinish() {
 // Raw HTML in notes is never parsed (remark-rehype drops it); the schema below only
 // widens what our own plugins emit (`aside` for infoboxes, `className` for styling).
 // Players cannot inject attributes or tags through markdown.
+/**
+ * Wraps every top-level "## heading" and what follows it (up to the next "##") in
+ * <section class="fold"><h2 class="fold-head">…</h2><div class="fold-body">…</div></section>,
+ * so the browser can fold sections like Wikipedia on phones (components/SectionFolds.tsx).
+ * Text before the first "##" (intro, infobox) is left as it is. Runs after sanitizing.
+ * The home page, folder indexes (type Indice) and pages with the css class "no-fold" are not folded.
+ */
+function rehypeSections(opts: { enabled: boolean }) {
+  return (tree: Root) => {
+    if (!opts.enabled) return;
+    const isH2 = (n: Root["children"][number]): n is Element => n.type === "element" && n.tagName === "h2";
+    if (!tree.children.some(isH2)) return;
+    const out: Root["children"] = [];
+    let body: ElementContent[] | null = null;
+    for (const node of tree.children) {
+      if (isH2(node)) {
+        body = [];
+        node.properties = { ...node.properties, className: [...((node.properties?.className as string[]) ?? []), "fold-head"] };
+        out.push(el("section", { className: ["fold"] }, [node, el("div", { className: ["fold-body"] }, body)]));
+      } else if (body) {
+        body.push(node as ElementContent);
+      } else {
+        out.push(node);
+      }
+    }
+    tree.children = out;
+  };
+}
+
 const withoutClassRules = (rules: unknown[] = []) =>
   rules.filter((r) => !(Array.isArray(r) && r[0] === "className"));
 
@@ -217,6 +247,7 @@ async function run(note: Note, vault: Vault, preview: boolean): Promise<RenderRe
     .use(rehypeFinish)
     .use(rehypeImageOptions)
     .use(rehypeEmbeds, { note, vault, preview })
+    .use(rehypeSections, { enabled: !note.isHome && !note.contentClasses.includes("no-fold") && typeOf(note.frontmatter)?.name !== "Indice" })
     .use(rehypeStringify)
     .process(preprocess(note, vault));
   return {
@@ -226,8 +257,22 @@ async function run(note: Note, vault: Vault, preview: boolean): Promise<RenderRe
   };
 }
 
+// Rendered pages, kept as long as the vault they were rendered with (see getVault): the same
+// page asked again for the same role and the same approved edits is not rendered twice.
+const rendered = new WeakMap<Vault, Map<string, Promise<RenderResult>>>();
+
 /** Page rendering: HTML plus the interactive maps found in it. */
-export const renderNoteFull = (note: Note, vault: Vault) => run(note, vault, false);
+export function renderNoteFull(note: Note, vault: Vault): Promise<RenderResult> {
+  let pages = rendered.get(vault);
+  if (!pages) rendered.set(vault, (pages = new Map()));
+  let result = pages.get(note.path);
+  if (!result) {
+    result = run(note, vault, false);
+    result.catch(() => pages!.delete(note.path)); // a failed render is retried next time
+    pages.set(note.path, result);
+  }
+  return result;
+}
 
 /** Editor preview: HTML only (maps and the Cosmo are replaced by a short notice). */
 export async function renderNote(note: Note, vault: Vault): Promise<string> {

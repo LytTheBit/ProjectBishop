@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import AutoInfobox from "@/components/AutoInfobox";
@@ -42,7 +43,8 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
     notFound();
   }
 
-  const { html, maps, pdfs } = await renderNoteFull(note, vault);
+  // Rendering and the edit-permission check run side by side.
+  const [{ html, maps, pdfs }, editMode] = await Promise.all([renderNoteFull(note, vault), getEditMode(viewer, note)]);
   return (
     <NoteShell
       viewer={viewer}
@@ -53,10 +55,13 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
       pdfs={pdfs}
       toc={extractToc(note.body)}
       backlinks={vault.backlinks.get(note.path) ?? []}
-      editMode={await getEditMode(viewer, note)}
+      editMode={editMode}
       infobox={<AutoInfobox note={note} vault={vault} />}
     >
-      <CommentsSection viewer={viewer} note={note} />
+      {/* Comments arrive a moment later: the page is shown without waiting for them. */}
+      <Suspense fallback={<p className="comments-loading">Carico i commenti…</p>}>
+        <CommentsSection viewer={viewer} note={note} />
+      </Suspense>
     </NoteShell>
   );
 }

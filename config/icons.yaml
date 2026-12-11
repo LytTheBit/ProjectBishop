@@ -1,0 +1,66 @@
+# Icons of the site, from Tabler Icons: https://tabler.io/icons
+# Write the icon's name as shown on that site (e.g. "planet", "sword", "building-castle").
+# After changing this file restart `npm run dev`: the icons are collected by scripts/build-icons.mjs.
+#
+# Page icons come from the page type (`icon:` in config/note-types.yaml).
+# Folder icons are listed here, by the folder's path in the vault.
+
+# Where icons are shown
+show:
+  sidebarFolders: true   # next to every folder in the left menu
+  sidebarPages: false    # next to every page in the left menu (icon of its type)
+  pageTitle: true        # next to the title of the page (icon of its type, or of its folder)
+
+# Used for folders that are not listed below
+defaultFolder: folder
+
+folders:
+  Archivio: archive
+  Archivio/Lettere: mail
+  Archivio/Sogni: moon-stars
+
+  Bestiario: paw
+  Bestiario/Animali: butterfly
+  Bestiario/Caotici: tornado
+  Bestiario/Celestiali: feather
+  Bestiario/Golem: robot
+  Bestiario/Piante: plant-2
+  Bestiario/Specie Senzienti: users-group
+
+  Campagne: book-2
+  Campagne/Tales of the Accademy: school
+  Campagne/Tales of the Accademy/Quest e misteri: flag-3
+  Campagne/Tales of the Accademy/Sessioni: notebook
+
+  Dei: star
+  Eventi: calendar-event
+
+  Fazioni: flag
+  Fazioni/Famiglie: crown
+  Fazioni/Organizzazioni: shield
+
+  Giocatori: dice-5
+
+  Lore: book
+  Lore/Cibi: tools-kitchen-2
+  Lore/Tempo: hourglass
+  Lore/Tempo/Giorni: calendar-week
+  Lore/Tempo/Mesi: calendar-month
+
+  Mondo: world
+  Mondo/Erranti: planet
+  Mondo/Harret: map-2
+  Mondo/Harret/Geografia: mountain
+  Mondo/Harret/Luoghi: map-pin
+  Mondo/Harret/Nazioni: building-castle
+
+  Oggetti: diamond
+  Oggetti/Altro: box
+  Oggetti/Armature: shield
+  Oggetti/Armi: sword
+
+  Personaggi: users
+  Personaggi/NPC: user
+  Personaggi/PG: user-star
+
+  Regolamento: books

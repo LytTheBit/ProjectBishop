@@ -7,11 +7,14 @@
 #   gdate = date of the in-game calendar (13/11/1227), gday = day of the year without the year (13/11)
 #   readonly   -> only the master can change it from the web
 #   masterOnly -> never sent to players or guests (secrets); only the master sees and edits it
-# `extends: Other` inherits the fields of another type.
+# `extends: Other` inherits the fields of another type (and its icon, if it has none).
+# `icon` is a Tabler icon name (https://tabler.io/icons), shown next to the page title.
+# Folder icons and where icons appear are set in config/icons.yaml.
 # Date values may be written 2026-11-15 (recommended, Obsidian's "Date" type) or 15/11/2026.
 types:
   PG:
     label: Personaggio giocante
+    icon: user-star
     fields:
       - Immagine: image
       - Nome
@@ -31,6 +34,7 @@ types:
 
   NPC:
     label: Personaggio non giocante
+    icon: user
     fields:
       - Immagine: image
       - Nome
@@ -45,6 +49,7 @@ types:
 
   NPC-Araldo:
     label: Araldo
+    icon: feather
     extends: NPC
     fields:
       - Titolo
@@ -52,6 +57,7 @@ types:
 
   Persona Reale:
     label: Persona reale
+    icon: dice-5
     fields:
       - Immagine: image
       - Sesso
@@ -59,6 +65,7 @@ types:
 
   Campagna:
     label: Campagna
+    icon: book-2
     fields:
       - Immagine: image
       - Sistema
@@ -70,6 +77,7 @@ types:
 
   Sessione - riassunto:
     label: Sessione (riassunto)
+    icon: notebook
     fields:
       - Immagine: image
       - Campagna: link
@@ -82,10 +90,12 @@ types:
 
   Sessione - trascrizione:
     label: Sessione (trascrizione)
+    icon: file-text
     extends: Sessione - riassunto
 
   Evento:
     label: Evento o festa
+    icon: calendar-event
     # Everything that appears in the calendar. In-game dates (year optional for yearly events):
     #   - "Data di inizio" and, if it lasts more days, "Data di fine"
     #   - "Ricorrente" ticked: it repeats every year (a feast); the year is ignored
@@ -103,6 +113,7 @@ types:
 
   Mese:
     label: Mese
+    icon: calendar-month
     fields:
       - Immagine: image
       - Numero: number
@@ -112,6 +123,7 @@ types:
 
   Giorno:
     label: Giorno della seimana
+    icon: calendar-week
     fields:
       - Immagine: image
       - Numero: number
@@ -120,6 +132,7 @@ types:
 
   Quest:
     label: Quest
+    icon: flag-3
     fields:
       - Immagine: image
       - Campagna: link
@@ -128,6 +141,7 @@ types:
 
   Lettere:
     label: Lettera
+    icon: mail
     fields:
       - Immagine: image
       - Campagna: link
@@ -137,6 +151,7 @@ types:
 
   Sogno:
     label: Sogno
+    icon: moon-stars
     fields:
       - Immagine: image
       - Campagna: link
@@ -145,6 +160,7 @@ types:
 
   Documento:
     label: Documento
+    icon: file-description
     fields:
       - Immagine: image
       - Campagna: link
@@ -153,6 +169,7 @@ types:
 
   Dio:
     label: Divinità
+    icon: star
     fields:
       - Immagine: image
       - Nome
@@ -166,6 +183,7 @@ types:
 
   Voce bestiario:
     label: Creatura
+    icon: paw
     fields:
       - Immagine: image
       - Nome
@@ -179,6 +197,7 @@ types:
 
   Specie Senziente:
     label: Specie senziente
+    icon: users-group
     fields:
       - Immagine: image
       - Stirpe
@@ -188,6 +207,7 @@ types:
 
   Oggetti:
     label: Oggetto
+    icon: diamond
     fields:
       - Immagine: image
       - Tipo di Oggetto
@@ -198,6 +218,7 @@ types:
 
   Famiglia:
     label: Famiglia
+    icon: crown
     fields:
       - Immagine: image
       - Capo: link
@@ -209,6 +230,7 @@ types:
 
   Organizzazione:
     label: Organizzazione
+    icon: shield
     fields:
       - Immagine: image
       - Tipo di Organizzazione
@@ -219,6 +241,7 @@ types:
 
   Religione:
     label: Religione o culto
+    icon: building-church
     fields:
       - Immagine: image
       - Capo: link
@@ -230,6 +253,7 @@ types:
 
   Nazione:
     label: Nazione
+    icon: building-castle
     fields:
       - Immagine: image
       - Stato
@@ -243,6 +267,7 @@ types:
 
   Posto:
     label: Luogo
+    icon: map-pin
     fields:
       - Immagine: image
       - Tipo
@@ -252,6 +277,7 @@ types:
 
   Geografia:
     label: Geografia
+    icon: mountain
     fields:
       - Immagine: image
       - Tipo
@@ -259,6 +285,7 @@ types:
 
   Corpo Celeste:
     label: Corpo celeste
+    icon: planet
     fields:
       - Immagine: image
       - Tipo
@@ -267,18 +294,21 @@ types:
 
   Info:
     label: Informazione
+    icon: info-circle
     fields:
       - Immagine: image
       - Argomento
 
   Lore:
     label: Lore
+    icon: book
     fields:
       - Immagine: image
       - Data
 
   Manuale:
     label: Manuale
+    icon: books
     fields:
       - Immagine: image
       - Sistema
@@ -287,5 +317,6 @@ types:
   # Folder index pages, the "(Folder name)" notes. They carry a hand-written infobox.
   Indice:
     label: Indice di cartella
+    icon: folder
     fields:
       - Immagine: image

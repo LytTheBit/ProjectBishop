@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { createHash } from "node:crypto";
 import GithubSlugger from "github-slugger";
 import { canSee, type Role } from "@/lib/auth/roles";
 import { loadOverrides, type Override } from "@/lib/data/overrides";
@@ -239,19 +240,30 @@ function loadBase() {
   return base;
 }
 
+// Built vaults, by role + fingerprint of the approved edits: while nothing changes, the next
+// request reuses the same vault (and the pages already rendered with it) instead of rebuilding.
+const built = new Map<string, Vault>();
+const MAX_BUILT = 12;
+
 /**
  * The vault as one role sees it: files + approved web edits, then filtered by visibility so
  * tree, search, backlinks and link resolution never reveal hidden pages.
- * Built once per request (approved edits live in the database and can change at any time).
+ * Rebuilt only when the approved edits change (they live in the database).
  */
 export const getVault = cache(async (role: Role): Promise<Vault> => {
   const [files, overrides] = await Promise.all([loadBase(), loadOverrides()]);
+  const key = role + ":" + createHash("sha1").update(JSON.stringify(overrides)).digest("hex");
+  const hit = built.get(key);
+  if (hit) return hit;
   const merged = applyOverrides(files.notes, overrides);
-  return buildVault(
+  const vault = buildVault(
     merged.filter((n) => canSee(role, n.visibility)).map((n) => redactNote(n, role)),
     files.images,
     role,
   );
+  if (built.size >= MAX_BUILT) built.delete(built.keys().next().value as string);
+  built.set(key, vault);
+  return vault;
 });
 
 /** Every note regardless of visibility: only for server-side checks, never for display. */

@@ -2,10 +2,13 @@ import Link from "next/link";
 import SearchBox from "./SearchBox";
 import AccountBadge from "./AccountBadge";
 import ThemeToggle from "./ThemeToggle";
+import Icon from "./Icon";
+import { folderIcon, getIconsConfig, pageIcon } from "@/lib/icons";
 import type { Viewer } from "@/lib/auth/roles";
 import type { TreeNode } from "@/lib/content/types";
 
 function TreeView({ node, current, place }: { node: TreeNode; current: string; place: string }) {
+  const { show } = getIconsConfig();
   if (node.note) {
     const active = node.note.path === current;
     return (
@@ -15,6 +18,7 @@ function TreeView({ node, current, place }: { node: TreeNode; current: string; p
           className={active ? "tree-leaf is-current" : "tree-leaf"}
           aria-current={active ? "page" : undefined}
         >
+          {show.sidebarPages && <Icon name={pageIcon(node.note)} className="icon tree-icon" />}
           {node.name}
         </Link>
       </li>
@@ -27,6 +31,7 @@ function TreeView({ node, current, place }: { node: TreeNode; current: string; p
     <li>
       <details open={open}>
         <summary>
+          {show.sidebarFolders && <Icon name={folderIcon(node.path)} className="icon tree-icon" />}
           {index ? (
             <Link href={index.url} className={index.path === current ? "tree-folder-link is-current" : "tree-folder-link"}>
               {node.name}

@@ -1,9 +1,9 @@
 "use server";
 
 import { notFound } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { ASSIGNABLE_ROLES } from "@/lib/auth/roles";
-import { getViewer } from "@/lib/auth/viewer";
+import { getViewer, PROFILES_TAG } from "@/lib/auth/viewer";
 import { createClient } from "@/lib/supabase/server";
 
 export async function setRole(formData: FormData) {
@@ -18,5 +18,6 @@ export async function setRole(formData: FormData) {
   // Row-level security enforces "masters only" again at the database.
   const supabase = await createClient();
   await supabase.from("profiles").update({ role }).eq("id", id);
+  revalidateTag(PROFILES_TAG); // the new role applies from the user's next page
   revalidatePath("/admin/users");
 }

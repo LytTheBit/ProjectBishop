@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { getViewer } from "@/lib/auth/viewer";
 import type { Visibility } from "@/lib/content/types";
@@ -12,6 +13,7 @@ import { diffProps, readProps } from "@/lib/properties/form";
 import { getNoteTypes, normKey, typeOf } from "@/lib/properties/schema";
 import { canUseDatabase, canWrite, getEditMode } from "@/lib/data/permissions";
 import { renderNote } from "@/lib/markdown/render";
+import { OVERRIDES_TAG } from "@/lib/data/overrides";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient, isAdminConfigured } from "@/lib/supabase/admin";
 import { restoreDmBlocks, splitDmBlocks } from "@/lib/content/dmBlocks";
@@ -133,6 +135,8 @@ export async function saveNote(_prev: ActionState, formData: FormData): Promise<
     if (baseError) console.error("[saveNote] could not store the base text:", baseError.message);
   }
 
+  // A direct edit is live now: drop the cached list of approved edits so every page sees it.
+  if (mode === "direct") revalidateTag(OVERRIDES_TAG);
   redirect(mode === "direct" ? (note.isHome ? "/" : "/" + newSlug) : "/proposte?inviata=1");
 }
 
@@ -187,6 +191,7 @@ export async function createPage(_prev: ActionState, formData: FormData): Promis
   });
   if (error) return { error: "Salvataggio non riuscito. Riprova." };
 
+  if (direct) revalidateTag(OVERRIDES_TAG);
   redirect(direct ? "/" + slug : "/proposte?inviata=1");
 }
 

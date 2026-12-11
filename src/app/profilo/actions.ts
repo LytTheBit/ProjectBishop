@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { getViewer } from "@/lib/auth/viewer";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { getViewer, PROFILES_TAG } from "@/lib/auth/viewer";
 import { createClient } from "@/lib/supabase/server";
 
 type Result = { error?: string };
@@ -18,6 +18,7 @@ export async function saveAvatar(path: string): Promise<Result> {
   if (error) return { error: "Non sono riuscito a salvare l'avatar." };
   if (old && old !== path) await supabase.storage.from("avatars").remove([old]);
 
+  revalidateTag(PROFILES_TAG);
   revalidatePath("/", "layout");
   return {};
 }
@@ -31,6 +32,7 @@ export async function removeAvatar(): Promise<Result> {
   if (error) return { error: "Non sono riuscito a rimuovere l'avatar." };
   if (viewer.user.avatarPath) await supabase.storage.from("avatars").remove([viewer.user.avatarPath]);
 
+  revalidateTag(PROFILES_TAG);
   revalidatePath("/", "layout");
   return {};
 }
@@ -43,5 +45,6 @@ export async function updateDisplayName(formData: FormData) {
 
   const supabase = await createClient();
   await supabase.from("profiles").update({ display_name: name }).eq("id", viewer.user.id);
+  revalidateTag(PROFILES_TAG);
   revalidatePath("/", "layout");
 }

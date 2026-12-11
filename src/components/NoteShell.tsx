@@ -1,6 +1,9 @@
 import Link from "next/link";
 import ArticleEmbeds from "./embeds/ArticleEmbeds";
 import Sidebar from "./Sidebar";
+import Icon from "./Icon";
+import SectionFolds from "./SectionFolds";
+import { getIconsConfig, pageIcon } from "@/lib/icons";
 import type { MapConfig } from "@/lib/maps/types";
 import type { PdfConfig } from "@/lib/uploads";
 import type { Viewer } from "@/lib/auth/roles";
@@ -31,6 +34,9 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
   const hasRail = !wide && (toc.length > 0 || backlinks.length > 0);
   // Navigation far left, article centred, "in this page" far right.
   const shellClass = wide ? "shell shell-wide" : hasRail ? "shell" : "shell shell-norail";
+  // A folder index "(Mesi)" is shown as "Mesi".
+  const title = note ? note.title.replace(/^\(([^()]+)\)$/, "$1") : "";
+  const titleIcon = note && getIconsConfig().show.pageTitle ? pageIcon(note) : null;
 
   return (
     <div className={shellClass}>
@@ -45,7 +51,12 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
           </div>
         )}
         {note && !note.isHome && <p className="crumbs">{(note.location ?? note.path).split("/").slice(0, -1).join(" › ")}</p>}
-        {note && !note.isHome && <h1 className="page-title">{note.title}</h1>}
+        {note && !note.isHome && (
+          <h1 className="page-title">
+            <Icon name={titleIcon} className="icon title-icon" />
+            {title}
+          </h1>
+        )}
         {note && html !== undefined && (
           <div className="note-body">
             {infobox}
@@ -54,6 +65,7 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
               dangerouslySetInnerHTML={{ __html: html }}
             />
             {(maps.length > 0 || pdfs.length > 0) && <ArticleEmbeds key={note.path} maps={maps} pdfs={pdfs} />}
+            <SectionFolds key={`folds-${note.path}`} />
           </div>
         )}
         {children}

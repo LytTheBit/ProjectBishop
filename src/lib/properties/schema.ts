@@ -15,6 +15,8 @@ export interface FieldDef {
 export interface NoteType {
   name: string;
   label: string;
+  /** Tabler icon name (see config/icons.yaml), or null. */
+  icon: string | null;
   fields: FieldDef[];
 }
 
@@ -57,7 +59,7 @@ export function getNoteTypes(): Map<string, NoteType> {
   try {
     const file = path.join(process.cwd(), "config", "note-types.yaml");
     const doc = (yaml.load(fs.readFileSync(file, "utf8")) ?? {}) as {
-      types?: Record<string, { label?: string; extends?: string; fields?: unknown[] }>;
+      types?: Record<string, { label?: string; icon?: string; extends?: string; fields?: unknown[] }>;
     };
     const raw = doc.types ?? {};
     const resolve = (name: string, seen: string[] = []): FieldDef[] => {
@@ -70,7 +72,8 @@ export function getNoteTypes(): Map<string, NoteType> {
       return [...byKey.values()];
     };
     for (const [name, t] of Object.entries(raw)) {
-      out.set(normKey(name), { name, label: t.label ?? name, fields: resolve(name) });
+      const icon = typeof t.icon === "string" && t.icon.trim() ? t.icon.trim() : t.extends ? raw[t.extends]?.icon ?? null : null;
+      out.set(normKey(name), { name, label: t.label ?? name, icon: icon ?? null, fields: resolve(name) });
     }
   } catch (err) {
     console.error("[note-types] could not read config/note-types.yaml:", err);

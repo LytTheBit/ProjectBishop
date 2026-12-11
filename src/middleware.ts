@@ -35,9 +35,10 @@ async function mayViewPrivateImage(request: NextRequest): Promise<boolean> {
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: { getAll: () => request.cookies.getAll(), setAll: () => {} },
   });
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return false;
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+  const { data } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
+  if (typeof userId !== "string") return false;
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", userId).maybeSingle();
   return profile?.role === "player" || profile?.role === "master";
 }
 

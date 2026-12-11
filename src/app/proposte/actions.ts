@@ -1,11 +1,12 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getViewer } from "@/lib/auth/viewer";
 import { getAllNotes, getFileNote } from "@/lib/content/vault";
 import { hasDmMarker, restoreDmBlocks, splitDmBlocks } from "@/lib/content/dmBlocks";
 import { pathToSlug } from "@/lib/content/slug";
 import { createClient } from "@/lib/supabase/server";
+import { OVERRIDES_TAG } from "@/lib/data/overrides";
 
 async function requireMaster() {
   const viewer = await getViewer();
@@ -50,6 +51,7 @@ export async function approveRevision(formData: FormData) {
     .update({ status: "approved", body, visibility, reviewed_by: user.id, reviewed_at: new Date().toISOString() })
     .eq("id", id)
     .eq("status", "pending");
+  revalidateTag(OVERRIDES_TAG); // the approved edit is live: every page must see it
   revalidatePath("/proposte");
 }
 
