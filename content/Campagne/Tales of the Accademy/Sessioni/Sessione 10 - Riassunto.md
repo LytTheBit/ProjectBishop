@@ -90,9 +90,6 @@ Sulla scrivania del preside c'è scritto il suo nome: [[Adam Wissen]].
 La sessione finisce con loro che si voltano e vedono proprio l'araldo del diario: [[Adam Wissen]], sigillato dentro un cristallo, fluttuare sul soffitto.
 
 ## Immagini
-![[Pasted image 20261118173454.png|350]]![[Pasted image 20261118173441.png|350]]
-![[Pasted image 20261117192648.png|350]]![[Pasted image 20261117192655.png|350]]![[Pasted image 20261117192700.png|350]]![[Pasted image 20261117192712.png|350]]![[Pasted image 20261117192718.png]]
+![[Pasted image 20261118173454.png|1/2]]![[Pasted image 20261118173441.png|1/2]]
+![[Pasted image 20261117192648.png|1/2]]![[Pasted image 20261117192655.png|1/2]]![[Pasted image 20261117192700.png|1/2]]![[Pasted image 20261117192712.png|1/2]]![[Pasted image 20261117192718.png]]
 
----
-![[Pasted image 20261118173454.png|350]]![[Pasted image 20261118173441.png|350]]
-![[Pasted image 20261117192648.png|350]]![[Pasted image 20261117192655.png|350]]![[Pasted image 20261117192700.png|350]]![[Pasted image 20261117192712.png|350]]![[Pasted image 20261117192718.png]]

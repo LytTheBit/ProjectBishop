@@ -53,24 +53,46 @@ C'è un detto sull'Accademia di Wissen. Tutti coloro che ne escono diventano gra
 Gli studenti vengono messi alla prova ogni due mesi con una sfida assegnata dalla scuola. Alcune si svolgono tra le mura dell'Accademia. Altre portano fuori, nel mondo.
 
 ## Personaggi
+### Personaggi Giocanti
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Quest"
 FROM "Personaggi" 
-WHERE Template = [[PG]] AND contains(Campagna, [[Tales of the Accademy]]) AND dg-publish = true
+WHERE Template = [[PG]] AND contains(Campagna, [[(Tales of the Accademy)]]) AND dg-publish = true
+SORT file.name ASC
+```
+
+### Personaggi Non Giocanti
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Quest"
+FROM "Personaggi" 
+WHERE Template = [[NPC]] AND contains(Campagne, [[(Tales of the Accademy)]]) AND dg-publish = true
 SORT file.name ASC
 ```
 
 ## Sessioni
+### Riassunti 
 
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Quest"
 FROM "Campagne/Tales of the Accademy/Sessioni" 
-WHERE dg-publish = true
+WHERE dg-publish = true AND contains(Template, [[Sessione - riassunto]])
 SORT file.name ASC
+```
+
+### Trascrizioni
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Trascrizioni"
+FROM "Campagne/Tales of the Accademy"
+WHERE Template = [[Sessione - trascrizione]] AND dg-publish = true
+SORT length(file.name) ASC, file.name ASC
 ```
 
 ## Quest e misteri

@@ -14,7 +14,7 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "7"
-Immagine: "![[Icona Tales of the Academy.png]]"
+Immagine: "![[Preview Tales of the Academy.png]]"
 Inizio in game: 10/02/1227
 Fine in game: 28/02/1227
 ---

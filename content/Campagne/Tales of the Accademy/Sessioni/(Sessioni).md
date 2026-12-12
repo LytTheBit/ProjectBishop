@@ -25,12 +25,4 @@ WHERE Template = [[Sessione - riassunto]] AND dg-publish = true
 SORT length(file.name) ASC, file.name ASC
 ```
 
-## Trascrizioni
-```dataview
-TABLE WITHOUT ID
-  (Immagine) as " ",
-  file.link as "Trascrizioni"
-FROM "Campagne/Tales of the Accademy/Sessioni"
-WHERE Template = [[Sessione - trascrizione]] AND dg-publish = true
-SORT length(file.name) ASC, file.name ASC
-```
+
