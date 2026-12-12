@@ -89,6 +89,10 @@ export default function Sidebar({ viewer, tree, current, currentPlace }: { viewe
             </svg>{" "}
             Calendario di Harret
           </Link>
+          <br />
+          <Link href="/grafo" className="quick-link-icon">
+            <Icon name="topology-star-3" className="icon" /> Grafo delle pagine
+          </Link>
         </p>
         <ul className="tree">
           {tree.children.map((c) => (

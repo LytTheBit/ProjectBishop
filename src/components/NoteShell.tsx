@@ -50,7 +50,14 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
             </Link>
           </div>
         )}
-        {note && !note.isHome && <p className="crumbs">{(note.location ?? note.path).split("/").slice(0, -1).join(" › ")}</p>}
+        {note && !note.isHome && (
+          <p className="crumbs">
+            {(note.location ?? note.path).split("/").slice(0, -1).join(" › ")}
+            <Link href={`/grafo?pagina=${note.slug}`} className="graph-link" title="Vedi questa pagina nel grafo">
+              <Icon name="topology-star-3" className="icon" /> Grafo
+            </Link>
+          </p>
+        )}
         {note && !note.isHome && (
           <h1 className="page-title">
             <Icon name={titleIcon} className="icon title-icon" />

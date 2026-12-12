@@ -13,7 +13,7 @@ const read = (file) => {
   }
 };
 
-const names = new Set(["folder", "chevron-down"]); // used by the site itself
+const names = new Set(["folder", "chevron-down", "topology-star-3"]); // used by the site itself
 const icons = read("icons.yaml");
 if (typeof icons.defaultFolder === "string") names.add(icons.defaultFolder);
 Object.values(icons.folders ?? {}).forEach((n) => typeof n === "string" && names.add(n.trim()));
