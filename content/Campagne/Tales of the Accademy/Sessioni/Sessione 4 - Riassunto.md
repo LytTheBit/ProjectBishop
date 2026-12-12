@@ -14,8 +14,11 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "4"
-Immagine: "![[Icona Tales of the Academy.png]]"
+Immagine: "![[Preview Tales of the Academy.png]]"
+Inizio in game: 04/12/1226
+Fine in game: 18/01/1226
 ---
+
 Siamo nel [[12° mese]], nella [[Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]]. La neve comincia a cadere e a ricoprire la scuola e le montagne circostanti.
 
 I giocatori descrivono cosa hanno fatto i loro PG nelle ultime settimane.

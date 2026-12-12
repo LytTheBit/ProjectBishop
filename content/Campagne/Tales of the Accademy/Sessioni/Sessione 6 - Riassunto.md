@@ -14,8 +14,11 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "6"
-Immagine: "![[Icona Tales of the Academy.png]]"
+Immagine: "![[Preview Tales of the Academy.png]]"
+Inizio in game: 02/01/1227
+Fine in game: 10/02/1227
 ---
+
 Siamo nel [[2° mese]], ancora nella [[Stagioni su Harret#Stagione Piovosa|Stagione Piovosa]]. Le piogge continuano, ma le giornate cominciano ad allungarsi e si intravede il pianeta di [[Mata Mata|Mata]] chiaramente in cielo di notte, mese della sua dea. Per [[D1-X0N]] arrivano le risposte dei fratelli [[Risvegliati]]: pare che i Risvegliati di prima generazione [[002 (Cavaliere)]] e [[033 (Mago)]] si stiano dirigendo a [[Città di Eisenbahn]]. 
 Per [[Gilgamesh Lugalin d'Aurelian|Gilgamesh]] nessuna risposta ancora, né dal maggiordomo né dal padre.
 

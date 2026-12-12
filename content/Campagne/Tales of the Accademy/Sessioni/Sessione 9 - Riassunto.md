@@ -14,7 +14,9 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "9"
-Immagine: "![[Icona Tales of the Academy.png]]"
+Immagine: "![[Preview Tales of the Academy.png]]"
+Inizio in game: 28/03/1227
+Fine in game: 29/03/1227
 ---
 Il gruppo si risveglia in un piccolo accampamento, scoprendo di non avere più i loro corpo.
 
@@ -63,10 +65,10 @@ Ma in quel momento l'illusione comincia a svanire, l'ora in cui la faglia rimane
 
 ---
 
-Torna al [[Accademia di Wissen|Accademia]] e si reca nella camera di [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]] per discutere. 
+Tornati al [[Accademia di Wissen|Accademia]] il gruppo si reca nella camera di [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]] per discutere. 
 Capiscono che probabilmente il drago non è stato ucciso, ma sigillato. E il rapitore sta probabilmente rapendo gli eredi dei fondatori per spezzare il sigillo.
 
-Controllano inoltre [[Mata Mata|Mata]] con la magia. E si: *il [[Sangue di Rangatira]] è ancora nel suo corpo.* Probabilmente ereditato dal antenato.
+Controllano inoltre [[Mata Mata|Mata]] con la magia. E si: *il [[Sangue di Rangatira]] è ancora nel suo corpo.* Probabilmente ereditato dal antenato. Anche se indebolito.
 
 Decidono quindi di andare a sentire dei professori.
 [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]] va a parlare con [[Ser Leon Rammer]], per avvertirlo che probabilmente sarà la prossima vittima del rapitore. Ma il professore è molto sicuro di se e sminuisce la faccenda.
@@ -79,20 +81,7 @@ Decidono quindi di andare a sentire dei professori.
 - [[Enkidu Dantalion Qamar|Enkidu]] spiega a [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]] che sa dove trovare [[Uta Napish|Uta]]. E lo convince abbastanza facilmente.
 - In tanto [[Mata Mata|Mata]] prova a convincere [[Marcus Ion]] e [[John Clayton]]... ma per provare a convincerli finisce che li rivela tutto del piano... [[Marcus Ion|Marcus]] ci sta, ma [[John Clayton|Jhon]] no.
 
-Vengono raggiunti da [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]], e assieme riescono ad aprire la porta della camera della ragazza. Trovano uno [[Scrigno Vuoto]], e aprendolo (dopo qualche tentativo nel indovinare la parola magica) trovano appunti della ragazza sulla famiglia [[Aurelian]]. 
-Probabilmente sospettava che ci fossero state delle modifiche al albero genealogico.
-[[Lucy Nocida|Lucy]] spiega che in quel periodo [[Uta Napish|Uta]] andava spesso in biblioteca prima di sparire, probabilmente per fare ricerche.
-
-In tanto [[D1-X0N]] va in chiesa, dove incontra [[Padre Lucas Mimer|Padre Lucas]].
-Il professore li spiega cosa sono gli [[Araldi]], servitori degli dei. Marionettisti a loro volta marionette, che provano a portare a termine la volontà degli dei.
-E' raro che un umano parli direttamente con un dio, è molto più comune che quest'ultimo mandi proprio un araldo.
-Spiega inoltre che a lui, un chierico da decenni, era capitato una sola volta di parlare con il suo signore, il [[Dio della conoscenza]]. Fu una conversazione molto strana raccontò, in cui li chiese di restaurare un vecchio libro.
-Alla fine della conversazione [[Padre Lucas Mimer|Padre Lucas]] chiede a [[D1-X0N]] se l'indomani avesse potuto riconsegnare lui, proprio quel libro, alla biblioteca della scuola.
-
-Uno strano libro, in una lingua che nessuno di loro sa leggere.
-
-Viste le nuove informazioni, il party riunito decide di andare nella [[Castel Wissen#Biblioteca|biblioteca]]. Ma di andarci di notte, cosi da poter accedere al misterioso piano interrato.
-Ma una volta entrati nella struttura, sotto l'effetto di una [[(TODO) Faglie|faglia]], [[D1-X0N]] decide di aprire il libro e il gruppo finisce teletrasportato da qualche parte...
+Il gruppo si da appuntamento alla sera seguente.
 
 ## Immagini
 ![[Pasted image 20261113230712.png|348]]![[Pasted image 20261114153532.png|348]]

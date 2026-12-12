@@ -16,7 +16,9 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "2"
-Immagine: "![[Icona Tales of the Academy.png]]"
+Immagine: "![[Preview Tales of the Academy.png]]"
+Inizio in game: 17/10/1226
+Fine in game: 26/10/1226
 ---
 Ad assistere la sessione sono venuti [[Andrea Gufarelli]] e [[Martina Schirone]]
 

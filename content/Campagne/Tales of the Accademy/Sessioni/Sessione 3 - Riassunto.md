@@ -15,7 +15,9 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "3"
-Immagine: "![[Icona Tales of the Academy.png]]"
+Immagine: "![[Preview Tales of the Academy.png]]"
+Inizio in game: 10/11/1226
+Fine in game: 12/11/1226
 ---
 Ad assistere la sessione è venuta [[Luisa Seres]]
 

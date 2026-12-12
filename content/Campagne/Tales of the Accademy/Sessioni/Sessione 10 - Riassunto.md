@@ -14,7 +14,9 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "10"
-Immagine: "![[Icona Tales of the Academy.png]]"
+Immagine: "![[Preview Tales of the Academy.png]]"
+Inizio in game: 01/04/1227
+Fine in game: 25/04/1227
 ---
 Siamo all'inizio del 4° [[(Mesi)|mese]].
 

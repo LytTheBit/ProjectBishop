@@ -15,9 +15,10 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "7"
 Immagine: "![[Icona Tales of the Academy.png]]"
+Inizio in game: 10/02/1227
 Fine in game: 28/02/1227
-Inizio in game: 10/01/1227
 ---
+
 La sessione inizia con i personaggi che provano a decidere cosa fare. Dopo aver discusso per un pochino decidono di saltare il secondo esame per dirigersi ad [[Città di Eisenbahn|Eisenbahn]], [[Città Libere|Città Indipendenti]] al di la delle [[Vette Grigie]] dove dovrebbe trovarsi [[Alma Seele]]. Madre di [[D1-X0N]] e creatrice dei [[Risvegliati]].
 
 [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]] è stupito che ancora nessuno li stia rispondendo da casa, prima alla sua richiesta di un carro trainato da [[Pegasi]] per il viaggio, e poi alla sua lettera contenente le informazioni su [[Uta Napish|Uta]].

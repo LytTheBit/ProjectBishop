@@ -14,7 +14,9 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "5"
-Immagine: "![[Icona Tales of the Academy.png]]"
+Immagine: "![[Preview Tales of the Academy.png]]"
+Inizio in game: 04/01/1227
+Fine in game: 8/01/1227
 ---
 
 Siamo nel [[1° mese]], nella [[Stagioni su Harret#Stagione Piovosa|Stagione Piovosa]]. La neve continua ma comincia ad alternarsi alla pioggia e al fango. Il sole è raro, e di notte si intravede appena il pianeta di [[Pianeta di Gelior|Gelior]] attraverso le nuvole.
