@@ -235,7 +235,12 @@ function sameLink(a: Link, b: Link, vault: Vault): boolean {
 function text(v: Value): string {
   if (v === null) return "";
   if (Array.isArray(v)) return v.map(text).join(", ");
-  if (isLink(v)) return v.display ?? (v.link.split("/").pop() ?? v.link);
+  if (isLink(v)) {
+    if (v.display !== undefined) return v.display;
+    // Like Obsidian's Dataview, a link to a section reads "Page > Section", so that
+    // contains(string(Affiliazioni), this.file.name + " > Studenti") finds [[Page#Studenti]].
+    return (v.link.split("/").pop() ?? v.link).replace("#", " > ");
+  }
   return String(v);
 }
 

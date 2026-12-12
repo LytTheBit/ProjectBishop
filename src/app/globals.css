@@ -171,9 +171,14 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 .prose img.img-left { float: left; margin: 0.25rem 1.25rem 0.75rem 0; max-width: 60%; }
 .prose img.img-right { float: right; margin: 0.25rem 0 0.75rem 1.25rem; max-width: 60%; }
 .prose img.img-center { display: block; margin: 1rem auto; }
+/* Width as a share of the column: ![[img.png|right|1/3]] (see lib/markdown/imageOptions.ts) */
+.prose img.img-frac { width: var(--w); max-width: 100%; }
 .prose::after { content: ""; display: block; clear: both; }
 .prose h2, .prose h3 { clear: both; }
-@media (max-width: 640px) { .prose img.img-left, .prose img.img-right { float: none; display: block; margin: 1rem auto; max-width: 100%; } }
+@media (max-width: 640px) {
+  .prose img.img-left, .prose img.img-right { float: none; display: block; margin: 1rem auto; max-width: 100%; }
+  .prose img.img-frac { width: var(--wm); }
+}
 
 /* The one flourish: an illuminated initial on the opening paragraph. */
 .prose > p.has-dropcap::first-letter {
