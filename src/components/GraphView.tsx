@@ -28,7 +28,20 @@ interface Sim {
 
 type Depth = 0 | 1 | 2;
 
-export default function GraphView({ data, focusId }: { data: GraphData; focusId: string | null }) {
+/** Inline SVG of the toolbar icons, prepared by the server page (the icon set is server-side only). */
+export type GraphIcons = Record<string, string>;
+
+// Tuning of the force layout (tested on the real graph: ~200 pages spread without overlapping).
+const REPULSE = 5000; // how strongly pages push each other away
+const REST = 80; // preferred length of a link
+const SPRING = 0.02; // how strongly a link pulls
+const GRAVITY = 0.04; // pull towards the centre, keeps stray pages from drifting off
+const DAMPING = 0.62; // lower = calmer movement
+const MAX_SPEED = 10;
+const COOL = 0.992; // per frame: slower = longer, smoother settling
+const REHEAT = 0.25; // how much a filter change or a drag stirs the layout (1 = full restart)
+
+export default function GraphView({ data, focusId, icons }: { data: GraphData; focusId: string | null; icons: GraphIcons }) {
   const router = useRouter();
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -45,6 +58,7 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
   const sims = useRef<Sim[]>([]);
   const edgesRef = useRef<[number, number][]>([]);
   const view = useRef({ x: 0, y: 0, k: 1 });
+  const viewGoal = useRef<{ x: number; y: number; k: number } | null>(null); // the view glides here
   const hover = useRef<string | null>(null);
   const alpha = useRef(1);
   const raf = useRef(0);
@@ -95,23 +109,45 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
   const radius = (degree: number) => 3.5 + Math.sqrt(degree) * 1.7;
 
   // ---- (re)build the simulation when the set of visible nodes changes --------------------------
+  const firstBuild = useRef(true);
   useEffect(() => {
-    const old = new Map(sims.current.map((s) => [s.id, s]));
+    const old = new Map(sims.current.map((x) => [x.id, x]));
     const shown = new Set(visible);
+    const placed = new Map<number, Sim>();
+    old.forEach((x) => shown.has(x.index) && placed.set(x.index, x));
     sims.current = visible.map((i, k) => {
       const n = data.nodes[i];
       const prev = old.get(n.id);
       if (prev) return { ...prev, index: i, r: radius(n.degree) };
-      const a = (k / Math.max(1, visible.length)) * Math.PI * 2;
-      const spread = 40 + Math.sqrt(visible.length) * 14;
-      return { id: n.id, index: i, x: Math.cos(a) * spread + (Math.random() - 0.5), y: Math.sin(a) * spread + (Math.random() - 0.5), vx: 0, vy: 0, r: radius(n.degree), pinned: false };
+      // a page that appears (a folder was switched on) starts beside a page it is linked to,
+      // so it does not fly in from the middle of the screen
+      const anchors = neighbours[i].map((j) => placed.get(j)).filter(Boolean) as Sim[];
+      let x: number, y: number;
+      if (anchors.length) {
+        x = anchors.reduce((t, q) => t + q.x, 0) / anchors.length + (Math.random() - 0.5) * 50;
+        y = anchors.reduce((t, q) => t + q.y, 0) / anchors.length + (Math.random() - 0.5) * 50;
+      } else {
+        const ang = (k / Math.max(1, visible.length)) * Math.PI * 2;
+        const spread = 60 + Math.sqrt(visible.length) * 22;
+        x = Math.cos(ang) * spread;
+        y = Math.sin(ang) * spread;
+      }
+      const s2: Sim = { id: n.id, index: i, x, y, vx: 0, vy: 0, r: radius(n.degree), pinned: false };
+      placed.set(i, s2);
+      return s2;
     });
-    edgesRef.current = data.edges.filter(([a, b]) => shown.has(a) && shown.has(b));
-    alpha.current = 1;
+    edgesRef.current = data.edges.filter(([a2, b2]) => shown.has(a2) && shown.has(b2));
+    if (firstBuild.current) {
+      // the first picture is computed in advance, so the page opens already settled
+      firstBuild.current = false;
+      alpha.current = 1;
+      for (let i = 0; i < 90; i++) step(0.5);
+      fit(false);
+    } else {
+      alpha.current = Math.max(alpha.current, REHEAT);
+      fit(true);
+    }
     dirty.current = true;
-    // a few steps in advance so the first picture is already roughly settled
-    for (let i = 0; i < 60; i++) step(0.5);
-    fit();
     kick();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, data]);
@@ -122,9 +158,8 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
     const n = list.length;
     if (n === 0) return;
     const pos = new Map<number, Sim>();
-    list.forEach((s) => pos.set(s.index, s));
+    list.forEach((x) => pos.set(x.index, x));
     const a = alpha.current * strength;
-    const repulse = 420 + Math.min(n, 400) * 2;
 
     for (let i = 0; i < n; i++) {
       const p = list[i];
@@ -133,10 +168,11 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
         let dx = p.x - q.x;
         let dy = p.y - q.y;
         let d2 = dx * dx + dy * dy;
-        if (d2 > 90000) continue; // too far apart to matter
+        if (d2 > 640000) continue; // too far apart to matter
         if (d2 < 1) (dx = Math.random() - 0.5, dy = Math.random() - 0.5, d2 = 1);
         const d = Math.sqrt(d2);
-        const f = (repulse * a) / d2;
+        // bigger pages keep a bigger distance
+        const f = ((REPULSE * a) / (d2 + 60)) * (1 + (p.r + q.r) / 14);
         p.vx += (dx / d) * f;
         p.vy += (dy / d) * f;
         q.vx -= (dx / d) * f;
@@ -150,18 +186,19 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
       const dx = q.x - p.x;
       const dy = q.y - p.y;
       const d = Math.sqrt(dx * dx + dy * dy) || 1;
-      const rest = 38 + p.r + q.r;
-      const f = (d - rest) * 0.035 * a;
+      const f = (d - (REST + p.r + q.r)) * SPRING * a;
       p.vx += (dx / d) * f;
       p.vy += (dy / d) * f;
       q.vx -= (dx / d) * f;
       q.vy -= (dy / d) * f;
     }
     for (const p of list) {
-      p.vx -= p.x * 0.012 * a;
-      p.vy -= p.y * 0.012 * a;
-      p.vx *= 0.82;
-      p.vy *= 0.82;
+      p.vx -= p.x * GRAVITY * a;
+      p.vy -= p.y * GRAVITY * a;
+      p.vx *= DAMPING;
+      p.vy *= DAMPING;
+      const v = Math.hypot(p.vx, p.vy);
+      if (v > MAX_SPEED) (p.vx *= MAX_SPEED / v, p.vy *= MAX_SPEED / v);
       if (!p.pinned) {
         p.x += p.vx;
         p.y += p.vy;
@@ -169,16 +206,20 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
     }
   }
 
-  /** Zoom and move the view so that every shown node fits. */
-  function fit() {
+  /** Zoom and move the view so that the pages fit (the 2% farthest out may stay outside). */
+  function fit(glide = false) {
     const list = sims.current;
     const { w, h } = size.current;
     if (list.length === 0) return;
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const s of list) (x0 = Math.min(x0, s.x), y0 = Math.min(y0, s.y), x1 = Math.max(x1, s.x), y1 = Math.max(y1, s.y));
-    const pad = 50;
-    const k = Math.min(2.5, Math.max(0.15, Math.min((w - pad * 2) / Math.max(40, x1 - x0), (h - pad * 2) / Math.max(40, y1 - y0))));
-    view.current = { k, x: w / 2 - ((x0 + x1) / 2) * k, y: h / 2 - ((y0 + y1) / 2) * k };
+    const xs = list.map((x) => x.x).sort((p, q) => p - q);
+    const ys = list.map((x) => x.y).sort((p, q) => p - q);
+    const at = (arr: number[], f: number) => arr[Math.min(arr.length - 1, Math.max(0, Math.round(f * (arr.length - 1))))];
+    const [x0, x1, y0, y1] = list.length > 20 ? [at(xs, 0.02), at(xs, 0.98), at(ys, 0.02), at(ys, 0.98)] : [xs[0], xs[xs.length - 1], ys[0], ys[ys.length - 1]];
+    const pad = 60;
+    const k = Math.min(2, Math.max(0.15, Math.min((w - pad * 2) / Math.max(60, x1 - x0), (h - pad * 2) / Math.max(60, y1 - y0))));
+    const goal = { k, x: w / 2 - ((x0 + x1) / 2) * k, y: h / 2 - ((y0 + y1) / 2) * k };
+    if (glide) viewGoal.current = goal;
+    else (view.current = goal, (viewGoal.current = null));
     dirty.current = true;
   }
 
@@ -252,23 +293,39 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
       }
     }
 
-    // labels: big hubs always, the others when zoomed in; the hovered page and its neighbours always
+    // Labels. Candidates are tried from the most important down (the page under the mouse, its
+    // neighbours, search hits, then the most linked pages) and a label is only drawn when it does
+    // not cover one already drawn: so names stay readable at any zoom.
     const showAll = opts.current.labels;
+    type Cand = { s: Sim; prio: number };
+    const cands: Cand[] = [];
+    for (const s2 of sims.current) {
+      const node = data.nodes[s2.index];
+      const isActive = s2.index === activeIdx;
+      const isNear = activeIdx !== undefined && near.has(s2.index);
+      const isMatch = Boolean(q) && matches.has(s2.index);
+      if (activeIdx !== undefined && !isNear && !isMatch) continue; // while hovering, only the surroundings
+      if (!(isActive || isNear || isMatch || showAll)) continue;
+      const prio = (isActive ? 1e6 : 0) + (isMatch ? 5e5 : 0) + (isNear ? 1e5 : 0) + node.degree;
+      cands.push({ s: s2, prio });
+    }
+    cands.sort((x, y) => y.prio - x.prio);
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
-    for (const s of sims.current) {
-      const node = data.nodes[s.index];
-      const isActive = s.index === activeIdx;
-      const isNear = activeIdx !== undefined && near.has(s.index);
-      const isMatch = q && matches.has(s.index);
-      const hub = node.degree >= 8 && v.k > 0.45;
-      const zoomed = v.k > 1.1;
-      if (!(isActive || isNear || isMatch || (showAll && (hub || zoomed)))) continue;
-      if (activeIdx !== undefined && !isNear) continue;
-      ctx.globalAlpha = 1;
-      ctx.font = `${isActive ? "bold " : ""}${Math.round(Math.min(15, Math.max(11, 11 * v.k)))}px Georgia, serif`;
-      const x = sx(s.x);
-      const y = sy(s.y) + Math.max(2.2, s.r * Math.min(1.4, Math.max(0.6, v.k))) + 2;
+    const taken: [number, number, number, number][] = [];
+    ctx.globalAlpha = 1;
+    for (const { s: s2, prio } of cands) {
+      const node = data.nodes[s2.index];
+      const must = prio >= 1e5; // hovered page, neighbours, search hits are always drawn
+      const fontSize = Math.round(Math.min(15, Math.max(11, 11 * v.k)));
+      ctx.font = `${s2.index === activeIdx ? "bold " : ""}${fontSize}px Georgia, serif`;
+      const wText = ctx.measureText(node.title).width;
+      const x = sx(s2.x);
+      const y = sy(s2.y) + Math.max(2.2, s2.r * Math.min(1.4, Math.max(0.6, v.k))) + 2;
+      const box: [number, number, number, number] = [x - wText / 2 - 3, y - 1, x + wText / 2 + 3, y + fontSize + 3];
+      if (box[2] < 0 || box[0] > w || box[3] < 0 || box[1] > h) continue; // off screen
+      if (!must && taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
+      taken.push(box);
       ctx.lineWidth = 3;
       ctx.strokeStyle = bg;
       ctx.strokeText(node.title, x, y);
@@ -283,17 +340,29 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
     if (raf.current) return;
     const loop = () => {
       raf.current = 0;
-      const moving = alpha.current > 0.004;
+      const moving = alpha.current > 0.01;
       if (moving) {
         step();
-        alpha.current *= 0.985;
+        alpha.current *= COOL;
+        dirty.current = true;
+      }
+      // the view glides to its new place (after "Inquadra" or a filter) instead of jumping
+      const goal = viewGoal.current;
+      let gliding = false;
+      if (goal) {
+        const v = view.current;
+        v.x += (goal.x - v.x) * 0.12;
+        v.y += (goal.y - v.y) * 0.12;
+        v.k += (goal.k - v.k) * 0.12;
+        gliding = Math.abs(goal.x - v.x) + Math.abs(goal.y - v.y) + Math.abs(goal.k - v.k) * 200 > 0.5;
+        if (!gliding) (view.current = goal, (viewGoal.current = null));
         dirty.current = true;
       }
       if (dirty.current) {
         draw();
         dirty.current = false;
       }
-      if (moving || dirty.current) raf.current = requestAnimationFrame(loop);
+      if (moving || gliding || dirty.current) raf.current = requestAnimationFrame(loop);
     };
     raf.current = requestAnimationFrame(loop);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -313,7 +382,7 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
       canvas.height = Math.round(h * dpr);
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
-      fit();
+      fit(false);
       dirty.current = true;
       kick();
     };
@@ -375,6 +444,7 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
       Object.assign(g, { mode: "pinch", pinch: Math.hypot(a.x - b.x, a.y - b.y), moved: true });
       return;
     }
+    viewGoal.current = null;
     const hit = nodeAt(e.clientX, e.clientY);
     Object.assign(g, { mode: hit ? "node" : "pan", node: hit ?? undefined, moved: false, startX: e.clientX, startY: e.clientY });
     if (hit) hit.pinned = true;
@@ -408,7 +478,7 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
       g.node.x = p.x;
       g.node.y = p.y;
       g.node.vx = g.node.vy = 0;
-      alpha.current = Math.max(alpha.current, 0.3); // the neighbours follow
+      alpha.current = Math.max(alpha.current, REHEAT); // the neighbours follow, gently
     } else if (g.mode === "pan" && prev) {
       view.current.x += e.clientX - prev.x;
       view.current.y += e.clientY - prev.y;
@@ -439,6 +509,7 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
   };
 
   function zoomAt(cx: number, cy: number, factor: number) {
+    viewGoal.current = null;
     const r = canvasRef.current!.getBoundingClientRect();
     const v = view.current;
     const k = Math.min(6, Math.max(0.1, v.k * factor));
@@ -477,50 +548,82 @@ export default function GraphView({ data, focusId }: { data: GraphData; focusId:
   // The legend dots use the same colours as the canvas, through CSS variables (--g0 … --g9).
   const dotColors = (g: string) => `var(--g${groupColor.get(g) ?? 0})`;
 
+  const ico = (name: string) => <span className="graph-ico" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icons[name] ?? "" }} />;
+  const hiddenCount = hiddenGroups.size;
+
   return (
     <div className="graph">
-      <div className="graph-bar">
-        <input
-          type="search"
-          className="graph-search"
-          placeholder="Cerca una pagina…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Cerca una pagina nel grafo"
-        />
-        {focusNode && (
-          <select className="graph-select" value={depth} onChange={(e) => setDepth(Number(e.target.value) as Depth)} aria-label="Quanto mostrare">
-            <option value={0}>Tutto il grafo</option>
-            <option value={1}>{focusNode.title}: vicini</option>
-            <option value={2}>{focusNode.title}: vicini dei vicini</option>
-          </select>
-        )}
-        <button type="button" className="button button-small button-secondary" onClick={fit} title="Inquadra tutto">
-          Inquadra
-        </button>
-        <button type="button" className="button button-small button-secondary graph-filters-toggle" onClick={() => setPanelOpen((o) => !o)} aria-expanded={panelOpen}>
-          Filtri
-        </button>
+      <div className="graph-toolbar">
+        <div className="graph-searchbox">
+          {ico("search")}
+          <input
+            type="search"
+            className="graph-search"
+            placeholder="Cerca una pagina nel grafo…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label="Cerca una pagina nel grafo"
+          />
+          {query && (
+            <button type="button" className="graph-clear" onClick={() => setQuery("")} aria-label="Cancella la ricerca">
+              {ico("x")}
+            </button>
+          )}
+        </div>
+
+        <div className="graph-actions" role="group" aria-label="Opzioni del grafo">
+          {focusNode && (
+            <select className="graph-select" value={depth} onChange={(e) => setDepth(Number(e.target.value) as Depth)} aria-label="Quanto mostrare">
+              <option value={0}>Tutto il grafo</option>
+              <option value={1}>{focusNode.title}: vicini</option>
+              <option value={2}>{focusNode.title}: vicini dei vicini</option>
+            </select>
+          )}
+          <button type="button" className="graph-btn" onClick={() => fit(true)} title="Inquadra tutto">
+            {ico("zoom-scan")}
+            <span>Inquadra</span>
+          </button>
+          <button type="button" className={labels ? "graph-btn is-on" : "graph-btn"} onClick={() => setLabels((v) => !v)} aria-pressed={labels} title="Mostra o nascondi i nomi">
+            {ico("typography")}
+            <span>Nomi</span>
+          </button>
+          <button type="button" className={orphans ? "graph-btn is-on" : "graph-btn"} onClick={() => setOrphans((v) => !v)} aria-pressed={orphans} title="Pagine senza collegamenti">
+            {ico("link-off")}
+            <span>Isolate</span>
+          </button>
+          <button type="button" className={panelOpen ? "graph-btn is-on" : "graph-btn"} onClick={() => setPanelOpen((o) => !o)} aria-expanded={panelOpen} title="Scegli le cartelle da mostrare">
+            {ico("filter")}
+            <span>Cartelle{hiddenCount > 0 ? ` (${data.groups.length - hiddenCount}/${data.groups.length})` : ""}</span>
+          </button>
+        </div>
       </div>
 
-      <div className={panelOpen ? "graph-panel is-open" : "graph-panel"}>
-        <label className="graph-check">
-          <input type="checkbox" checked={labels} onChange={(e) => setLabels(e.target.checked)} /> Mostra i nomi
-        </label>
-        <label className="graph-check">
-          <input type="checkbox" checked={orphans} onChange={(e) => setOrphans(e.target.checked)} /> Pagine senza collegamenti
-        </label>
-        <ul className="graph-legend">
-          {data.groups.map((g) => (
-            <li key={g}>
-              <label className="graph-check">
-                <input type="checkbox" checked={!hiddenGroups.has(g)} onChange={() => toggleGroup(g)} />
-                <span className="graph-dot" style={{ background: dotColors(g) }} /> {g}
-              </label>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {panelOpen && (
+        <div className="graph-panel">
+          <div className="graph-panel-head">
+            <span>Cartelle mostrate</span>
+            <button type="button" className="graph-link-btn" onClick={() => setHiddenGroups(new Set())}>
+              Tutte
+            </button>
+            <button type="button" className="graph-link-btn" onClick={() => setHiddenGroups(new Set(data.groups))}>
+              Nessuna
+            </button>
+          </div>
+          <ul className="graph-legend">
+            {data.groups.map((g) => {
+              const on = !hiddenGroups.has(g);
+              return (
+                <li key={g}>
+                  <button type="button" className={on ? "graph-chip is-on" : "graph-chip"} aria-pressed={on} onClick={() => toggleGroup(g)} style={{ "--chip": dotColors(g) } as React.CSSProperties}>
+                    <span className="graph-dot" />
+                    {g}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
       <div className="graph-canvas-wrap" ref={wrapRef}>
         <canvas

@@ -230,18 +230,19 @@ kbd { font: inherit; font-size: 0.8rem; padding: 0 0.35rem; border: 1px solid va
 .infobox td:first-child, .infobox th:first-child { width: 36%; color: var(--muted); font-style: italic; padding-left: 0.15rem; }
 .infobox td:last-child { text-align: left; font-family: inherit; }
 
-/* Cards: a table whose rows hold an image and a link (frontmatter: contentClasses: dg-cards) */
-.dg-cards > table, .dg-cards > table > tbody, .dg-cards > table > thead { display: block; border: 0; }
-.dg-cards > table > thead { display: none; }
-.dg-cards > table > tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.25rem; }
-.dg-cards > table > tbody > tr { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--brass); box-shadow: 0 0.25rem 0.8rem var(--shadow); overflow: hidden; }
-.dg-cards > table > tbody > tr > td { display: block; padding: 0; border: 0; }
-.dg-cards > table > tbody > tr > td:last-child { padding: 0.6rem 0.75rem; text-align: center; font-family: var(--font-display); }
-.dg-cards > table > tbody > tr { position: relative; transition: transform 0.15s, box-shadow 0.15s; }
-.dg-cards > table > tbody > tr:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1.1rem var(--shadow); }
+/* Cards: a table whose rows hold an image and a link (frontmatter: contentClasses: dg-cards).
+   The table may also be inside a collapsible section (section.fold > .fold-body), hence :is(). */
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table), :is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody, :is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > thead { display: block; border: 0; }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > thead { display: none; }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.25rem; }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody > tr { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--brass); box-shadow: 0 0.25rem 0.8rem var(--shadow); overflow: hidden; }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody > tr > td { display: block; padding: 0; border: 0; }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody > tr > td:last-child { padding: 0.6rem 0.75rem; text-align: center; font-family: var(--font-display); }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody > tr { position: relative; transition: transform 0.15s, box-shadow 0.15s; }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody > tr:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1.1rem var(--shadow); }
 /* The name link stretches over the whole card, so the image is clickable too. */
-.dg-cards > table > tbody > tr > td a::after { content: ""; position: absolute; inset: 0; }
-.dg-cards > table > tbody > tr > td img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody > tr > td a::after { content: ""; position: absolute; inset: 0; }
+:is(.dg-cards > table, .dg-cards > section.fold > .fold-body > table) > tbody > tr > td img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
 
 /* ----------------------------- Responsive -------------------------- */
 @media (max-width: 1100px) {
@@ -695,17 +696,34 @@ option { color: var(--ink); background: var(--panel); }
 .graph-link { margin-left: 0.9rem; font-size: 0.9em; text-decoration: none; color: var(--muted); }
 .graph-link:hover { color: var(--link); text-decoration: underline; }
 .graph-link .icon { vertical-align: -0.15em; }
-.graph-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem; }
-.graph-search, .graph-select {
-  font: inherit; padding: 0.35rem 0.6rem; border: 1px solid var(--rule); border-radius: 6px;
-  background: var(--panel); color: var(--ink); min-width: 0;
+.graph-toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.7rem; padding: 0.5rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); }
+.graph-searchbox { flex: 1 1 14rem; display: flex; align-items: center; gap: 0.5rem; padding: 0 0.7rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); min-width: 0; }
+.graph-searchbox:focus-within { border-color: var(--brass); }
+.graph-search { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; padding: 0.45rem 0; }
+.graph-ico { display: inline-flex; color: var(--muted); }
+.graph-ico svg { width: 1.15em; height: 1.15em; }
+.graph-clear { display: inline-flex; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0.2rem; border-radius: 50%; }
+.graph-clear:hover { color: var(--seal); }
+.graph-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.graph-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.75rem; font: inherit; font-size: 0.95rem; cursor: pointer;
+  color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 999px; transition: border-color 0.15s, background 0.15s;
 }
-.graph-search { flex: 1 1 12rem; }
-.graph-select { max-width: 100%; }
-.graph-panel { display: none; margin-bottom: 0.6rem; padding: 0.6rem 0.8rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
-.graph-panel.is-open { display: block; }
-.graph-check { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 1rem; cursor: pointer; }
-.graph-legend { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 0.2rem; }
+.graph-btn:hover { border-color: var(--brass); }
+.graph-btn.is-on { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 18%, transparent); }
+.graph-btn.is-on .graph-ico { color: var(--brass); }
+.graph-select { font: inherit; font-size: 0.95rem; padding: 0.4rem 0.6rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink); max-width: 100%; }
+.graph-panel { margin-bottom: 0.7rem; padding: 0.7rem 0.9rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); }
+.graph-panel-head { display: flex; gap: 0.9rem; align-items: baseline; margin-bottom: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+.graph-panel-head span { flex: 1; }
+.graph-link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-decoration: underline dotted; }
+.graph-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.graph-chip {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.95rem; cursor: pointer;
+  color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 999px; opacity: 0.7;
+}
+.graph-chip .graph-dot { background: var(--chip); }
+.graph-chip.is-on { color: var(--ink); opacity: 1; border-color: var(--chip); background: color-mix(in srgb, var(--chip) 14%, transparent); }
 .graph-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; }
 .graph-canvas-wrap { position: relative; width: 100%; height: min(72vh, 46rem); min-height: 22rem; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--panel); }
 .graph-canvas { display: block; touch-action: none; cursor: grab; }
@@ -716,4 +734,3 @@ option { color: var(--ink); background: var(--panel); }
 }
 .graph-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); margin: 0; }
 .graph-hint { color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0 0; }
-@media (min-width: 861px) { .graph-panel { display: block; } .graph-filters-toggle { display: none; } }
