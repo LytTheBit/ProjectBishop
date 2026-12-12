@@ -21,6 +21,6 @@ TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Campagne"
 FROM "Campagne"
-WHERE Template = [[Campagna]] AND dg-publish = true
+WHERE contains(tags, "Campagna") AND dg-publish = true
 SORT file.name ASC
 ```
