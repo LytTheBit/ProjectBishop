@@ -4,6 +4,7 @@ import type { Note } from "@/lib/content/types";
 import { GithubSlugger, type Vault } from "@/lib/content/vault";
 import { encodeMarkdownPath } from "@/lib/content/slug";
 import { linkLabel } from "@/lib/content/rename";
+import { placeholderUrl } from "@/lib/content/placeholder";
 import { lookupImage } from "@/lib/content/images";
 import { typeOf, type FieldDef } from "@/lib/properties/schema";
 import { formatDate, itemsOf, toBool, toIsoDate } from "@/lib/properties/values";
@@ -94,6 +95,8 @@ export default function AutoInfobox({ note, vault }: { note: Note; vault: Vault 
   // The page already shows this picture in its text: do not repeat it in the panel.
   const fileName = /!\[\[([^\]|]+)/.exec(String(itemsOf(rawImage)[0] ?? ""))?.[1]?.split("/").pop()?.toLowerCase();
   if (image && fileName && note.body.toLowerCase().includes(fileName)) image = null;
+  // No picture of its own: the placeholder of this type of page.
+  else if (!image && imageField && itemsOf(rawImage).length === 0) image = placeholderUrl(note);
   const rows = type.fields
     .filter((f) => f.type !== "image")
     .map((f) => ({ field: f, items: itemsOf(note.frontmatter[f.key]) }))

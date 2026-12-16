@@ -62,13 +62,15 @@ export function folderIcon(folderPath: string): string | null {
   return hasIcon(own) ? own : hasIcon(cfg.defaultFolder) ? cfg.defaultFolder : null;
 }
 
-/** Icon of a page: from its type; a folder index "(Name)" takes its folder's icon. */
+/**
+ * Icon of a page: from its type. A folder index "(Name)" of the plain kind (type Indice) takes its
+ * folder's icon; an index that is also something else (a planet, a campaign) keeps its own type's icon.
+ */
 export function pageIcon(note: Note): string | null {
   const place = note.location ?? note.path;
   const title = place.split("/").pop() ?? "";
-  if (/^\([^()]+\)$/.test(title.trim()) && place.includes("/")) {
-    return folderIcon(place.split("/").slice(0, -1).join("/"));
-  }
-  const own = typeOf(note.frontmatter)?.icon;
-  return hasIcon(own) ? own : null;
+  const type = typeOf(note.frontmatter);
+  const isIndex = /^\([^()]+\)$/.test(title.trim()) && place.includes("/");
+  if (isIndex && (!type || type.name === "Indice")) return folderIcon(place.split("/").slice(0, -1).join("/"));
+  return hasIcon(type?.icon) ? type!.icon : null;
 }

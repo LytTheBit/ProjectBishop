@@ -1,9 +1,12 @@
+import { redirectFor } from "@/lib/content/redirects";
+import { displayTitle } from "@/lib/content/title";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import AutoInfobox from "@/components/AutoInfobox";
 import CommentsSection from "@/components/comments/CommentsSection";
 import NoteShell from "@/components/NoteShell";
+import { noteImageUrl } from "@/lib/content/preview";
 import { getViewer } from "@/lib/auth/viewer";
 import { extractToc, getVault, noteExists } from "@/lib/content/vault";
 import { getEditMode } from "@/lib/data/permissions";
@@ -25,7 +28,7 @@ async function resolveNote(params: Promise<Params>) {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { note } = await resolveNote(params);
-  return note && !note.isHome ? { title: note.title } : {};
+  return note && !note.isHome ? { title: displayTitle(note.title) } : {};
 }
 
 export default async function NotePage({ params }: { params: Promise<Params> }) {
@@ -35,6 +38,9 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
     // A renamed page: the old address leads to the new one.
     const renamed = vault.byFormerSlug.get(slugPath);
     if (renamed) redirect(renamed.url);
+    // A page moved in the vault: config/redirects.yaml knows its new address.
+    const moved = redirectFor(slugPath);
+    if (moved && vault.bySlug.has(moved)) redirect("/" + moved);
     // Guests are sent to the login if the page exists but is not public.
     // Signed-in users get a plain 404 so hidden pages never reveal their existence.
     if (viewer.role === "anonymous" && (await noteExists(slugPath))) {
@@ -57,6 +63,7 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
       backlinks={vault.backlinks.get(note.path) ?? []}
       editMode={editMode}
       infobox={<AutoInfobox note={note} vault={vault} />}
+      banner={note.contentClasses.includes("banner") ? noteImageUrl(note, vault) : null}
     >
       {/* Comments arrive a moment later: the page is shown without waiting for them. */}
       <Suspense fallback={<p className="comments-loading">Carico i commenti…</p>}>

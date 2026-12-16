@@ -1,0 +1,26 @@
+# Pages that moved or were merged in the vault: old note path -> new note path (without ".md").
+# `npm run move:note-data` uses this list to carry comments, owners and edit proposals over to the new path.
+# Add a line here whenever you move or rename pages in the vault (before `sync:vault --prune`).
+moves:
+  "Bestiario/Piante/(TODO) Muschio": "Bestiario/Piante/Muschio"
+  "Campagne/Tales of the Accademy/Sessioni/Sessione 10 - Trascrizione": "Campagne/Tales of the Accademy/Trascrizioni/Sessione 10 - Trascrizione"
+  "Campagne/Tales of the Accademy/Sessioni/Sessione 5 - Trascrizione": "Campagne/Tales of the Accademy/Trascrizioni/Sessione 5 - Trascrizione"
+  "Campagne/Tales of the Accademy/Sessioni/Sessione 6 - Trascrizione": "Campagne/Tales of the Accademy/Trascrizioni/Sessione 6 - Trascrizione"
+  "Campagne/Tales of the Accademy/Sessioni/Sessione 7 - Trascrizione": "Campagne/Tales of the Accademy/Trascrizioni/Sessione 7 - Trascrizione"
+  "Campagne/Tales of the Accademy/Sessioni/Sessione 8 - Trascrizione": "Campagne/Tales of the Accademy/Trascrizioni/Sessione 8 - Trascrizione"
+  "Campagne/Tales of the Accademy/Tales of the Accademy": "Campagne/Tales of the Accademy/(Tales of the Accademy)"
+  "Fazioni/Fazioni": "Fazioni/(Fazioni)"
+  "Fazioni/Organizazioni/Accademia di Wissen": "Fazioni/Organizzazioni/Accademia di Wissen"
+  "Fazioni/Organizazioni/Gilda di Konstrukt": "Fazioni/Organizzazioni/Gilda di Konstrukt"
+  "Fazioni/Organizazioni/Ordine della lancia bianca": "Fazioni/Organizzazioni/Ordine della lancia bianca"
+  "Lore/Tempo/Eventi/(Eventi)": "Eventi/(Eventi)"
+  "Lore/Tempo/Eventi/Notte senza stelle": "Eventi/Notte senza stelle"
+  "Lore/Tempo/Notte senza stelle": "Eventi/Notte senza stelle"
+  "Mondo/Erranti/Gelior/Luoghi/Isola di Matamoto": "Mondo/Erranti/Gelior/Nazioni/Isola di Matamoto"
+  "Mondo/Erranti/Gelior/Pianeta di Gelior": "Mondo/Erranti/Gelior/(Pianeta di Gelior)"
+  "Mondo/Erranti/Ignar/Pianeta di Ignar": "Mondo/Erranti/Ignar/(Pianeta di Ignar)"
+  "Mondo/Erranti/Luma/Pianeta di Luma": "Mondo/Erranti/Luma/(Pianeta di Luma)"
+  "Mondo/Erranti/Nocthar/Pianeta di Nocthar": "Mondo/Erranti/Nocthar/(Pianeta di Nocthar)"
+  "Mondo/Erranti/Sylvara/Pianeta di Sylvara": "Mondo/Erranti/Sylvara/(Pianeta di Sylvara)"
+  "Mondo/Erranti/Venthar/Pianeta di Venthar": "Mondo/Erranti/Venthar/(Pianeta di Venthar)"
+  "Mondo/Harret/Pianeta di Harret": "Mondo/Harret/(Pianeta di Harret)"

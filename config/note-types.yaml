@@ -21,8 +21,8 @@ types:
       - Cognome: link
       - Sesso
       - Specie: link
-      - Stato
       - Anno di nascita: number
+      - Anno di morte: number   # empty = alive
       - Compleanno: gday
       - Fede: link
       - Capelli
@@ -41,8 +41,8 @@ types:
       - Cognome: link
       - Sesso
       - Specie: link
-      - Stato
       - Anno di nascita: number
+      - Anno di morte: number   # empty = alive
       - Fede: link
       - Affiliazioni: links
       - Campagne: links
@@ -91,7 +91,13 @@ types:
   Sessione - trascrizione:
     label: Sessione (trascrizione)
     icon: file-text
-    extends: Sessione - riassunto
+    fields:
+      - Immagine: image
+      - Campagna: link
+      - Sessione numero: number
+      - Data sessione: date
+      - Players: links
+      - PG: links
 
   Evento:
     label: Evento o festa
@@ -101,15 +107,11 @@ types:
     #   - "Ricorrente" ticked: it repeats every year (a feast); the year is ignored
     fields:
       - Immagine: image
-      - Campagna: link
-      - Sessione: link
       - Data di inizio: gdate
       - Data di fine: gdate
       - Ricorrente: bool
-      - Luogo: link
       - Divinità: link
       - Culti: links
-      - Partecipanti: links
 
   Mese:
     label: Mese
@@ -188,7 +190,6 @@ types:
       - Immagine: image
       - Nome
       - Tipo di creatura
-      - Tipo di mostro
       - Taglia
       - Pericolosità
       - Allineamento
@@ -203,7 +204,6 @@ types:
       - Stirpe
       - Taglia
       - Longevità
-      - Origine: link
 
   Oggetti:
     label: Oggetto
@@ -304,7 +304,6 @@ types:
     icon: book
     fields:
       - Immagine: image
-      - Data
 
   Manuale:
     label: Manuale
@@ -320,3 +319,22 @@ types:
     icon: folder
     fields:
       - Immagine: image
+
+  Cibo:
+    label: Cibo
+    icon: tools-kitchen-2
+    fields:
+      - Immagine: image
+      - Tipo               # piatto / dolce / bevanda
+      - Provenienza: link
+      - Ingredienti
+
+  Pianta:
+    label: Pianta
+    icon: plant-2
+    fields:
+      - Immagine: image
+      - Tipo               # albero / arbusto / fungo / muschio / erba / fiore
+      - Habitat: links
+      - Pericolosità
+      - Usi

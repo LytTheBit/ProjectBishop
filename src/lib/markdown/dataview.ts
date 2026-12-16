@@ -1,3 +1,5 @@
+import { displayTitle } from "@/lib/content/title";
+import { placeholderUrl } from "@/lib/content/placeholder";
 import type { Note } from "@/lib/content/types";
 import { placeOf, type Vault } from "@/lib/content/vault";
 
@@ -200,7 +202,7 @@ interface Ctx {
 }
 
 function field(name: string, ctx: Ctx): Value {
-  if (name === "this") return { link: ctx.current.path, display: ctx.current.title };
+  if (name === "this") return { link: ctx.current.path, display: displayTitle(ctx.current.title) };
   if (name.startsWith("this.")) return field(name.slice(5), { ...ctx, note: ctx.current });
   const note = ctx.note;
   if (name.toLowerCase().startsWith("file.")) {
@@ -208,21 +210,29 @@ function field(name: string, ctx: Ctx): Value {
     const place = placeOf(note);
     switch (f) {
       case "name": return note.title;
-      case "link": return { link: note.path, display: note.title };
+      case "link": return { link: note.path, display: displayTitle(note.title) };
       case "path": return place + ".md";
       case "folder": return place.split("/").slice(0, -1).join("/");
       case "tags": return note.tags.map((t) => "#" + stripTag(t));
       case "ext": return "md";
+      // "2026-12-13 19:42" (Italian time): sorts correctly as text, and reads well in a table.
+      case "mtime":
+      case "ctime": return note.updated ? new Date(note.updated).toLocaleString("sv-SE", { timeZone: "Europe/Rome" }).slice(0, 16) : null;
       case "aliases": return note.aliases;
       default: return null;
     }
   }
   if (normKey(name) === "tags") return note.tags.map(stripTag);
   if (normKey(name) === "aliases") return note.aliases;
-  if (name in note.frontmatter) return toValue(note.frontmatter[name]);
-  const want = normKey(name);
-  for (const [k, v] of Object.entries(note.frontmatter)) if (normKey(k) === want) return toValue(v);
-  return null;
+  let found: Value = null;
+  if (name in note.frontmatter) found = toValue(note.frontmatter[name]);
+  else {
+    const want = normKey(name);
+    for (const [k, v] of Object.entries(note.frontmatter)) if (normKey(k) === want) (found = toValue(v));
+  }
+  // A page without picture shows the placeholder of its type (cards, infobox expressions).
+  if ((found === null || found === "") && normKey(name) === "immagine") return `![](${placeholderUrl(note)})`;
+  return found;
 }
 
 const targetName = (l: Link) => (l.link.split("/").pop() ?? l.link).normalize("NFC").trim().toLowerCase();
@@ -450,7 +460,11 @@ export function runQuery(src: string, current: Note, vault: Vault): string {
   if (sorts.length === 0) sorts.push({ expr: parseExpr("file.name"), desc: false });
   rows = [...rows].sort((a, b) => {
     for (const s of sorts) {
-      const c = compare(evaluate(s.expr, { note: a, current, vault }), evaluate(s.expr, { note: b, current, vault }));
+      const va = evaluate(s.expr, { note: a, current, vault });
+      const vb = evaluate(s.expr, { note: b, current, vault });
+      // empty values stay at the end whatever the direction
+      if ((va === null) !== (vb === null)) return va === null ? 1 : -1;
+      const c = compare(va, vb);
       if (c !== 0) return s.desc ? -c : c;
     }
     return 0;
@@ -465,7 +479,7 @@ export function runQuery(src: string, current: Note, vault: Vault): string {
     const expr = rest ? parseExpr(rest) : null;
     return rows
       .map((n) => {
-        const link = cell({ link: n.path, display: n.title });
+        const link = cell({ link: n.path, display: displayTitle(n.title) });
         const extra = expr ? cell(evaluate(expr, { note: n, current, vault })) : "";
         return withoutId && expr ? `- ${extra}` : `- ${link}${extra ? ": " + extra : ""}`;
       })

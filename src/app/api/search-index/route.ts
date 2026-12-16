@@ -1,3 +1,4 @@
+import { displayTitle } from "@/lib/content/title";
 import { NextResponse } from "next/server";
 import { getViewer } from "@/lib/auth/viewer";
 import { getVault } from "@/lib/content/vault";
@@ -23,7 +24,7 @@ export async function GET() {
   return NextResponse.json(
     vault.notes.map((n) => ({
       id: n.path,
-      title: n.title,
+      title: displayTitle(n.title),
       path: n.path,
       url: n.url,
       text: toPlainText(n.body).slice(0, 4000),

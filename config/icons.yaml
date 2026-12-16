@@ -31,6 +31,7 @@ folders:
   Campagne/Tales of the Accademy: school
   Campagne/Tales of the Accademy/Quest e misteri: flag-3
   Campagne/Tales of the Accademy/Sessioni: notebook
+  Campagne/Tales of the Accademy/Trascrizioni: file-text
 
   Dei: star
   Eventi: calendar-event
@@ -48,8 +49,33 @@ folders:
   Lore/Tempo/Mesi: calendar-month
 
   Mondo: world
+  Mondo/Astri: sun
   Mondo/Erranti: planet
   Mondo/Harret: map-2
+  Mondo/Erranti/Gelior: planet
+  Mondo/Erranti/Gelior/Geografia: mountain
+  Mondo/Erranti/Gelior/Luoghi: map-pin
+  Mondo/Erranti/Gelior/Nazioni: building-castle
+  Mondo/Erranti/Ignar: planet
+  Mondo/Erranti/Ignar/Geografia: mountain
+  Mondo/Erranti/Ignar/Luoghi: map-pin
+  Mondo/Erranti/Ignar/Nazioni: building-castle
+  Mondo/Erranti/Luma: planet
+  Mondo/Erranti/Luma/Geografia: mountain
+  Mondo/Erranti/Luma/Luoghi: map-pin
+  Mondo/Erranti/Luma/Nazioni: building-castle
+  Mondo/Erranti/Nocthar: planet
+  Mondo/Erranti/Nocthar/Geografia: mountain
+  Mondo/Erranti/Nocthar/Luoghi: map-pin
+  Mondo/Erranti/Nocthar/Nazioni: building-castle
+  Mondo/Erranti/Sylvara: planet
+  Mondo/Erranti/Sylvara/Geografia: mountain
+  Mondo/Erranti/Sylvara/Luoghi: map-pin
+  Mondo/Erranti/Sylvara/Nazioni: building-castle
+  Mondo/Erranti/Venthar: planet
+  Mondo/Erranti/Venthar/Geografia: mountain
+  Mondo/Erranti/Venthar/Luoghi: map-pin
+  Mondo/Erranti/Venthar/Nazioni: building-castle
   Mondo/Harret/Geografia: mountain
   Mondo/Harret/Luoghi: map-pin
   Mondo/Harret/Nazioni: building-castle
@@ -61,6 +87,9 @@ folders:
 
   Personaggi: users
   Personaggi/NPC: user
+  Personaggi/NPC/Animali: paw
+  Personaggi/NPC/Draghi: flame
   Personaggi/PG: user-star
 
   Regolamento: books
+  Regolamento/Daggerheart: swords

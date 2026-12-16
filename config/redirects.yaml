@@ -1,0 +1,17 @@
+# Old addresses that lead to the new ones (addresses are lower-case, without the leading slash).
+# A page that is not found is looked up here before showing the "page not found" message, so links
+# that were shared or bookmarked keep working after pages move. Same-address entries are not needed.
+redirects:
+  "bestiario/piante/todo-muschio": "bestiario/piante/muschio"
+  "campagne/tales-of-the-accademy/sessioni/sessione-10-trascrizione": "campagne/tales-of-the-accademy/trascrizioni/sessione-10-trascrizione"
+  "campagne/tales-of-the-accademy/sessioni/sessione-5-trascrizione": "campagne/tales-of-the-accademy/trascrizioni/sessione-5-trascrizione"
+  "campagne/tales-of-the-accademy/sessioni/sessione-6-trascrizione": "campagne/tales-of-the-accademy/trascrizioni/sessione-6-trascrizione"
+  "campagne/tales-of-the-accademy/sessioni/sessione-7-trascrizione": "campagne/tales-of-the-accademy/trascrizioni/sessione-7-trascrizione"
+  "campagne/tales-of-the-accademy/sessioni/sessione-8-trascrizione": "campagne/tales-of-the-accademy/trascrizioni/sessione-8-trascrizione"
+  "fazioni/organizazioni/accademia-di-wissen": "fazioni/organizzazioni/accademia-di-wissen"
+  "fazioni/organizazioni/gilda-di-konstrukt": "fazioni/organizzazioni/gilda-di-konstrukt"
+  "fazioni/organizazioni/ordine-della-lancia-bianca": "fazioni/organizzazioni/ordine-della-lancia-bianca"
+  "lore/tempo/eventi/eventi": "eventi/eventi"
+  "lore/tempo/eventi/notte-senza-stelle": "eventi/notte-senza-stelle"
+  "lore/tempo/notte-senza-stelle": "eventi/notte-senza-stelle"
+  "mondo/erranti/gelior/luoghi/isola-di-matamoto": "mondo/erranti/gelior/nazioni/isola-di-matamoto"

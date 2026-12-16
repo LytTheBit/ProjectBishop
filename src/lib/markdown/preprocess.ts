@@ -4,6 +4,7 @@ import type { Note } from "@/lib/content/types";
 import { convertLegacyMap } from "@/lib/maps/build";
 import { expandLists } from "./lists";
 import { expandDataview, expandInlineDataview } from "./dataview";
+import { displayTitle } from "@/lib/content/title";
 import { linkLabel } from "@/lib/content/rename";
 import { lookupImage } from "@/lib/content/images";
 import { safeEmbedUrl } from "@/lib/embedHosts";
@@ -95,7 +96,7 @@ export function preprocess(note: Note, vault: Vault): string {
         }
 
         const found = vault.resolve(target);
-        const shown = linkLabel(base, found);
+        const shown = displayTitle(linkLabel(base, found));
         const label = escapeLabel(alias ?? (heading ? `${shown} > ${heading}` : shown));
         if (!found) return `[${label}](# "wikilink-dead")`;
 

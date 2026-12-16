@@ -1,3 +1,4 @@
+import { displayTitle } from "@/lib/content/title";
 import type { Vault } from "@/lib/content/vault";
 
 export interface GraphNode {
@@ -31,7 +32,7 @@ export function buildGraph(vault: Vault): GraphData {
     const place = n.location ?? n.path;
     return {
       id: n.path,
-      title: n.title.replace(/^\(([^()]+)\)$/, "$1"),
+      title: displayTitle(n.title),
       url: n.url,
       group: n.isHome ? "Home" : place.includes("/") ? place.split("/")[0] : "Altro",
       degree: 0,

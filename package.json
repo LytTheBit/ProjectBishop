@@ -15,7 +15,9 @@
     "copy-images": "node scripts/copy-images.mjs",
     "sync:vault": "node scripts/sync-vault.mjs",
     "pull:edits": "node scripts/pull-edits.mjs",
-    "tidy:vault": "node scripts/vault-tidy.mjs"
+    "tidy:vault": "node scripts/vault-tidy.mjs",
+    "migrate:vault": "node scripts/vault-migrate.mjs",
+    "move:note-data": "node scripts/move-note-data.mjs"
   },
   "engines": {
     "node": ">=20"

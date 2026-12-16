@@ -1,3 +1,4 @@
+import { readImageSize } from "./imageSize";
 import { lookupImage } from "@/lib/content/images";
 import { canSee } from "@/lib/auth/roles";
 import { encodeMarkdownPath } from "@/lib/content/slug";
@@ -88,11 +89,6 @@ export function buildMapConfig(raw: unknown, ctx: { vault: Vault; note: Note; de
   if (!isObj(raw)) return { ok: false, error: "i dati della mappa non sono un oggetto JSON" };
   const { vault } = ctx;
 
-  const width = num(raw.width ?? ctx.defaults?.width);
-  const height = num(raw.height ?? ctx.defaults?.height);
-  if (!width || !height || width < 100 || height < 100 || width > 30000 || height > 30000) {
-    return { ok: false, error: "mancano «width» e «height» (dimensioni in pixel dell'immagine)" };
-  }
   const zoomOut = Math.min(4, Math.max(0, num(raw.zoomOut ?? ctx.defaults?.zoomOut) ?? 0));
 
   const layers: MapLayer[] = (Array.isArray(raw.layers) ? raw.layers : [])
@@ -107,6 +103,15 @@ export function buildMapConfig(raw: unknown, ctx: { vault: Vault; note: Note; de
     });
   if (layers.length === 0) {
     return { ok: false, error: "serve almeno una mappa in «layers» (usa «image» con il nome del file)" };
+  }
+
+  // The size of the map is the size of its first picture; "width" and "height" are only needed
+  // to override it (they are no longer written in the notes).
+  const size = layers[0] ? readImageSize(layers[0].url) : undefined;
+  const width = num(raw.width ?? ctx.defaults?.width) ?? size?.width;
+  const height = num(raw.height ?? ctx.defaults?.height) ?? size?.height;
+  if (!width || !height || width < 100 || height < 100 || width > 30000 || height > 30000) {
+    return { ok: false, error: "non riesco a leggere le dimensioni dell'immagine: scrivi «width» e «height» nel blocco della mappa" };
   }
 
   // Optional defaults per tag: { "Città": { "icon": "building-community", "color": "#8b5a2b" } }
