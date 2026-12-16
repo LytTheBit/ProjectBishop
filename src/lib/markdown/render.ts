@@ -80,16 +80,26 @@ function rehypeSections(opts: { enabled: boolean }) {
     const isH2 = (n: Root["children"][number]): n is Element => n.type === "element" && n.tagName === "h2";
     if (!tree.children.some(isH2)) return;
     const out: Root["children"] = [];
+    const sections: Element[] = [];
     let body: ElementContent[] | null = null;
     for (const node of tree.children) {
       if (isH2(node)) {
         body = [];
         node.properties = { ...node.properties, className: [...((node.properties?.className as string[]) ?? []), "fold-head"] };
-        out.push(el("section", { className: ["fold"] }, [node, el("div", { className: ["fold-body"] }, body)]));
+        const wrap = el("div", { className: ["fold-body"] }, body);
+        sections.push(wrap);
+        out.push(el("section", { className: ["fold"] }, [node, wrap]));
       } else if (body) {
         body.push(node as ElementContent);
       } else {
         out.push(node);
+      }
+    }
+    // An illuminated initial on the first paragraph of a section, when it is a long one.
+    for (const wrap of sections) {
+      const first = wrap.children.find((c): c is Element => c.type === "element");
+      if (first?.tagName === "p" && textLength(first) >= 200 && (first.children[0] as { type: string }).type !== "element") {
+        first.properties = { ...first.properties, className: ["has-dropcap"] };
       }
     }
     tree.children = out;

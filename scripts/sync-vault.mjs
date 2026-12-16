@@ -274,6 +274,23 @@ for (const img of plan.images) {
 }
 fs.writeFileSync(cachePath, JSON.stringify(cache, null, 1));
 
+// When each published note was last changed in the vault: the site's "latest changes" list and
+// Dataview's file.mtime read content/note-dates.json. New or changed notes get their file date
+// (a note seen for the first time gets it too, so the list is useful from the first run).
+{
+  const datesPath = path.join(contentDir, "note-dates.json");
+  let dates = {};
+  try { dates = JSON.parse(fs.readFileSync(datesPath, "utf8")); } catch { /* first run */ }
+  const touched = new Set([...plan.newNotes, ...plan.changedNotes]);
+  for (const n of published) {
+    const key = n.relPath.replace(/\.md$/i, "").normalize("NFC");
+    if (touched.has(n) || !dates[key]) dates[key] = fs.statSync(n.file).mtime.toISOString();
+  }
+  const live = new Set(published.map((n) => n.relPath.replace(/\.md$/i, "").normalize("NFC")));
+  for (const k of Object.keys(dates)) if (!live.has(k)) delete dates[k];
+  fs.writeFileSync(datesPath, JSON.stringify(dates, null, 1));
+}
+
 let deleted = 0;
 if (prune) {
   for (const f of plan.extraNotes) fs.rmSync(path.join(contentDir, f), { force: true });

@@ -202,7 +202,7 @@ export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
     if (o.kind === "edit") {
       if (!file || file.fileHash !== o.file_hash) continue;
       // Web-edited properties are a patch over the file's frontmatter.
-      const edited: Note = { ...file, body: o.body, frontmatter: { ...file.frontmatter, ...o.frontmatter }, overridden: true };
+      const edited: Note = { ...file, body: o.body, frontmatter: { ...file.frontmatter, ...o.frontmatter }, overridden: true, updated: o.updated ?? file.updated };
       out.set(file.path, o.title || o.folder !== null ? retitle(edited, o.title, o.former_titles ?? [], o.folder, slugs) : edited);
     } else {
       const slug = pathToSlug(o.note_path);
@@ -223,6 +223,7 @@ export function applyOverrides(files: Note[], overrides: Override[]): Note[] {
         fileHash: null,
         source: "db",
         overridden: false,
+        updated: o.updated ?? undefined,
       };
       out.set(o.note_path, o.title || o.folder !== null ? retitle(created, o.title, o.former_titles ?? [], o.folder, slugs) : created);
     }

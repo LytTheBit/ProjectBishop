@@ -23,6 +23,8 @@ export interface Note {
   overridden: boolean;
   /** Earlier titles of a renamed page (old [[links]] and URLs keep working). */
   formerTitles?: string[];
+  /** When the page was last changed (ISO date): the vault file's date, or the latest approved web edit. */
+  updated?: string;
   /** Folder + title the page is shown at after a move (its `path` stays the stable id). */
   location?: string;
 }

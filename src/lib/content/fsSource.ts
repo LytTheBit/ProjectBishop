@@ -37,9 +37,19 @@ function walk(dir: string, ext: RegExp): string[] {
     .map((f) => f.split(path.sep).join("/"));
 }
 
+/** content/note-dates.json (written by npm run sync:vault): note path -> last change in the vault. */
+function readNoteDates(): Record<string, string> {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, "note-dates.json"), "utf8")) as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
 export const fsNoteSource: NoteSource = {
   async listNotes() {
     const notes: Note[] = [];
+    const dates = readNoteDates();
     for (const file of walk(CONTENT_DIR, /\.md$/i)) {
       const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
       const parsed = matter(raw, matterOptions);
@@ -74,6 +84,7 @@ export const fsNoteSource: NoteSource = {
         fileHash: fileFingerprint(content, data),
         source: "file",
         overridden: false,
+        updated: dates[notePath] ?? dates[notePath + ".md"],
       });
     }
     return notes;
