@@ -19,10 +19,10 @@ Gli dei volevano portare ordine e pace, mentre i draghi volevano mantenere il ca
 Alla fine del conflitto, che a seconda del mito ha durate differenti, gli Dei vinsero, uccidendo il [[Re degli Arcidraghi]] mentre gli altri fuggirono a nascondersi per il [[Cosmo]].
 
 Gli Dei iniziarono quindi a ricostruire il [[Cosmo]]:
-Nel luogo della loro vittoria, crearono il nuovo centro del Cosmo, e il pianeta più grande: [[Pianeta di Harret|Harret]].
+Nel luogo della loro vittoria, crearono il nuovo centro del Cosmo, e il pianeta più grande: [[(Pianeta di Harret)|Harret]].
 Crearono il [[sole]] e la [[luna]] per alternare il giorno e la notte.
 Crearono poi sei pianeti minori per mantenere l'equilibrio tra i piani di esistenza, e alternare le stagioni.
-E infine crearono le loro dimore, le [[Costellazioni]], dove riposare e guardare il mondo da loro creato.
+E infine crearono le loro dimore, le [[(Dei)|Costellazioni]], dove riposare e guardare il mondo da loro creato.
 
 ## Le divinità
 Esistono 12 divinità su Harret. Come i 12 mesi e le 12 costellazioni.

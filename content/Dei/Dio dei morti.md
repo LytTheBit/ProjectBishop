@@ -4,12 +4,11 @@ aliases:
   - Dio della morte
   - Il senza nome
 tags:
-  - V2
 Template: "[[Dio]]"
 Nome: -Senza nome-
 Sesso: ???
 Numero: 11
-Stagione: "[[Stagione Ombrosa]]"
+Stagione: "[[Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]]"
 Mese: "[[11° mese]]"
 Costellazione: "[[Lume dei defunti]]"
 Dominio:

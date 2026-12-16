@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Animali
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Concept Animali.png]]"
 dg-content-classes: dg-cards

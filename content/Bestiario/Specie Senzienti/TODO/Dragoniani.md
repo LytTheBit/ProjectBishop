@@ -9,7 +9,7 @@ tags:
   - Specie
   - Senziente
 Template: "[[Specie Senziente]]"
-Immagine: "![[Dragonidi.png]]"
+Immagine:
 Stirpe: Terza stirpe
 dg-content-classes: dg-cards
 ---
@@ -19,7 +19,7 @@ dg-content-classes: dg-cards
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Pianeti | [[Pianeta di Ignar]] |
+> | Pianeti | [[(Pianeta di Ignar)]] |
 > | Altezza tipica | dai 1,5 ai 2,0m |
 > | Longevità | ~100 anni |
 > ## Regolamento
@@ -31,7 +31,7 @@ I Galapa sono una specie di tartarughe antropomorfe.
 Condividono con i [[Galapa|Tortle]] il [[Sangue verde]]
 
 ## Habitat
-I Galapa sono autoctoni di [[Pianeta di Gelior]], il pianeta del acqua. Ed per questo somigliano spesso a tartarughe di terra. In particolare abitano le zone più sud del pianeta, con un clima più mite e tropicale. 
+I Galapa sono autoctoni di [[(Pianeta di Gelior)]], il pianeta del acqua. Ed per questo somigliano spesso a tartarughe di terra. In particolare abitano le zone più sud del pianeta, con un clima più mite e tropicale. 
 Movimenti migratori hanno portato i Galapa ad abitare anche ad [[Sylvara]], il pianeta della terra, dove si è è venuta a formare una sottospecie di tartarughe di terra.
 
 ## Origini

@@ -4,7 +4,8 @@ aliases:
 tags:
   - Campagna
   - Daggerheart
-Template: "[[Indice]]"
+  - Indice
+Template: "[[Campagna]]"
 Generi:
   - Fantasy
   - Slice of life
@@ -19,7 +20,7 @@ PG:
   - "[[D1-X0N]]"
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
   - "[[Mata Mata|Mata]]"
-Sistema: "[[Daggerheart]]"
+Sistema: "[[(Daggerheart)|Daggerheart]]"
 Immagine: "![[Accademia di Wissen.png]]"
 dg-content-classes: dg-cards
 ---
@@ -44,7 +45,7 @@ dg-content-classes: dg-cards
 *Tales of the Academy* è una campagna ambientata su Harret iniziata nel Maggio del 2026. Ha come giocatori [[Lorenzo Grassi]], [[Lorenzo Camuso]] e [[Nodar Varazashvili]]. 
 E' ambientata nel [[Accademia di Wissen]] situata nel [[Castel Wissen|omonimo castello]], e ha come protagonisti un gruppo di studenti del primo anno:
 - [[Gilgamesh Lugalin d’Aurelian]] giovane umano di nobili origini intento a tenere alto il nome della sua casata.
-- [[Mata Mata]] muscoloso tortle proveniente da [[Pianeta di Gelior|Gelior]] per uno scambio studentesco.
+- [[Mata Mata]] muscoloso tortle proveniente da [[(Pianeta di Gelior)|Gelior]] per uno scambio studentesco.
 - E [[D1-X0N]] un Risvegliato di nuova generazione, spedito al accademia per scoprire i limiti e potenzialità di questa nuova specie.
 
 ## Premessa

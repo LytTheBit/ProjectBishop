@@ -10,13 +10,13 @@ dg-page-title: ""
 
 *Sei cieli, sei pianeti erranti, dodici dèi e un mondo che porta ancora i segni di un impero caduto.*
 
-**Harret** è il [[Pianeta di Harret|pianeta]] al centro del [[Cosmo]], teatro delle campagne di D&D 5e e Daggerheart raccontate in questo wiki. Qui trovi i luoghi, i popoli, le divinità e i personaggi che compongono l'ambientazione, e il diario di ciò che è accaduto al tavolo.
+**Harret** è il [[(Pianeta di Harret)|pianeta]] al centro del [[Cosmo]], teatro delle campagne di D&D 5e e Daggerheart raccontate in questo wiki. Qui trovi i luoghi, i popoli, le divinità e i personaggi che compongono l'ambientazione, e il diario di ciò che è accaduto al tavolo.
 
 > [!warning] Cantiere aperto
 > Il wiki cresce a ogni sessione: alcune pagine sono ancora incomplete o possono cambiare.
 
 ## Da dove iniziare
-- Chi arriva per la prima volta può partire dal [[Pianeta di Harret|pianeta]] e dalle sue [[(Nazioni)|nazioni]].
+- Chi arriva per la prima volta può partire dal [[(Pianeta di Harret)|pianeta]] e dalle sue [[(Nazioni)|nazioni]].
 - Per capire cosa credono i suoi abitanti: [[Religione e divinità]] e i [[(Dei)|dodici dèi]].
 - Per orientarsi nel tempo: il [calendario di Harret](/calendario), i [[(Mesi)|mesi]] e le [[Seimane|seimane]].
 - Per vedere come tutto si collega: il [[Mappamondo]], il [[Cosmo]] interattivo e il [grafo delle pagine](/grafo).

@@ -5,11 +5,9 @@ aliases:
   - Campanari
 tags:
   - Specie
-  - V2
   - Golem
 Template: "[[Voce bestiario]]"
 Nome: Golem Camminatore
-Tipo di mostro: "[[(Golem)]]"
 Taglia: Media
 Pericolosità: Media
 Allineamento: Legale-Neutrale
@@ -24,7 +22,6 @@ Immagine: "![[Sun Walker.jpg]]"
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Tipo | `= this["Tipo di mostro"]` |
 > | Taglia | `= this.Taglia` |
 > | Pericolosità | `= choice(this.Pericolosità, this.Pericolosità, "???")` |
 > | Habitat | `= this.Habitat` |

@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Armature
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Maschera della tenacia.png]]"
 dg-content-classes: dg-cards

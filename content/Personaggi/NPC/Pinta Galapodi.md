@@ -5,14 +5,13 @@ aliases:
   - Generale Galapodi
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: Vivo
 Nome: Pinta
 Cognome: "[[Galapodi]]"
 Specie: "[[Galapa|Tortle]]"
 Anno di nascita: 1123
+Anno di morte:
 Affiliazioni:
   - "[[Scuola militare testuggine]]"
   - "[[Arcipelago Tangata]]"
@@ -31,7 +30,7 @@ Fede: "[[Dea del acqua#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Ex generale e ora professore della [[Scuola militare testuggine]] del [[Arcipelago Tangata]]

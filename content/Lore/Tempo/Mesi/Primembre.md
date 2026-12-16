@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["1° mese", "1° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 1
 Numero: 1
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Piovosa|Stagione Piovosa]]"
 Giorni: 30

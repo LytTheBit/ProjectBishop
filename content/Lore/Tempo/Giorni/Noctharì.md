@@ -1,15 +1,14 @@
 ---
 dg-publish: true
-aliases: null
-tags: null
+aliases:
+tags:
 Template: "[[Giorno]]"
-Ordine: 6
 Numero: 6
-Pianeta: "[[Mondo/Erranti/Nocthar/Pianeta di Nocthar|Nocthar]]"
+Pianeta: "[[(Pianeta di Nocthar)|Nocthar]]"
 Elemento: Buio
 ---
 
-Noctharì è il sesto giorno della seimana ed è ispirato al pianeta errante [[Mondo/Erranti/Nocthar/Pianeta di Nocthar|Nocthar]] (buio).
+Noctharì è il sesto giorno della seimana ed è ispirato al pianeta errante [[(Pianeta di Nocthar)|Nocthar]] (buio).
 
 Giornata lavorativa.
 

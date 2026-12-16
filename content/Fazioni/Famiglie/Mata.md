@@ -2,7 +2,6 @@
 dg-publish: true
 dg-content-classes: dg-cards
 tags:
-  - V2
 Template: "[[Famiglia]]"
 Capo: "[[Moto Mata]]"
 Sede Principale: "[[Isola di Matamoto]]"
@@ -28,16 +27,8 @@ Immagine: "![[Clan Mata.png]]"
 Piccola famiglia nobile del [[Arcipelago Tangata]], governano sul [[Isola di Matamoto]] col titolo di *"rangatita"* (signori del isola)
 
 ## Storia
-.
-.
-.
-.
 
 ## Al giorno d'oggi
-.
-.
-.
-.
 
 ## Membri
 ```dataview

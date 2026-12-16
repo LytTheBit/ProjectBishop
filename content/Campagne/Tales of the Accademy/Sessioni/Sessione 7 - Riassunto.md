@@ -5,6 +5,8 @@ tags:
 Template: "[[Sessione - riassunto]]"
 Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 11/10/2026
+Data di inizio: 10/02/1227
+Data di fine: 28/02/1227
 Players:
   - "[[Lorenzo Camuso]]"
   - "[[Lorenzo Grassi]]"
@@ -15,8 +17,6 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "7"
 Immagine: "![[Preview Tales of the Academy.png]]"
-Inizio in game: 10/02/1227
-Fine in game: 28/02/1227
 ---
 
 La sessione inizia con i personaggi che provano a decidere cosa fare. Dopo aver discusso per un pochino decidono di saltare il secondo esame per dirigersi ad [[Città di Eisenbahn|Eisenbahn]], [[Città Libere|Città Indipendenti]] al di la delle [[Vette Grigie]] dove dovrebbe trovarsi [[Alma Seele]]. Madre di [[D1-X0N]] e creatrice dei [[Risvegliati]].

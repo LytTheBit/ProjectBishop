@@ -5,6 +5,8 @@ tags:
 Template: "[[Sessione - riassunto]]"
 Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 20/06/2026
+Data di inizio: 17/10/1226
+Data di fine: 26/10/1226
 Players:
   - "[[Lorenzo Camuso]]"
   - "[[Lorenzo Grassi]]"
@@ -17,8 +19,6 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "2"
 Immagine: "![[Preview Tales of the Academy.png]]"
-Inizio in game: 17/10/1226
-Fine in game: 26/10/1226
 ---
 Ad assistere la sessione sono venuti [[Andrea Gufarelli]] e [[Martina Schirone]]
 

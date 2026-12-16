@@ -4,12 +4,11 @@ aliases:
   - Memor
   - Dio della conoscenza
 tags:
-  - V2
 Template: "[[Dio]]"
 Nome: Memor
 Sesso: Maschio
 Numero: 5
-Stagione: "[[Stagione Ombrosa]]"
+Stagione: "[[Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]]"
 Mese: "[[5° mese]]"
 Costellazione: "[[Tomo dei sapienti]]"
 Dominio:

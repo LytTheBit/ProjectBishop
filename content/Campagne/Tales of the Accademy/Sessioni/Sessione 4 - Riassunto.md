@@ -5,6 +5,8 @@ tags:
 Template: "[[Sessione - riassunto]]"
 Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 18/07/2026
+Data di inizio: 04/12/1226
+Data di fine: 18/01/1226
 Players:
   - "[[Lorenzo Camuso]]"
   - "[[Lorenzo Grassi]]"
@@ -15,8 +17,6 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "4"
 Immagine: "![[Preview Tales of the Academy.png]]"
-Inizio in game: 04/12/1226
-Fine in game: 18/01/1226
 ---
 
 Siamo nel [[12° mese]], nella [[Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]]. La neve comincia a cadere e a ricoprire la scuola e le montagne circostanti.

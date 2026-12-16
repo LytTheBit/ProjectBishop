@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["7° mese", "7° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 7
 Numero: 7
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Afosa|Stagione Afosa]]"
 Divinità: "[[Dio della tempesta]]"

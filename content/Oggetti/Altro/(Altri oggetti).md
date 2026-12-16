@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Altri oggetti
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Scrigno vuoto.png]]"
 dg-content-classes: dg-cards

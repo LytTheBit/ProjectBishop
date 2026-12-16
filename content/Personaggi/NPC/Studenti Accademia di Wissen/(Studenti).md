@@ -4,6 +4,7 @@ aliases:
   - Studenti
   - Studenti Accademia di Wissen
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Uniformi studenti Wissen.png]]"
 dg-content-classes: dg-cards
@@ -22,6 +23,6 @@ TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Studenti"
 FROM "Personaggi/NPC/Studenti Accademia di Wissen"
-WHERE file.folder = this.file.folder AND Template != [[Indice]] AND dg-publish = true
+WHERE file.folder = this.file.folder AND !contains(tags, "Indice") AND dg-publish = true
 SORT file.name ASC
 ```

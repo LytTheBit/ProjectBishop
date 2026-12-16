@@ -4,6 +4,7 @@ aliases:
   - Organizzazioni
   - Gilde e ordini
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Emblema gilda.png]]"
 dg-content-classes: dg-cards

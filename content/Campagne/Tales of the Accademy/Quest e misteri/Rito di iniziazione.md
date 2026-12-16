@@ -4,7 +4,7 @@ aliases:
 tags:
 Template: "[[Quest]]"
 Campagna: "[[(Tales of the Accademy)]]"
-Mandante: "[[Persona NPC]]"
+Mandante:
 Completata: true
 Immagine: "![[Icona Quest.png]]"
 ---

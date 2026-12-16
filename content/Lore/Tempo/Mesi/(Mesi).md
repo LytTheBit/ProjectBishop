@@ -2,9 +2,10 @@
 dg-publish: true
 aliases:
   - Mesi
-tags: null
+tags:
+  - Indice
 Template: "[[Indice]]"
-Immagine: "![[Stagioni su Harret.png]]"
+Immagine: "![[Stagioni su Harret.jpeg]]"
 ---
 
 L'anno di Harret ha 12 mesi da 30 giorni, uno per ogni divinità e costellazione. Ogni coppia di mesi forma una stagione. Per vedere sessioni, feste e compleanni apri il [calendario](/calendario).

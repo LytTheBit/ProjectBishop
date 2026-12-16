@@ -19,7 +19,7 @@ dg-content-classes: dg-cards
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Pianeti | [[Pianeta di Harret]], [[Pianeta di Sylvara]], [[Pianeta di Ignar]] |
+> | Pianeti | [[(Pianeta di Harret)]], [[(Pianeta di Sylvara)]], [[(Pianeta di Ignar)]] |
 > | Altezza tipica | dai 1,0 ai 1,4m |
 > | Longevità | ~30 anni |
 > ## Regolamento

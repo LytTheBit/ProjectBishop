@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["3° mese", "3° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 3
 Numero: 3
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Rigogliosa|Stagione Rigogliosa]]"
 Giorni: 30

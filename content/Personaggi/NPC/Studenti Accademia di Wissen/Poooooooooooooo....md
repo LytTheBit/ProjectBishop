@@ -5,14 +5,13 @@ aliases:
   - Poul
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: Vivo
 Nome: Poul
 Cognome: "[[Accademia di Wissen|Wissen]]"
 Specie: "[[Umani]]"
 Anno di nascita: 1206
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
 Campagne:
@@ -34,7 +33,7 @@ Fede: "[[Dea della luna#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Studente del [[Accademia di Wissen]]. Studia Arte e musica.

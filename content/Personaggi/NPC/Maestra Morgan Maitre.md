@@ -4,14 +4,13 @@ aliases:
   - Morgan Maitre
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: "646"
 Nome: Steven
 Cognome: "[[Strong]]"
 Specie: "[[Umani]]"
 Anno di nascita: 590
+Anno di morte: 646
 Affiliazioni:
   - "[[Ordine dei maghi di torre storta]]"
   - "[[Accademia di Wissen#Fondatori]]"
@@ -31,7 +30,7 @@ Fede:
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], choice(this.Stato, "Morto (a " + string(number(default(this.Stato, 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Una dei 3 eroi che sconfissero il [[Beredar|Drago Beredar]]. Fu una importante maga per l'[[Ordine dei maghi di torre storta]].

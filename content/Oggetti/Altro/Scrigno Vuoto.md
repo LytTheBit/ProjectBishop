@@ -4,7 +4,6 @@ aliases:
   - 
 tags:
   - Oggetto
-  - V2
 Template: "[[Oggetti]]"
 Tipo di Oggetto: Scrigno
 Possessori:

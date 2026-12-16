@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["6° mese", "6° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 6
 Numero: 6
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Radiosa|Stagione Radiosa]]"
 Divinità: "[[Dio del sole]]"

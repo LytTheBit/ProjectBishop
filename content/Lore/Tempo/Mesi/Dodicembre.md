@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["12° mese", "12° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 12
 Numero: 12
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]]"
 Divinità: "[[Dea della luna]]"

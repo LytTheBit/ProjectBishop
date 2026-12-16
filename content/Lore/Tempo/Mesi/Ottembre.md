@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["8° mese", "8° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 8
 Numero: 8
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Afosa|Stagione Afosa]]"
 Giorni: 30

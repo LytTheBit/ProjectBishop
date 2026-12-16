@@ -3,14 +3,13 @@ dg-publish: true
 aliases:
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: Vivo
 Nome: Ziegel
 Cognome: "[[Granit]]"
 Specie: "[[Giganti|Gigante]]"
 Anno di nascita: 1143
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Professori]]"
 Campagne:
@@ -27,7 +26,7 @@ Immagine: "![[Ziegel Granit.png]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Professore di Cavalleria e Coraggio al [[Accademia di Wissen]]. 

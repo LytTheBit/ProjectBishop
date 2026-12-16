@@ -3,14 +3,13 @@ dg-publish: true
 aliases:
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: Vivo
 Nome: John
 Cognome: "[[Clayton]]"
 Specie: "[[Umani]]"
 Anno di nascita: 1203
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
 Campagne:
@@ -27,7 +26,7 @@ Immagine: "![[John Clayton.png]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Studente del quarto anno [[Accademia di Wissen]] e il figlio primogenito del capo di una tribù seminomade del est. Ora elevati a cavalieri della [[Città di Dumar]].

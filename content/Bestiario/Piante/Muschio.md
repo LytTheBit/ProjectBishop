@@ -9,7 +9,7 @@ tags:
 Template: "[[Info]]"
 Immagine: "![[Muschio magico.png]]"
 ---
-Il muschio è una pianta tossica che può creare dipendenza se consumata in grandi quantità. E' originaria di [[Pianeta di Sylvara|Sylvara]] ma è stata diffusa un po' in tutto il cosmo. 
+Il muschio è una pianta tossica che può creare dipendenza se consumata in grandi quantità. E' originaria di [[(Pianeta di Sylvara)|Sylvara]] ma è stata diffusa un po' in tutto il cosmo. 
 E' particolarmente diffusa soprattutto grazie alle sue proprietà inibitorie e allucinogene. 
 
 
@@ -27,8 +27,6 @@ I suoi effetti non sono troppo forti, leggeri stordimenti e un leggero effetto d
 La poltiglia di muschio verde è solitamente illegale.
 Il Tabacco di muschio è particolarmente apprezzato ed è la forma di fumo più diffusa su Harret.
 L'incenso è comune ma non cosi diffuso.
-.
-.
 
 
 ### Muschio Blu
@@ -38,9 +36,6 @@ E' per questo spesso usato per gli incensi. Soprattutto grandi maghi e nobili co
 
 La poltiglia e il tabacco di blu sono comunque illegali in molti paesi.
 In particolare la poltiglia, che può tenere una persona sotto stato confusionale per ore se non giorni.
-.
-.
-.
 
 
 ### Muschio Rosso

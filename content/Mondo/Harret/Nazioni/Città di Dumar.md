@@ -3,7 +3,6 @@ dg-publish: true
 aliases:
   - Dumar
 tags:
-  - V2
   - Città
   - Nazione
 Template: "[[Nazione]]"

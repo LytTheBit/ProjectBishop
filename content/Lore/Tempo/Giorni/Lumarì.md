@@ -1,15 +1,14 @@
 ---
 dg-publish: true
-aliases: null
-tags: null
+aliases:
+tags:
 Template: "[[Giorno]]"
-Ordine: 3
 Numero: 3
-Pianeta: "[[Mondo/Erranti/Luma/Pianeta di Luma|Luma]]"
+Pianeta: "[[(Pianeta di Luma)|Luma]]"
 Elemento: Luce
 ---
 
-Lumarì è il terzo giorno della seimana ed è ispirato al pianeta errante [[Mondo/Erranti/Luma/Pianeta di Luma|Luma]] (luce).
+Lumarì è il terzo giorno della seimana ed è ispirato al pianeta errante [[(Pianeta di Luma)|Luma]] (luce).
 
 Molte feste religiose capitano questo giorno.
 Giornata lavorativa.

@@ -4,6 +4,7 @@ aliases:
   - Nazioni
   - Regni
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Concept Città Libera.png]]"
 dg-content-classes: dg-cards

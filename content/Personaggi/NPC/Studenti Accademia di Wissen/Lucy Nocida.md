@@ -4,14 +4,13 @@ aliases:
   - Lucy
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Femmina
-Stato: Vivo
 Nome: Lucy
 Cognome: "[[Nocida]]"
 Specie: "[[Umani]]"
 Anno di nascita: 1206
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
 Campagne:
@@ -31,7 +30,7 @@ Fede: "[[Dea della luna#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Studentessa del [[Accademia di Wissen]] e cameriera di [[Amity Drusilla Dumar]]. In qualche modo è stata ammessa nel accademia anche senza particolare talenti o senza essere di origine nobile. Probabilmente per meritò del amica... che forse voleva solo portarsi dietro una cameriera....

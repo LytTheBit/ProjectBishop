@@ -7,14 +7,13 @@ aliases:
   - 072 il Moschettiere
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Assessuato
-Stato: "1227"
 Nome: "072"
 Cognome:
 Specie: "[[Risvegliati|Risvegliato]]"
 Anno di nascita: 1217
+Anno di morte: 1227
 Affiliazioni:
   - "[[Gilda di Konstrukt]]"
   - "[[Risvegliati Insorti]]"
@@ -33,7 +32,7 @@ Fede: ???
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], choice(this.Stato, "Morto (a " + string(number(default(this.Stato, 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Uno primissimi [[Risvegliati]] della [[Gilda di Konstrukt]]. 

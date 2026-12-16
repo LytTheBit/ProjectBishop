@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Piante
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Pini spezzati bozza.png]]"
 dg-content-classes: dg-cards
@@ -23,6 +24,6 @@ TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Piante"
 FROM "Bestiario/Piante"
-WHERE file.folder = this.file.folder AND Template != [[Indice]] AND dg-publish = true
+WHERE file.folder = this.file.folder AND !contains(tags, "Indice") AND dg-publish = true
 SORT file.name ASC
 ```

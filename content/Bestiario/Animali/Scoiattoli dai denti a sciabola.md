@@ -4,7 +4,6 @@ aliases:
   - 
 tags:
   - Specie
-  - V2
   - Animale
 Template: "[[Voce bestiario]]"
 Nome: Scoiattoli dai denti a sciabola
@@ -33,16 +32,9 @@ Immagine: "![[Scoiattolo dai denti a sciabola.png]]"
 
 ## Descrizione
 Una `= this.Nome` di taglia `= this.Taglia` si presenta come...
-.
-.
 
 ## Habitat e distribuzione
 Si trova principalmente in `= this.Habitat`.
-.
-.
 
 ## Capacità e tratti distintivi
-.
-.
-.
 

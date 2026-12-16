@@ -4,14 +4,13 @@ aliases:
   - Mata
 tags:
   - PG
-  - V2
 Template: "[[PG]]"
 Sesso: Maschio
-Stato: Vivo
 Nome: Mata
 Cognome: "[[Mata]]"
 Specie: "[[Galapa]]"
 Anno di nascita: 1206
+Anno di morte:
 Compleanno: 10/10
 Capelli: -Non ne ha-
 Carnagione: Verde
@@ -36,7 +35,7 @@ Fede: "[[Dea del acqua#Fedeli]]"
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
 > | Compleanno | `= this.Compleanno` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Giocatore | `= this.Giocatore` |
 > | Affiliato | `= this.Affiliazioni` |
 
@@ -44,21 +43,12 @@ Studente Galapa dell'[[Accademia di Wissen]], raccomandato dal suo vecchio inseg
 
 ## Legami
 Il suo maestro e mentore è [[Pinta Galapodi]], che ha caldeggiato la sua ammissione all'Accademia.
-.
-.
-.
 
 ## Aspetto e carattere
 E' una tartaruga, non ha i capelli... credo...
 Il suo cibo preferito è `= this["Cibo preferito"]`.
-.
-.
-.
 
 ## Capacità
-.
-.
-.
 
 ### Scheda Daggerhart
 > [!infobox|right]

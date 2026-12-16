@@ -1,15 +1,14 @@
 ---
 dg-publish: true
-aliases: null
-tags: null
+aliases:
+tags:
 Template: "[[Giorno]]"
-Ordine: 5
 Numero: 5
-Pianeta: "[[Mondo/Erranti/Venthar/Pianeta di Venthar|Venthar]]"
+Pianeta: "[[(Pianeta di Venthar)|Venthar]]"
 Elemento: Aria
 ---
 
-Ventharì è il quinto giorno della seimana ed è ispirato al pianeta errante [[Mondo/Erranti/Venthar/Pianeta di Venthar|Venthar]] (aria).
+Ventharì è il quinto giorno della seimana ed è ispirato al pianeta errante [[(Pianeta di Venthar)|Venthar]] (aria).
 
 Tecnicamente una giornata festiva, ma molti poveri lavorano comunque.
 

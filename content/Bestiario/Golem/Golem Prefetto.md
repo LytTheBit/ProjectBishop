@@ -4,11 +4,9 @@ aliases:
   - Golem del Accademia
 tags:
   - Specie
-  - V2
   - Golem
 Template: "[[Voce bestiario]]"
 Nome: Golem Prefetto
-Tipo di mostro: "[[(Golem)]]"
 Taglia: Media
 Pericolosità: Bassa
 Allineamento: Legale-Neutrale
@@ -22,7 +20,6 @@ Immagine: "![[Golem Accademia 1.png]]"
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Tipo | `= this["Tipo di mostro"]` |
 > | Taglia | `= this.Taglia` |
 > | Pericolosità | `= choice(this.Pericolosità, this.Pericolosità, "???")` |
 > | Habitat | `= this.Habitat` |

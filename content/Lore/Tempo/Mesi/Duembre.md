@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["2° mese", "2° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 2
 Numero: 2
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Piovosa|Stagione Piovosa]]"
 Divinità: "[[Dea del acqua]]"

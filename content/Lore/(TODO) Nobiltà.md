@@ -26,3 +26,7 @@ Cavalieri non col titolo ereditario. Spesso grandi guerrieri.
 ## Nobiltà indipendente
 Signori delle [[Città Libere]]
 Solitamente molto ricchi, ma poco potenti e influenti
+
+## Altri tipi di Nobiltà
+### Nobiltà su Gelior
+Su [[Gelior]] 

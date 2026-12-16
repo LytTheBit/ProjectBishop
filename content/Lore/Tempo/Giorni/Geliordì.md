@@ -1,15 +1,15 @@
 ---
 dg-publish: true
-aliases: ["Geliodì"]
-tags: null
+aliases:
+  - Geliodì
+tags:
 Template: "[[Giorno]]"
-Ordine: 1
 Numero: 1
-Pianeta: "[[Mondo/Erranti/Gelior/Pianeta di Gelior|Gelior]]"
+Pianeta: "[[(Pianeta di Gelior)|Gelior]]"
 Elemento: Acqua
 ---
 
-Geliordì è il primo giorno della seimana ed è ispirato al pianeta errante [[Mondo/Erranti/Gelior/Pianeta di Gelior|Gelior]] (acqua).
+Geliordì è il primo giorno della seimana ed è ispirato al pianeta errante [[(Pianeta di Gelior)|Gelior]] (acqua).
 
 Per i poveri è anche il giorno del bagno.
 Giornata lavorativa.

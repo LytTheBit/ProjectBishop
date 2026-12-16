@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Quest
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Icona Quest.png]]"
 dg-content-classes: dg-cards

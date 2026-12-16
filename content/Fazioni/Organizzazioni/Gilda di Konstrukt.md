@@ -2,7 +2,6 @@
 dg-publish: true
 dg-content-classes: dg-cards
 tags:
-  - V2
 Template: "[[Organizzazione]]"
 Capo: "[[Riese Konstrukt III]]"
 Sede Principale:
@@ -34,9 +33,6 @@ Konstrukt mantiene inoltre enormi archivi segreti sui processi di creazione dei 
 La gilda gode di grande influenza politica e accademica, avendo rapporti diretti con l'[[Accademia di Wissen]]. 
 
 ## Statuto
-.
-.
-.
 
 ## Membri
 ```dataview

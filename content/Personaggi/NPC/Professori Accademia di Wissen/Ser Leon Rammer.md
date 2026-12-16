@@ -5,14 +5,13 @@ aliases:
   - Ser Leon
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: Vivo
 Nome: Leon
 Cognome: "[[Rammer]]"
 Specie: "[[Umani]]"
 Anno di nascita: 1167
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Professori]]"
   - "[[(TODO) Regno di Rumiria]]"
@@ -31,7 +30,7 @@ Fede: "[[Dio del sole#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Professore di Scienze Politiche e Reali al [[Accademia di Wissen]] e fratello minore di [[(TODO) Re Roland Rammer|Re Rammer]] del [[(TODO) Regno di Rumiria]].

@@ -17,7 +17,7 @@ dg-content-classes: dg-cards
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Pianeti | [[Pianeta di Gelior]], [[Sylvara]] |
+> | Pianeti | [[(Pianeta di Gelior)]], [[Sylvara]] |
 > | Altezza tipica | dai 1,2 ai 1,8m |
 > | Longevità | ~150 anni |
 > ## Regolamento
@@ -29,8 +29,8 @@ I Galapa sono una specie di tartarughe antropomorfe.
 Condividono con i [[Dragoniani]] il [[Sangue verde]]
 
 ## Habitat
-I Galapa sono autoctoni di [[Pianeta di Gelior]], il pianeta del acqua. Ed per questo somigliano spesso a tartarughe di terra. In particolare abitano le zone più sud del pianeta, con un clima più mite e tropicale. 
-Movimenti migratori hanno portato i Galapa ad abitare anche ad [[Pianeta di Sylvara]], il pianeta della terra, dove si è è venuta a formare una sottospecie di tartarughe di terra.
+I Galapa sono autoctoni di [[(Pianeta di Gelior)]], il pianeta del acqua. Ed per questo somigliano spesso a tartarughe di terra. In particolare abitano le zone più sud del pianeta, con un clima più mite e tropicale. 
+Movimenti migratori hanno portato i Galapa ad abitare anche ad [[(Pianeta di Sylvara)]], il pianeta della terra, dove si è è venuta a formare una sottospecie di tartarughe di terra.
 
 ## Origini
 Nessuno sa con sicurezza delle loro origini, alcuni pensano siano stati creati dalla [[Dea del acqua]], o che siano legati in qualche modo ai draghi vista la loro natura da rettile. 

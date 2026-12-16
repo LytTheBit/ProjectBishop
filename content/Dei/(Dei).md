@@ -4,6 +4,7 @@ aliases:
   - Dei
   - Divinità
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Dea della luna.png]]"
 dg-content-classes: dg-cards

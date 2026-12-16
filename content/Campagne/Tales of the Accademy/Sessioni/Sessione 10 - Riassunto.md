@@ -5,6 +5,8 @@ tags:
 Template: "[[Sessione - riassunto]]"
 Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 15/11/2026
+Data di inizio: 01/04/1227
+Data di fine: 25/04/1227
 Players:
   - "[[Lorenzo Camuso]]"
   - "[[Lorenzo Grassi]]"
@@ -15,8 +17,6 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "10"
 Immagine: "![[Preview Tales of the Academy.png]]"
-Inizio in game: 01/04/1227
-Fine in game: 25/04/1227
 ---
 Siamo all'inizio del 4° [[(Mesi)|mese]].
 

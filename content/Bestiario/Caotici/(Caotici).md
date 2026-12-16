@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Caotici
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Concept Caotici.png]]"
 dg-content-classes: dg-cards

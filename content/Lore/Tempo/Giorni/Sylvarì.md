@@ -1,15 +1,14 @@
 ---
 dg-publish: true
-aliases: null
-tags: null
+aliases:
+tags:
 Template: "[[Giorno]]"
-Ordine: 2
 Numero: 2
-Pianeta: "[[Mondo/Erranti/Sylvara/Pianeta di Sylvara|Sylvara]]"
+Pianeta: "[[(Pianeta di Sylvara)|Sylvara]]"
 Elemento: Terra
 ---
 
-Sylvarì è il secondo giorno della seimana ed è ispirato al pianeta errante [[Mondo/Erranti/Sylvara/Pianeta di Sylvara|Sylvara]] (terra).
+Sylvarì è il secondo giorno della seimana ed è ispirato al pianeta errante [[(Pianeta di Sylvara)|Sylvara]] (terra).
 
 Giornata lavorativa.
 

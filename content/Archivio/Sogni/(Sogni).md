@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Sogni
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Archivio.png]]"
 dg-content-classes: dg-cards

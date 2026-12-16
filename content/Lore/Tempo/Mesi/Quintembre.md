@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["5° mese", "5° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 5
 Numero: 5
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Radiosa|Stagione Radiosa]]"
 Divinità: "[[Dio della conoscenza]]"

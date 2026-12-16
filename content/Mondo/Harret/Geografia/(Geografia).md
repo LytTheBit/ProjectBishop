@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Geografia
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Vette Grigie.png]]"
 dg-content-classes: dg-cards

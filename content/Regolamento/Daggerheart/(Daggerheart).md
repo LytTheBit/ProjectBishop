@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Manuali Daggerheart
 tags:
+  - Indice
 Template: "[[Indice]]"
 dg-content-classes: dg-cards
 ---

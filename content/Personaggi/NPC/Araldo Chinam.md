@@ -7,14 +7,13 @@ aliases:
   - Chinam signore dalle molte maschere
 tags:
   - NPC
-  - V2
 Template: "[[NPC-Araldo]]"
 Sesso: ???
-Stato: Vivo
 Nome: Chinam
 Cognome: "[[???]]"
 Specie: "[[Araldi|Araldo]]"
 Anno di nascita: -2000
+Anno di morte:
 Affiliazioni:
 Campagne:
   - "[[(Tales of the Accademy)]]"
@@ -33,7 +32,7 @@ Dominio Araldico: Araldo del Identità
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 ???

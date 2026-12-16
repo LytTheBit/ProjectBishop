@@ -4,15 +4,15 @@ aliases:
   - Harret
   - Terra
 tags:
+  - Indice
 Template: "[[Corpo Celeste]]"
+Tipo: Pianeta
+Cielo: Centro del Cosmo
+Elemento:
 Immagine: "![[Harret.png]]"
 dg-content-classes: 
 - "dg-cards"
 - "map-page"
-dg-show-inline-title: true
-mapWidth: 1600
-mapHeight: 2263
-mapZoomOut: "1"
 ---
 
 > [!infobox|right]
@@ -24,7 +24,7 @@ mapZoomOut: "1"
 Harret è il pianeta al centro del [[Cosmo]]. E' il pianeta più grande per dimensioni, ed anche quello con la più vasta biodiversità
 
 ## Storia
- Si racconta che sia stato creato dagli [[Religione e divinità|Dei]] nel luogo della loro vittoria sugli [[Arcidraghi]] come simbolo della loro supremazia.
+Si racconta che sia stato creato dagli [[Religione e divinità|Dei]] nel luogo della loro vittoria sugli [[Arcidraghi]] come simbolo della loro supremazia.
 Fu uno sforzo condiviso da tutti gli dei.
 
 ## Habitat
@@ -43,24 +43,33 @@ Per saperne di più: [[Stagioni su Harret]]
 
 ## Cosa c'è ad Harret?
 
+#### La geografia di Harret
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Geografia"
+FROM "Mondo/Harret/Geografia"
+WHERE dg-publish = true AND !contains(tags, "Indice")
+SORT file.name ASC
+```
+
 #### Regni di Harret
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Nazioni"
 FROM "Mondo/Harret/Nazioni"
-WHERE dg-publish = true AND Template = [[Nazione]]
+WHERE dg-publish = true AND !contains(tags, "Indice")
 SORT file.name ASC
 ```
 
 #### Luoghi di Harret
-
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Luoghi"
 FROM "Mondo/Harret/Luoghi"
-WHERE dg-publish = true AND Template = [[Posto]]
+WHERE dg-publish = true AND !contains(tags, "Indice")
 SORT file.name ASC
 ```
 
@@ -69,6 +78,7 @@ SORT file.name ASC
 <div id="map-canvas" style="width:100%; height:850px; border-radius:8px; border:1px solid var(--interactive-accent);"></div>
 <script type="application/json" id="map-data">
 {
+  "zoomOut": 1,
   "layers": [
     { "label": "Vecchia", "url": "/img/user/(0) Immagini/Mondo/Mappe/Mappa-Harret-Vecchia.png" },
     { "label": "Geografica", "url": "/img/user/(0) Immagini/Mondo/Mappe/Mappa-Harret-Geografica.png" },

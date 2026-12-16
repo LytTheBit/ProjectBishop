@@ -2,7 +2,6 @@
 dg-publish: true
 dg-content-classes: dg-cards
 tags:
-  - V2
 Template: "[[Famiglia]]"
 Capo: "[[Duca Qamar]]"
 Sede Principale: "[[Ducato di Qamar]]"
@@ -28,12 +27,6 @@ Immagine: "![[Qamar.png]]"
 La famiglia Qamar è la seconda più importante famiglia ducale del [[(TODO) Regno di Uruck]]. Uno dei più potenti regni del continente. Governano sul ducato dal omonimo nome: [[Ducato di Qamar]].
 
 ## Storia
-.
-.
-.
-.
-.
-.
 
 ## Al giorno d'oggi
 Al giorno d'oggi gli Qamar sono una delle famiglie più ricche ed influenti del regno di [[(TODO) Regno di Uruck|Xxx]].

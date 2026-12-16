@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Lettere
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Lettera.png]]"
 dg-content-classes: dg-cards

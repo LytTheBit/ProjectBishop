@@ -3,7 +3,6 @@ dg-publish: true
 aliases:
   - Kaitani
 tags:
-  - V2
 Template: "[[Dio]]"
 Nome: Kaitani
 Sesso: Femmina
@@ -33,30 +32,14 @@ dg-content-classes: dg-cards
 > | Dominio | `= this.Dominio` |
 > | Culti | `= this.Culti` |
 
-.
-.
-.
-.
-.
 
 ## Aspetto
-.
-.
-.
-.
-.
 
 
 
 ## Miti e tradizioni
-.
-.
-.
 
 #### Funerali
-.
-.
-.
 
 #### Mito: La nascita dei Tortle
 Esistono un sacco di leggende sulla nascita dei [[Galapa|Tortle]]. Molte delle quali prevedono proprio la Dea del acqua.
@@ -68,8 +51,6 @@ La costellazione legata ad [[Dea del acqua|Kaitani]] è il [[Mulinello]]. Visibi
 
 
 ## Religione
-.
-.
 ### Clero
 ```dataview
 TABLE WITHOUT ID

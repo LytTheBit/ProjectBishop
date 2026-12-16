@@ -4,14 +4,13 @@ aliases:
   - Ruggie
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: Morto
 Nome: Ruggie
 Cognome: "[[Kerma]]"
 Specie: "[[Umani]]"
 Anno di nascita: 1201
+Anno di morte: 1222
 Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
   - "[[Gilda di Konstrukt]]"
@@ -34,7 +33,7 @@ Fede: "[[Dio della conoscenza#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Studente del [[Accademia di Wissen]]. Studia Magia e misteri.

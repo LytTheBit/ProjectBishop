@@ -5,6 +5,7 @@ aliases:
   - Specie senzienti
   - Creature senzienti
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Concept Senzienti.png]]"
 dg-content-classes: dg-cards
@@ -15,7 +16,7 @@ dg-content-classes: dg-cards
 > ## Dettagli
 > *Le creazioni più perfette degli dei. Creature capaci di pensare e volere*
 
-Le specie senzienti sono le creature capaci di pensiero, linguaggio e volontà propria. Fondano città, regni e religioni, e sono le protagoniste della storia di [[Pianeta di Harret|Harret]].
+Le specie senzienti sono le creature capaci di pensiero, linguaggio e volontà propria. Fondano città, regni e religioni, e sono le protagoniste della storia di [[(Pianeta di Harret)|Harret]].
 
 Alcune sono state create direttamente dagli [[Religione e divinità|Dei]], altre sono nate dall'incontro tra specie diverse o, come i [[Risvegliati]], da qualcosa di completamente nuovo.
 

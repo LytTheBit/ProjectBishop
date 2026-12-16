@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Armi
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Concept Oggetti.png]]"
 dg-content-classes: dg-cards

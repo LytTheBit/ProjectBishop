@@ -4,14 +4,13 @@ aliases:
   - Uta
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Femmina
-Stato: Vivo
 Nome: Uta
 Cognome: "[[Napish]]"
 Specie: "[[Umani]]"
 Anno di nascita: 1206
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
 Campagne:
@@ -33,7 +32,7 @@ Fede: Atea
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Studentessa del primo anno del [[Accademia di Wissen]] e figlia ed erede del potente [[Marchese Napish]], del omonima famiglia [[Napish]], signori del [[Marchesato di Napish]]. 
@@ -41,7 +40,7 @@ Studentessa del primo anno del [[Accademia di Wissen]] e figlia ed erede del pot
 ## Legami
 Ha un [[Marchese Napish|padre]], e poco è conosciuto degli altri membri della sua famiglia.
 E' imparentato alla lontana con [[Enkidu Dantalion Qamar]] per via di matrimoni dinastici.
-E' promessa sposa di [[Lugalin Gilgamesh d'Aurelian]], per volere delle loro famiglie.
+E' promessa sposa di [[Gilgamesh Lugalin d’Aurelian|Lugalin Gilgamesh d'Aurelian]], per volere delle loro famiglie.
 
 ## Aspetto e carattere
 E' un una giovane ragazza di bel aspetto. Capelli scuri tendenti al blu.

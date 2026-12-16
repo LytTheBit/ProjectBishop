@@ -2,7 +2,6 @@
 dg-publish: true
 dg-content-classes: dg-cards
 tags:
-  - V2
 Template: "[[Famiglia]]"
 Capo: "[[Duca Aurelian]]"
 Sede Principale: "[[Ducato di Aurelian]]"
@@ -28,9 +27,6 @@ Immagine: "![[Aurelian.png]]"
 La famiglia Aurelian è la più importante famiglia ducale del [[(TODO) Regno di Uruck]]. Uno dei più potenti regni del continente. Governano sul ducato dal omonimo nome: [[Ducato di Aurelian]]
 
 ## Storia
-.
-.
-.
 
 ## Al giorno d'oggi
 Al giorno d'oggi gli Aurelian sono una delle famiglie più ricche ed influenti del regno di [[(TODO) Regno di Uruck|Xxx]], se non addirittura del mondo intero.

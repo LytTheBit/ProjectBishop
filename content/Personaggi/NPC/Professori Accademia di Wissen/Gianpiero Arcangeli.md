@@ -6,14 +6,13 @@ aliases:
   - Il vicepreside
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato:
 Nome: Gianpiero
 Cognome: "[[Arcangeli]]"
 Specie: "[[Umani]]"
 Anno di nascita: 1154
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Professori]]"
 Campagne:
@@ -31,7 +30,7 @@ Fede: "[[Dio della conoscenza#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], choice(this.Stato, "Morto (a " + string(number(default(this.Stato, 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Vice preside del [[Accademia di Wissen]]. 

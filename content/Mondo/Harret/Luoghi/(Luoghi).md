@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Luoghi
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Accademia di Wissen.png]]"
 dg-content-classes: dg-cards

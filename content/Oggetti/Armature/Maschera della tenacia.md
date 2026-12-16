@@ -5,7 +5,6 @@ aliases:
   - Maschera della resistenza
 tags:
   - Oggetto
-  - V2
 Template: "[[Oggetti]]"
 Tipo di Oggetto: "[[Maschere di Chinam|Maschera di Chinam]]"
 Possessori:

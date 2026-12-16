@@ -4,6 +4,7 @@ aliases:
   - Fazioni
   - Gilde
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Emblema gilda.png]]"
 dg-content-classes: dg-cards

@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Eventi
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Notte senza stelle.png]]"
 dg-content-classes: dg-cards

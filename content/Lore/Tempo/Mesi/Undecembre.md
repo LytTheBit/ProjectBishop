@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["11° mese", "11° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 11
 Numero: 11
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]]"
 Divinità: "[[Dio dei morti]]"

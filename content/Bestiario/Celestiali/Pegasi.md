@@ -4,7 +4,6 @@ aliases:
   - 
 tags:
   - Specie
-  - V2
   - Celestiale
 Template: "[[Voce bestiario]]"
 Nome: Pegasi
@@ -31,17 +30,10 @@ Immagine: "![[Pegasi.png]]"
 
 ## Descrizione
 Una `= this.Nome` di taglia `= this.Taglia` si presenta come...
-.
-.
 
 ## Habitat e distribuzione
 Si trova principalmente in `= this.Habitat`.
-.
-.
 
 ## Capacità e tratti distintivi
-.
-.
-.
 
 

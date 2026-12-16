@@ -9,7 +9,7 @@ Immagine: "![[Cosmo.png]]"
 dg-content-classes: dg-cards
 ---
 ## Il cuore: Harret
-Al centro del Cosmo si trova [[Pianeta di Harret|Harret]], il mondo attorno a cui ruotano tutti e sei i Cieli. È l'unico punto fermo: Luna, Sole, gli Erranti e le stelle stesse gli girano attorno, ciascuno nel proprio Cielo.
+Al centro del Cosmo si trova [[(Pianeta di Harret)|Harret]], il mondo attorno a cui ruotano tutti e sei i Cieli. È l'unico punto fermo: Luna, Sole, gli Erranti e le stelle stesse gli girano attorno, ciascuno nel proprio Cielo.
 Si dice che sorga nel luogo in cui gli [[Religione e divinità|Dei]] sconfissero il [[Re degli Arcidraghi]], ponendo fine alla [[La prima guerra|prima guerra]]
 
 ## I Cieli
@@ -26,7 +26,7 @@ Cielo dominio del [[Sole]]: da qui si irradia la luce che pervade e nutre tutto 
 La maggior parte delle comete passa da qui.
 
 ### Quarto Cielo: cielo dei pianeti
-Cielo dimora degli Erranti, i sei piani-pianeti: [[Pianeta di Gelior|Gelior]] (acqua), [[Pianeta di Sylvara|Sylvara]] (terra), [[Pianeta di Luma|Luma]] (luce), [[Pianeta di Ignar|Ignar]] (fuoco), [[Pianeta di Venthar|Venthar]] (aria) e [[Pianeta di Nocthar|Nocthar]] (oscurità). I loro movimenti restano un mistero per i più, ma è risaputo che sono loro a scandire le stagioni di Harret: quando uno di essi è più vicino al mondo, la sua natura permea ciò che vi accade sotto.
+Cielo dimora degli Erranti, i sei piani-pianeti: [[(Pianeta di Gelior)|Gelior]] (acqua), [[(Pianeta di Sylvara)|Sylvara]] (terra), [[(Pianeta di Luma)|Luma]] (luce), [[(Pianeta di Ignar)|Ignar]] (fuoco), [[(Pianeta di Venthar)|Venthar]] (aria) e [[(Pianeta di Nocthar)|Nocthar]] (oscurità). I loro movimenti restano un mistero per i più, ma è risaputo che sono loro a scandire le stagioni di Harret: quando uno di essi è più vicino al mondo, la sua natura permea ciò che vi accade sotto.
 
 ### Quinto Cielo: cielo delle stelle vaganti
 Dimora delle stelle e delle dodici costellazioni che fungono da casa ai dodici dèi, tra questi la Dea dell'acqua, il Dio della conoscenza, il Dio del sole, il Dio della tempesta, il Dio dei morti e la Dea della luna. Il passaggio di ciascuna costellazione scandisce uno dei dodici mesi dell'anno.

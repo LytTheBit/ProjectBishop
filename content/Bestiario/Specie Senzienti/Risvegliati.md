@@ -19,7 +19,7 @@ dg-content-classes: dg-cards
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Pianeti | [[Pianeta di Harret]] |
+> | Pianeti | [[(Pianeta di Harret)]] |
 > | Altezza tipica | ??? |
 > | Longevità | ??? |
 > ## Regolamento

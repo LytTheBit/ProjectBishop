@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Sessioni di Tales of the Accademy
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Accademia di Wissen.png]]"
 dg-content-classes: dg-cards

@@ -4,14 +4,13 @@ aliases:
   - Amity
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Femmina
-Stato: Vivo
 Nome: Amity
 Cognome: "[[Dumar]]"
 Specie: "[[Umani]]"
 Anno di nascita: 1206
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Studenti]]"
 Campagne:
@@ -33,7 +32,7 @@ Fede: "[[Dea della luna#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Studentessa del primo anno del [[Accademia di Wissen]] e figlia secondogenita del [[Gran Conte Dumar]], del omonima famiglia [[Dumar]], signori della piccola ma ricca [[Città di Dumar]]. 

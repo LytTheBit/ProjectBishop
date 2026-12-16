@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Celestiali
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Concept Golem.png]]"
 dg-content-classes: dg-cards

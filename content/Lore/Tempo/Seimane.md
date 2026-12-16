@@ -3,12 +3,12 @@ dg-publish: true
 aliases:
 tags:
 Template: "[[Lore]]"
-Immagine: "![[Seimane.png]]"
+Immagine:
 ---
 > [!warning] Attenzione
 > Questa nota è ancora in fase di creazione, potrebbe essere incompleta o errata!
 
-Su [[Pianeta di Harret|Harret]] la settimana è divisa in 6 giorni. Ogni mese conta 5 Seimane, per un totale di 30 giorni.
+Su [[(Pianeta di Harret)|Harret]] la settimana è divisa in 6 giorni. Ogni mese conta 5 Seimane, per un totale di 30 giorni.
 
 | Geliodì                                                                                       | Sylvarì                                               | Lumarì                                                                                            | Ignarì                                               | Ventharì                                                                                              | Noctharì                                            |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |

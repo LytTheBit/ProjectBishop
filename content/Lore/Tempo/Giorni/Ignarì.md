@@ -1,15 +1,14 @@
 ---
 dg-publish: true
-aliases: null
-tags: null
+aliases:
+tags:
 Template: "[[Giorno]]"
-Ordine: 4
 Numero: 4
-Pianeta: "[[Mondo/Erranti/Ignar/Pianeta di Ignar|Ignar]]"
+Pianeta: "[[(Pianeta di Ignar)|Ignar]]"
 Elemento: Fuoco
 ---
 
-Ignarì è il quarto giorno della seimana ed è ispirato al pianeta errante [[Mondo/Erranti/Ignar/Pianeta di Ignar|Ignar]] (fuoco).
+Ignarì è il quarto giorno della seimana ed è ispirato al pianeta errante [[(Pianeta di Ignar)|Ignar]] (fuoco).
 
 Giornata lavorativa.
 

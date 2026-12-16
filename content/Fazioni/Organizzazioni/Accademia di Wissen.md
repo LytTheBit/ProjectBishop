@@ -5,7 +5,6 @@ aliases:
   - Wissen
   - l'Accademia
 tags:
-  - V2
 Template: "[[Organizzazione]]"
 Capo: "[[Adam Wissen|Preside]]"
 Sede Principale: "[[Castel Wissen]]"
@@ -43,6 +42,7 @@ Nel corso degli anni, altri eroi ed eroine si unirono ed espansero l'accademia, 
 Nessuno sa da dove derivi il nome Wissen. I fondatori della scuola non lo hanno mai rivelato.
 
 ### Fondatori
+
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
@@ -91,13 +91,7 @@ Lo Studentato ospita numerosi club, alcuni ufficiali e altri tollerati a malapen
 Consiglio composto dagli studenti che si assicura il corretto svolgimento delle lezioni a scuola e del corretto comportamento dei nuovi studenti.
 
 #### Club di Teatro
-.
-.
-.
 #### Club dei Misteri
-.
-.
-.
 
 #### Club sportivo: BowBall
 Variante del dodgeball con palle da bowling magicamente alleggerite che rimbalzano in modo imprevedibile sulle pareti dello Stadio.
@@ -107,6 +101,7 @@ Variante del dodgeball con palle da bowling magicamente alleggerite che rimbalza
 Al momento l'accademia conta più di mille studenti. Anche se è curioso notare come la maggior parte siano studenti dei primi anni, visto che molti tendono ad abbandonare visti i rigidi requisiti del accademia. O a fermarsi dopo il *ciclo triennale* di studi.
 
 ### Professori
+
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
@@ -117,6 +112,7 @@ SORT file.name ASC
 ```
 
 ### Studenti
+
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",

@@ -4,7 +4,6 @@ aliases:
   - 
 tags:
   - Specie
-  - V2
   - Celestiale
 Template: "[[Voce bestiario]]"
 Nome: Gufi messaggeri
@@ -36,13 +35,8 @@ Sono usati in tutto il mondo per spedire e ricevere lettere. Sono infatti molto 
 
 ## Habitat e distribuzione
 Si trova principalmente in `= this.Habitat`.
-.
-.
 
 ## Capacità e tratti distintivi
-.
-.
-.
 
 ## Gufi Messaggeri conosciuti
 Il [[gufo dorato]] era un gufo messaggero creato da [[Gianpiero Arcangeli]] per spiare [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]

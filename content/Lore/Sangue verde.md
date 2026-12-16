@@ -8,7 +8,7 @@ tags:
 Template: "[[Info]]"
 Immagine: "![[Sangue verde.png]]"
 ---
-Alcune specie, in particolare quelle discendenti dai [[(Draghi)]], hanno il sangue a base di rame invece di essere a base di ferro (come la stragrande maggioranza delle altre specie).
+Alcune specie, in particolare quelle discendenti dai [[Arcidraghi|Draghi]], hanno il sangue a base di rame invece di essere a base di ferro (come la stragrande maggioranza delle altre specie).
 
 Questo porta il loro sangue ad assumere una colorazione verdastra, simile al rame ossidato.
 

@@ -19,7 +19,7 @@ dg-content-classes: dg-cards
 > ## Dettagli
 > | Voce | Valore |
 > |------|---------|
-> | Pianeti | [[Pianeta di Harret]]|
+> | Pianeti | [[(Pianeta di Harret)]]|
 > | Altezza tipica | dai 1,5 ai 2m |
 > | Longevità | 80~100 |
 > ## Regolamento
@@ -30,7 +30,7 @@ dg-content-classes: dg-cards
 Gli umani sono la specie più comune al mondo. Dotati di capacità di adattamento straordinarie, e una capacità sorprendente di camminare lunghe distanze senza stancarsi. Nel età antica erano per questo spesso chiamati *camminatori*
 
 ## Habitat
-Grazie alla loro incredibile capacità di adattarsi è possibile trovare umani un pò per tutto il [[Cosmo]]. Ma è indubbio che il loro pianeta preferito sia [[Pianeta di Harret]], di cui sono anche la specie più comune.
+Grazie alla loro incredibile capacità di adattarsi è possibile trovare umani un pò per tutto il [[Cosmo]]. Ma è indubbio che il loro pianeta preferito sia [[(Pianeta di Harret)]], di cui sono anche la specie più comune.
 
 ## Origini
 Si racconta che gli umani siano la prima specie creata dagli dei dopo la prima guerra. Sono stati un lavoro congiunto, che ha poi fatto da modello per le specie successive. O almeno cosi si racconta e viene spiegata la loro diffusione.

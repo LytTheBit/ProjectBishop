@@ -5,7 +5,11 @@ aliases:
   - Luna del acqua
   - Piano del acqua
 tags:
+  - Indice
 Template: "[[Corpo Celeste]]"
+Tipo: Pianeta errante
+Cielo: Cielo degli Erranti
+Elemento: Acqua
 Immagine: "![[Gelior.png]]"
 dg-content-classes: dg-cards
 ---
@@ -15,7 +19,7 @@ dg-content-classes: dg-cards
 > ## Dettagli
 > *Il piano del acqua. Dove onde bollenti e ghiacci perenni si incontrano.*
 
-Gelior è uno dei pianeti del [[Cosmo]] che ruota attorno ad [[Pianeta di Harret|Harret]]. E' ricoperto per il 90% di acqua.
+Gelior è uno dei pianeti del [[Cosmo]] che ruota attorno ad [[(Pianeta di Harret)|Harret]]. E' ricoperto per il 90% di acqua.
 
 ## Storia
 ...
@@ -43,23 +47,34 @@ Per via della sua inclinazione e rotazione le temperature di Gelior variano molt
 
 ## Cosa c'è ad Gelior?
 
+#### La geografia di Gelior
+```dataview
+TABLE WITHOUT ID
+  (Immagine) as " ",
+  file.link as "Geografia"
+FROM "Mondo/Erranti/Gelior/Geografia"
+WHERE dg-publish = true
+SORT file.name ASC
+```
+
 #### Regni di Gelior
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Nazioni"
-FROM "Mondo/Gelior/Nazioni"
-WHERE dg-publish = true AND Template = [[Nazione]]
+FROM "Mondo/Erranti/Gelior/Nazioni"
+WHERE dg-publish = true
 SORT file.name ASC
 ```
 
 #### Luoghi di Gelior
-
 ```dataview
 TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Luoghi"
-FROM "Mondo/Gelior/Luoghi"
-WHERE dg-publish = true AND Template = [[Posto]]
+FROM "Mondo/Erranti/Gelior/Luoghi"
+WHERE dg-publish = true
 SORT file.name ASC
 ```
+
+

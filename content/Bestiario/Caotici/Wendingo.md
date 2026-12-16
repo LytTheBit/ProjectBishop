@@ -5,7 +5,6 @@ aliases:
 tags:
   - Specie
   - Mostro
-  - V2
 Template: "[[Voce bestiario]]"
 Nome: Wendingo
 Tipo di creatura: "[[(Caotici)]]"

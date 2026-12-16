@@ -4,10 +4,8 @@ aliases:
   - 
 tags:
   - PG
-  - V2
 Template: "[[PG]]"
 Sesso: Assessuato
-Stato: Vivo
 Nome: D1-X0N
 Cognome:
 Affiliazioni:
@@ -16,6 +14,7 @@ Affiliazioni:
 Fede: ???
 Specie: "[[Risvegliati]]"
 Anno di nascita: 1222
+Anno di morte:
 Compleanno: 13/11
 Capelli: -Non ne ha-
 Carnagione: Legno, metallo e pietra
@@ -36,7 +35,7 @@ Immagine: "![[Persona Placeholder.png]]"
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
 > | Compleanno | `= this.Compleanno` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Giocatore | `= this.Giocatore` |
 > | Affiliato | `= this.Affiliazioni` |
 
@@ -45,20 +44,11 @@ Membro della seconda generazione di [[Risvegliati]] della [[Gilda di Konstrukt]]
 ## Legami
 Conosciuto di vista da [[Ruggie Kerma]], figlio di un geomante della Gilda, per via del comune legame con [[Gilda di Konstrukt]].
 [[Sarah Strong]] sembra avercela a morte con lui, per via di un trauma passato.
-.
-.
-.
 
 ## Aspetto e carattere
 E' un golem.
-.
-.
-.
 
 ## Capacità
-.
-.
-.
 
 
 ### Scheda Daggerhart

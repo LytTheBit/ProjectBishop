@@ -3,7 +3,6 @@ dg-publish: true
 aliases: ["10° mese", "10° Mese"]
 tags: null
 Template: "[[Mese]]"
-Ordine: 10
 Numero: 10
 Stagione: "[[Lore/Tempo/Stagioni su Harret#Stagione Ventosa|Stagione Ventosa]]"
 Giorni: 30

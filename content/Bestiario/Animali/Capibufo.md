@@ -4,7 +4,6 @@ aliases:
   - 
 tags:
   - Specie
-  - V2
   - Animale
 Template: "[[Voce bestiario]]"
 Nome: Capigufo
@@ -35,11 +34,6 @@ Curioso mix tra un capibara e un gufo
 
 ## Habitat e distribuzione
 Si trova principalmente in `= this.Habitat`.
-.
-.
 
 ## Capacità e tratti distintivi
-.
-.
-.
 

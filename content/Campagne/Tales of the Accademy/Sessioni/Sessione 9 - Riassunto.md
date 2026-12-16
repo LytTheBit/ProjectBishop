@@ -5,6 +5,8 @@ tags:
 Template: "[[Sessione - riassunto]]"
 Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 9/11/2026
+Data di inizio: 28/03/1227
+Data di fine: 29/03/1227
 Players:
   - "[[Lorenzo Camuso]]"
   - "[[Lorenzo Grassi]]"
@@ -15,8 +17,6 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "9"
 Immagine: "![[Preview Tales of the Academy.png]]"
-Inizio in game: 28/03/1227
-Fine in game: 29/03/1227
 ---
 Il gruppo si risveglia in un piccolo accampamento, scoprendo di non avere più i loro corpo.
 

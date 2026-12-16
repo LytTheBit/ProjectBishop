@@ -5,6 +5,8 @@ tags:
 Template: "[[Sessione - riassunto]]"
 Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 30/08/2026
+Data di inizio: 04/01/1227
+Data di fine: 8/01/1227
 Players:
   - "[[Lorenzo Camuso]]"
   - "[[Lorenzo Grassi]]"
@@ -15,11 +17,9 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "5"
 Immagine: "![[Preview Tales of the Academy.png]]"
-Inizio in game: 04/01/1227
-Fine in game: 8/01/1227
 ---
 
-Siamo nel [[1° mese]], nella [[Stagioni su Harret#Stagione Piovosa|Stagione Piovosa]]. La neve continua ma comincia ad alternarsi alla pioggia e al fango. Il sole è raro, e di notte si intravede appena il pianeta di [[Pianeta di Gelior|Gelior]] attraverso le nuvole.
+Siamo nel [[1° mese]], nella [[Stagioni su Harret#Stagione Piovosa|Stagione Piovosa]]. La neve continua ma comincia ad alternarsi alla pioggia e al fango. Il sole è raro, e di notte si intravede appena il pianeta di [[(Pianeta di Gelior)|Gelior]] attraverso le nuvole.
 
 ---
 

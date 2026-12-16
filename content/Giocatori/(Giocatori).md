@@ -4,6 +4,7 @@ aliases:
   - Giocatori
   - Players
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Persona Placeholder.png]]"
 dg-content-classes: dg-cards

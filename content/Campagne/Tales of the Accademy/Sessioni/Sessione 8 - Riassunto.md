@@ -5,6 +5,8 @@ tags:
 Template: "[[Sessione - riassunto]]"
 Campagna: "[[(Tales of the Accademy)]]"
 Data sessione: 18/10/2026
+Data di inizio: 08/02/1227
+Data di fine: 28/03/1227
 Players:
   - "[[Lorenzo Camuso]]"
   - "[[Lorenzo Grassi]]"
@@ -15,8 +17,6 @@ PG:
   - "[[Gilgamesh Lugalin d’Aurelian|Gilgamesh]]"
 Sessione numero: "8"
 Immagine: "![[Preview Tales of the Academy.png]]"
-Inizio in game: 08/02/1227 
-Fine in game: 28/03/1227
 ---
 
 Inizia lo scontro con i [[Risvegliati Insorti]] con una palla di fuoco di [[D1-X0N]]. 

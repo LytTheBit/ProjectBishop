@@ -3,6 +3,7 @@ dg-publish: true
 aliases:
   - Campagne
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Icona Tales of the Academy.png]]"
 dg-content-classes: dg-cards
@@ -13,7 +14,7 @@ dg-content-classes: dg-cards
 > ## Dettagli
 > *Le campagne giocate su Harret*
 
-Le campagne di D&D 5e e Daggerheart ambientate su [[Pianeta di Harret|Harret]]. Ogni campagna ha la sua cartella con sessioni, quest e misteri.
+Le campagne di D&D 5e e Daggerheart ambientate su [[(Pianeta di Harret)|Harret]]. Ogni campagna ha la sua cartella con sessioni, quest e misteri.
 
 ## Elenco
 ```dataview

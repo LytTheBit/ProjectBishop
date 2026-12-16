@@ -5,12 +5,11 @@ aliases:
   - Dea dei misteri
   - Omeria
 tags:
-  - V2
 Template: "[[Dio]]"
 Nome: Omeria
 Sesso: Femmina
 Numero: 12
-Stagione: "[[Stagione Ombrosa]]"
+Stagione: "[[Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]]"
 Mese: "[[12° mese]]"
 Costellazione: "[[Luna della sera]]"
 Dominio:
@@ -44,34 +43,19 @@ Non ' mai visibile in volto, in nessuna raffigurazione.
 In alcune culture si dice che la maschera rappresenti le fasi della luna.
 
 ## Miti e tradizioni
-.
-.
-.
 
 #### Funerali
-.
-.
-.
 
 #### Mito: ...
-.
-.
-.
 
 ## Costellazione
 La [[Luna della sera]] è la costellazione legata a [[Dea della luna|Omeria]], Dea della luna. Appare in cielo per da circa il [[10° mese]] al [[2° mese]] del anno successivo, ma è durante il [[12° mese]] che risplende di tutta la sua luce e si vedono tutte le sue stelle.
 
 #### Credenze
-.
-.
-.
 
 
 ## Religione: Lunariana
 La dea della luna è una delle divinità più venerate.
-.
-.
-.
 
 ### Clero
 ```dataview

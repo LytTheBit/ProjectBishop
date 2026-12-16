@@ -4,7 +4,6 @@ aliases:
   - Valor Stone
 tags:
   - Oggetto
-  - V2
 Template: "[[Oggetti]]"
 Tipo di Oggetto: Gemma
 Possessori:

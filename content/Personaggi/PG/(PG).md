@@ -4,6 +4,7 @@ aliases:
   - PG
   - Personaggi giocanti
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Matamata.png]]"
 dg-content-classes: dg-cards

@@ -5,14 +5,13 @@ aliases:
   - Professor Geoemyda
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: Vivo
 Nome: Ryukyu
 Cognome: "[[Geoemyda]]"
 Specie: "[[Galapa]]"
 Anno di nascita: 1146
+Anno di morte:
 Affiliazioni:
   - "[[Accademia di Wissen#Professori]]"
 Campagne:
@@ -31,11 +30,11 @@ Fede: "[[Dea del acqua#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0))) + choice(this.Stato = "Morto", " (morto)", ""), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Professore di Bestie e Natura al [[Accademia di Wissen]]. 
-E' un [[Galapa|Tortle]] proveniente dal [[Pianeta di Sylvara]]
+E' un [[Galapa|Tortle]] proveniente dal [[(Pianeta di Sylvara)]]
 
 ## Legami
 Per quanto risaputo, non ha ne moglie ne figli.

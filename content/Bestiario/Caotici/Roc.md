@@ -5,7 +5,6 @@ aliases:
 tags:
   - Specie
   - Mostro
-  - V2
 Template: "[[Voce bestiario]]"
 Nome: Roc
 Tipo di creatura: "[[(Caotici)]]"

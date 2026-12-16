@@ -4,6 +4,7 @@ aliases:
   - Famiglie
   - Famiglie nobili
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Emblema familiare.png]]"
 dg-content-classes: dg-cards

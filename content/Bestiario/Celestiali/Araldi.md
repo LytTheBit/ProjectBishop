@@ -4,7 +4,6 @@ aliases:
   - Araldo
 tags:
   - Specie
-  - V2
   - Celestiale
 Template: "[[Voce bestiario]]"
 Nome: Araldi

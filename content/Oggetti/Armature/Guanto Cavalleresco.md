@@ -5,7 +5,6 @@ aliases:
   - Chevalier's Gauntlet
 tags:
   - Oggetto
-  - V2
 Template: "[[Oggetti]]"
 Tipo di Oggetto: Guanto
 Possessori:

@@ -5,14 +5,13 @@ aliases:
   - Steven Strong
 tags:
   - NPC
-  - V2
 Template: "[[NPC]]"
 Sesso: Maschio
-Stato: "648"
 Nome: Steven
 Cognome: "[[Strong]]"
 Specie: "[[Umani]]"
 Anno di nascita: 588
+Anno di morte: 648
 Affiliazioni:
   - "[[(TODO) Regno di Rumiria]]"
   - "[[Accademia di Wissen#Fondatori]]"
@@ -31,7 +30,7 @@ Fede: "[[Dio del sole#Fedeli]]"
 > | Cognome | `= this.Cognome` |
 > | Sesso | `= this.Sesso` |
 > | Specie | `= this.Specie` |
-> | Età | `= choice(this["Anno di nascita"], choice(this.Stato, "Morto (a " + string(number(default(this.Stato, 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
+> | Età | `= choice(this["Anno di nascita"], choice(this["Anno di morte"], "Morto (a " + string(number(default(this["Anno di morte"], 0)) - number(default(this["Anno di nascita"], 0))) + " anni)", string(number([[Dati]]["Anno corrente"]) - number(default(this["Anno di nascita"], 0)))), "???")` |
 > | Affiliato | `= this.Affiliazioni`|
 
 Uno dei 3 eroi che sconfissero il [[Beredar|Drago Beredar]]. Era il figlio secondo genito di una piccola famiglia di [[(TODO) Nobiltà|conti]].

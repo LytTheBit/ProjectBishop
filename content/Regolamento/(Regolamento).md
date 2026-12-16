@@ -4,6 +4,7 @@ aliases:
   - Regolamento
   - Manuali
 tags:
+  - Indice
 Template: "[[Indice]]"
 dg-content-classes: dg-cards
 ---
@@ -20,6 +21,6 @@ TABLE WITHOUT ID
   (Immagine) as " ",
   file.link as "Sezioni"
 FROM "Regolamento"
-WHERE Template = [[Indice]] AND file.name != this.file.name AND dg-publish = true
+WHERE contains(tags, "Indice") AND file.name != this.file.name AND dg-publish = true
 SORT file.name ASC
 ```

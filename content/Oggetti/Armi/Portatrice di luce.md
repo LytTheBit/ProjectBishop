@@ -4,7 +4,6 @@ aliases:
   - Spada degli Aurelian
 tags:
   - Oggetto
-  - V2
   - Cosmite
 Template: "[[Oggetti]]"
 Tipo di Oggetto: "[[Spada]]"

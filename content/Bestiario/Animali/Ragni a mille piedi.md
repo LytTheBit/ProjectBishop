@@ -4,7 +4,6 @@ aliases:
   - 
 tags:
   - Specie
-  - V2
   - Animale
 Template: "[[Voce bestiario]]"
 Nome: Ragni a mille piedi

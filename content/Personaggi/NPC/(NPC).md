@@ -4,6 +4,7 @@ aliases:
   - NPC
   - Personaggi non giocanti
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[I tre Moblin.png]]"
 dg-content-classes: dg-cards

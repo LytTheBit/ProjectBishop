@@ -4,6 +4,7 @@ aliases:
   - Giorni
   - Giorni della seimana
 tags:
+  - Indice
 Template: "[[Indice]]"
 Immagine: "![[Cosmo.png]]"
 dg-content-classes: dg-cards
