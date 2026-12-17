@@ -32,7 +32,7 @@ Immagine: "![[Araldi.png]]"
 Gli Araldi sono servitori degli dei, infusi del loro potere. Sono semi immortali e dotati di un potere incredibile. Ogni divinità ha il suo modo per creare e mantenere i suoi Araldi.
 
 #### Storia
-I primi Araldi vennero creati dagli [[Religione e divinità|Dei]] durante [[La prima guerra|la prima guerra]] per combattere contro gli [[Arcidraghi]]. Per questo molti Araldi sono della stirpe degli [[Eletto|Eletti]] ancora oggi.
+I primi Araldi vennero creati dagli [[(Dei)|Dei]] durante [[La prima guerra|la prima guerra]] per combattere contro gli [[Arcidraghi]]. Per questo molti Araldi sono della stirpe degli [[Eletto|Eletti]] ancora oggi.
 
 ## Habitat e distribuzione
 Sconosciuta

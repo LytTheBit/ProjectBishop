@@ -1,9 +1,7 @@
 ---
 dg-publish: true
 aliases:
-  - Divinità
   - Religioni
-  - Dei
 tags:
   - "#Lore"
 Template: "[[Info]]"

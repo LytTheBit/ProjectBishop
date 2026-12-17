@@ -36,7 +36,7 @@ Comincia il fight. L'obiettivo è rompere il cristallo mentre i golem entrano ne
 - [[Mata Mata|Mata]] e [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]] attaccano cristallo e golem.
 - [[D1-X0N]] lancia una *Fireball* devastante (critico) che fa strage di golem e colpisce di nuovo la torre.
 - Il cristallo si rompe e il preside cade a terra, con addosso una tartaruga di tre metri.
-- I golem scaraventati giù dalla torre finiscono puntualmente addosso a [[John Clayton]] (che stava andando da un professore a giurare di essere uscito durante il coprifuoco).
+- I golem scaraventati giù dalla torre finiscono puntualmente addosso a [[John Clayton]] (che stava andando da un professore a rivelare che il gruppo era uscito durante il coprifuoco).
 - [[Adam Wissen]] si rialza, i tatuaggi a costellazioni si illuminano, batte le mani e spegne i golem rimasti (*"Fuori dal mio giardino!"*).
 
 ---
@@ -44,7 +44,7 @@ Comincia il fight. L'obiettivo è rompere il cristallo mentre i golem entrano ne
 Il preside spiega la situazione:
 - È rimasto sigillato per circa quattro mesi. Il diario da cui sono entrati è il suo, ritrovato e riscritto da [[Padre Lucas Mimer|Padre Lucas]].
 - Appartiene a una razza rara e fatata, simile a un elfo, che nasconde con un incantesimo facendo apparire le orecchie come quelle di un umano.
-- Quando è stato attaccato alle spalle, ha chiamato aiuto a dei vecchi amici su [[(Pianeta di Ignar)|Ignar]]. Ecco perché è arrivato [[Surasha Zasha|il Dragonide]].
+- Quando è stato attaccato alle spalle, ha chiamato aiuto a dei vecchi amici su [[(Pianeta di Ignar)|Ignar]]. Ecco perché è arrivato [[Surasha Zasha|il Dragonide]]... anche se non era la persona che voleva evocare.
 - Conosce il [[Gianpiero Arcangeli|vicepreside]] da una cinquantina d'anni e non aveva mai dubitato di lui.
 
 Dalla finestra si vede che i golem di tutta la scuola sono impazziti. Il preside controlla la mappa animata dell'Accademia: le difese non sono compromesse, ma qualcuno ha preso il controllo dei golem.
@@ -61,7 +61,7 @@ L'ufficio del [[Gianpiero Arcangeli|vicepreside]] è vuoto: è già fuggito. Fuo
 
 L'ufficio di [[Ser Leon Rammer|Ser Leon]] è distrutto e coperto di sangue. C'è stata una colluttazione e il professore, messo in guardia da [[Gilgamesh Lugalin d’Aurelian|Gilgamesh]], è riuscito a ferire il suo aggressore.
 
-Prima di essere preso ha appallottolato e lanciato via un biglietto, scritto con inchiostro invisibile. Scaldandolo compare l'indicazione: **l'arena, dietro il leone**.
+Prima di essere preso ha appallottolato e lanciato via un biglietto, scritto con inchiostro invisibile. Scaldandolo compare l'indicazione: _"Sotto l'arena, dietro il leone"_.
 
 ---
 
@@ -84,16 +84,16 @@ Mentre si parla della spada, [[Mata Mata|Mata]] sente di nuovo un borbottio nell
 
 Una ferita del combattimento si riapre e ne esce un serpentello di sangue: è il [[Sangue di Rangatira]] che ha preso vita, ovvero la coscienza dell'[[Rangatira|Arcidrago Rangatira]].
 - Il drago che voleva ascendere con il rituale credeva di diventare un arcidrago. In realtà avrebbe fatto reincarnare Rangatira, che ne avrebbe preso il controllo.
-- [[Muto Mata]] ne bevve il sangue, ma la corruzione non ha attecchito del tutto: era solo una parte, sono passate generazioni, e i tre chierici che aveva attorno hanno aiutato a stabilizzarlo.
-- Il titolo nobiliare di *Rangatira* deriva proprio dal nome del drago.
+- [[Muto Mata]] ne bevve il sangue, ma la corruzione non ha attecchito del tutto: era solo una parte, sono passate generazioni, e i due chierici che aveva attorno hanno aiutato a stabilizzarlo.
+- Il titolo nobiliare di *Rangatita* deriva proprio dal nome del drago.
 
-Rangatira offre a Mata di farlo diventare un signore della guerra, o più intelligente, in cambio di aiuto a ricongiungersi con il suo corpo. Mata non è interessato. [[D1-X0N]] tenta addirittura di redimerlo (*"potresti essere il primo drago redento"*) e, con un critico, non basta a fargli cambiare tutti i principi di una vita, ma lo lascia abbastanza spiazzato da ritirarsi dentro [[Mata Mata|Mata]].
+Rangatira offre a Mata di farlo diventare un signore della guerra, o più intelligente, in cambio di aiuto a ricongiungersi con il suo nuovo corpo. Mata non è interessato. [[D1-X0N]] tenta addirittura di redimerlo (*"potresti essere il primo drago redento"*) e, con un critico, non basta a fargli cambiare tutti i principi di una vita, ma lo lascia abbastanza spiazzato da ritirarsi dentro [[Mata Mata|Mata]].
 
 ---
 
 La scuola nel frattempo ha respinto i golem, che sono fuggiti verso le montagne. [[Poooooooooooooo...|Poul]] troneggia in cima a un mucchio di golem abbattuti, per poi andarsene a fumare.
 
-Il gruppo aggiorna il preside: la spada è recuperata, [[Ser Leon Rammer|Ser Leon]] è stato rapito e il sangue di Rangatira si è risvegliato (*"vuole reincarnarsi, è un idiota totale"*). Il preside metterà dei professori a guardia della faglia e propone un `Riposo Corto`, mentre cerca il Dragonide.
+Il gruppo aggiorna il preside: la spada è recuperata, [[Ser Leon Rammer|Ser Leon]] è stato rapito e il sangue di Rangatira si è risvegliato (*"vuole reincarnarsi, ed è un idiota totale"*). Il preside metterà dei professori a guardia della faglia e propone un `Riposo Corto`, mentre cerca [[Il Dragonide Misterioso]].
 
 Il gruppo si riorganizza e recupera pozioni e armor stitching dalle scorte.
 
@@ -102,7 +102,7 @@ Il gruppo si riorganizza e recupera pozioni e armor stitching dalle scorte.
 Il professor [[Ryukyu Geoemyda]] aveva trovato [[Surasha Zasha|il Dragonide]] ferito qualche giorno prima e lo teneva nel capanno degli attrezzi del giardino, fasciato di foglie. Il preside lo aiuta a parlare la lingua comune con un incantesimo.
 
 Si scopre che:
-- È un semplice soldato di [[(Pianeta di Ignar)|Ignar]], con moglie e figli, nipote del capo dei crociati della Fiamma Bianca.
+- È un semplice soldato di [[(Pianeta di Ignar)|Ignar]], con moglie e figli, nipote del capo dei [[crociati della Fiamma Bianca]].
 - Stava finendo l'addestramento quando è stato teletrasportato qui all'improvviso, con il martello da guerra in mano e mezza armatura.
 - Le ferite del [[Gianpiero Arcangeli|vicepreside]] erano da **arma da taglio**, quindi non sono opera sua. A ferirlo è stata [[Sarah Strong]].
 
@@ -127,8 +127,6 @@ Prima di partire, i saluti.
 - Lascia un messaggio anche alle ragazze, nel caso arrivi qualcuno della sua famiglia. In cambio gli chiedono di riportare [[Uta Napish|Uta]].
 
 La sessione finisce con il gruppo che esce, in posa, diretto verso l'ultima battaglia.
-
-## Immagini
 
 ## Immagini
 ![[Pasted image 20261213190259.png|1/2]]![[Pasted image 20261213190245.png|1/2]]

@@ -99,9 +99,6 @@ Ma una volta entrati nella struttura, sotto l'effetto di una [[(TODO) Faglie|fag
 
 ## Immagini
 ![[20261018_215851.jpg]]
-
 ![[20261018_215849.jpg]]
-
-![[20261018_215843.jpg]]
-
-![[20261018_215841.jpg]]
+![[20261018_215843.jpg|1/1]]
+![[20261018_215841.jpg|1/1]]

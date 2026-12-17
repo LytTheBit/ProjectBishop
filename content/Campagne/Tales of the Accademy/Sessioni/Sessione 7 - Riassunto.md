@@ -86,5 +86,5 @@ Correndo verso l'uscita della fabbrica il gruppo viene bloccato da [[002 (Cavali
 Con una palla di fuoco di [[D1-X0N]] contro i [[Risvegliati Insorti]] comincia il fight e finisce la sessione.
 
 ## Immagini
-![[Pasted image 20261116223421.png]]
-![[20261011_232600.jpg|345]] ![[20261011_232604.jpg|345]]
+![[Pasted image 20261116223421.png|1/1]]
+![[20261011_232600.jpg|1/2]]![[20261011_232604.jpg|1/2]]

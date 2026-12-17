@@ -10,7 +10,7 @@ dg-content-classes: dg-cards
 ---
 ## Il cuore: Harret
 Al centro del Cosmo si trova [[(Pianeta di Harret)|Harret]], il mondo attorno a cui ruotano tutti e sei i Cieli. È l'unico punto fermo: Luna, Sole, gli Erranti e le stelle stesse gli girano attorno, ciascuno nel proprio Cielo.
-Si dice che sorga nel luogo in cui gli [[Religione e divinità|Dei]] sconfissero il [[Re degli Arcidraghi]], ponendo fine alla [[La prima guerra|prima guerra]]
+Si dice che sorga nel luogo in cui gli [[(Dei)|Dei]] sconfissero il [[Re degli Arcidraghi]], ponendo fine alla [[La prima guerra|prima guerra]]
 
 ## I Cieli
 Nella tradizione comune il cosmo al di fuori di Harret è diviso in "Cieli", ogni cielo avvolge il precedente e cosi facendo formano l'universo conosciuto.

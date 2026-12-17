@@ -19,9 +19,11 @@ Immagine: "![[IppoLippo.png]]"
 > | Provenienza | `= this.Provenienza` |
 > | Ingredienti | `= this.Ingredienti` |
 
-> [!question] Da completare
-> Questa pagina è ancora da scrivere.
+Piatto molto recente, ghiaccioli creati a forma di ippopotamo 
+
 
 ## Descrizione
+Il gusto e l'aspetto può variare.
+A volte vengono spolverati con polveri, come cacao o coloranti, per darli una decorazione più complessa
 
 ## Come si prepara

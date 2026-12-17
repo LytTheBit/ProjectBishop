@@ -23,7 +23,7 @@ Ad assistere la sessione è venuta [[Luisa Seres]]
 
 Siamo nel [[11° mese]], nella [[Stagioni su Harret#Stagione Ombrosa|Stagione Ombrosa]].
 
-Il Party va alla prima lezione di Religione alla [[Castel Wissen#Cappella di Memor|Cappella del sapere]], in cui il professore [[Padre Lucas Mimer]] fa un *lore-dump* sulle [[Religione e divinità|Divinità]] e la guerra ancestrale tra Dei e Arcidraghi:
+Il Party va alla prima lezione di Religione alla [[Castel Wissen#Cappella di Memor|Cappella del sapere]], in cui il professore [[Padre Lucas Mimer]] fa un *lore-dump* sulle [[(Dei)|Dei]] e la guerra ancestrale tra Dei e Arcidraghi:
 
 > [!quote] Discorso del professore
 > In origine vi erano due mondi. 

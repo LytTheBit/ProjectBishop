@@ -7,7 +7,7 @@ Tipo: bevanda
 Provenienza: "[[(TODO) Regno di Uruck|Uruck]]"
 Ingredienti:
   - 
-Immagine:
+Immagine: "![[Tè di Loto.png]]"
 ---
 > [!infobox|right]
 > # `= this.file.name`
@@ -22,8 +22,10 @@ Immagine:
 > [!question] Da completare
 > Questa pagina è ancora da scrivere.
 
-Il Tè di Loto è un piatto tipico di [[(TODO) Regno di Uruck|Uruck]].
+Il Tè di Loto è un piatto tipico del [[(TODO) Regno di Uruck]].
 
 ## Descrizione
+Te ottenuto infondendo estratti di fiori di loto. Tipico dei regni del sud, in particolare del [[(TODO) Regno di Uruck]].
 
 ## Come si prepara
+
