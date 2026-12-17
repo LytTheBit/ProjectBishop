@@ -821,3 +821,9 @@ option { color: var(--ink); background: var(--panel); }
 .link-preview-text strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--brass); }
 .link-preview-type { margin-left: 0.5rem; font-size: 0.8rem; color: var(--muted); font-style: italic; }
 .link-preview-text p { margin: 0.25rem 0 0; color: var(--ink); }
+
+/* Delete button (pages created on the site) */
+.page-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.button-danger { border-color: var(--seal); color: var(--seal); background: transparent; }
+.button-danger:hover:not(:disabled) { background: var(--seal); color: var(--bg); }
+.form-error { color: var(--seal); font-size: 0.95rem; }

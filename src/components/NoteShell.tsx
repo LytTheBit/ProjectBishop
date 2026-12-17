@@ -4,6 +4,7 @@ import Sidebar from "./Sidebar";
 import { displayTitle } from "@/lib/content/title";
 import Icon from "./Icon";
 import SectionFolds from "./SectionFolds";
+import DeletePageButton from "./DeletePageButton";
 import LinkPreviews from "./LinkPreviews";
 import ImageLightbox from "./ImageLightbox";
 import { getIconsConfig, pageIcon } from "@/lib/icons";
@@ -53,6 +54,8 @@ export default function NoteShell({ viewer, tree, note, html, toc = [], backlink
             <Link href={note.isHome ? "/modifica" : `/modifica/${note.slug}`} className="button button-small">
               {editMode === "direct" ? "Modifica" : "Proponi modifica"}
             </Link>
+            {/* a page that exists only on the site can be deleted here; vault pages are deleted in the vault */}
+            {viewer.role === "master" && note.source === "db" && !note.isHome && <DeletePageButton path={note.path} title={displayTitle(note.title)} />}
           </div>
         )}
         {banner && <div className="banner" role="img" aria-label={note ? displayTitle(note.title) : undefined} style={{ backgroundImage: `url("${banner}")` }} />}

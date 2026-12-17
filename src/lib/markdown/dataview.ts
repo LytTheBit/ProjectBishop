@@ -316,6 +316,9 @@ function evaluate(e: Expr, ctx: Ctx): Value {
       switch (e.name) {
         case "contains":
           if (Array.isArray(x)) return x.some((i) => equal(i, y ?? null, ctx.vault));
+          // a single link against a link: contains(Template, [[Sessione - riassunto]]) means "is that page"
+          if (isLink(x ?? null) && isLink(y ?? null)) return equal(x ?? null, y ?? null, ctx.vault);
+          if (typeof x === "string" && isLink(y ?? null)) return x.includes(text(y ?? null));
           return typeof x === "string" && typeof y === "string" ? x.includes(y) : false;
         case "icontains":
           if (Array.isArray(x)) return x.some((i) => text(i).toLowerCase() === text(y ?? null).toLowerCase());

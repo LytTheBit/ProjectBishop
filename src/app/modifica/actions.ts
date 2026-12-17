@@ -222,3 +222,25 @@ export async function previewMarkdown(body: string, path: string): Promise<strin
       };
   return renderNote(note, vault);
 }
+
+/**
+ * Deletes a page that exists only on the site (created with "Nuova pagina"): all its versions,
+ * comments and owners. Master only. A page that is a file of the vault is deleted in the vault
+ * instead (then `npm run pubblica`), so this refuses to touch it.
+ */
+export async function deletePage(path: string): Promise<ActionState> {
+  const viewer = await getViewer();
+  if (viewer.role !== "master") return { error: "Solo il Master può eliminare le pagine." };
+  if (!isAdminConfigured) return { error: "Database non configurato." };
+  if (await getFileNote(path)) {
+    return { error: "Questa pagina è un file del vault: eliminala in Obsidian e poi lancia «npm run pubblica»." };
+  }
+  const db = createAdminClient();
+  // versions (their comparison texts go with them), then comments and owners
+  const revisions = await db.from("note_revisions").delete().eq("note_path", path);
+  if (revisions.error) return { error: "Eliminazione non riuscita. Riprova." };
+  await db.from("comments").delete().eq("note_path", path);
+  await db.from("note_owners").delete().eq("note_path", path);
+  revalidateTag(OVERRIDES_TAG);
+  redirect("/");
+}
