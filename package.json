@@ -17,6 +17,10 @@
     "pull:edits": "node scripts/pull-edits.mjs",
     "tidy:vault": "node scripts/vault-tidy.mjs",
     "migrate:vault": "node scripts/vault-migrate.mjs",
+    "pubblica": "node scripts/publish.mjs",
+    "anteprima": "node scripts/publish.mjs --dry",
+    "dal-sito": "node scripts/publish.mjs --pull-only",
+    "auto": "node scripts/auto-publish.mjs",
     "move:note-data": "node scripts/move-note-data.mjs"
   },
   "engines": {
